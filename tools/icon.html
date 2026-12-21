@@ -1,0 +1,21 @@
+<!doctype html><title>App icon</title>
+<script type="module">
+// Draws the SkyCity logo with the game's own building art. Used by tools/icon.mjs.
+import { ART } from '/src/art/buildings.ts';
+import { Px, dith } from '/src/art/pixels.ts';
+import { PAL } from '/config/palette.ts';
+const S = 216; // twice this is the largest Android layer; phones show the middle two thirds
+const put = (dst, src, x, y, last = S) => { for (let j = 0; j < src.h; j++) for (let i = 0; i < src.w; i++) { const c = src.d[j * src.w + i], X = x + i, Y = y + j; if (c && X >= 0 && Y >= 0 && X < dst.w && Y < last) dst.d[Y * dst.w + X] = c; } };
+const cloud = (g, cx, cy, puffs) => { const inn = (x, y, e) => y <= cy + e && puffs.some(([a, b, r]) => (x - cx - a) ** 2 + (y - cy - b) ** 2 <= (r + e) ** 2); for (let y = cy - 20; y <= cy + 2; y++) for (let x = cx - 40; x <= cx + 40; x++) { if (x < 0 || y < 0 || x >= S || y >= S) continue; if (inn(x, y, 0)) g.d[y * S + x] = y > cy - 3 ? 3 : 4; else if (inn(x, y, 1.2)) g.d[y * S + x] = 1; } };
+window.logo = () => {
+  const g = new Px(S, S), cx = 108, top = 125, W = 38, H = 19;
+  for (let y = 0; y < 34; y++) for (let x = -W; x <= W; x++) { const a = Math.abs(x), edge = top + H * (1 - a / W), jag = ((x * 7 + 300) % 5) + ((x * 3 + 300) % 4), end = edge + 24 * Math.pow(1 - a / W, .8) + jag * .7 + 3, Y = Math.round(edge) + y; if (Y <= end) g.d[Y * S + cx + x] = Y > end - 1.5 || a === W ? 1 : x < 0 ? dith(3.1 - y / 20, x + 80, y) : dith(2.4 - y / 24, x + 80, y); }
+  for (let y = -H; y <= H; y++) for (let x = -W; x <= W; x++) { const q = Math.abs(x) / W + Math.abs(y) / H; if (q <= 1) g.d[(top + y) * S + cx + x] = q > .93 ? 1 : 4; }
+  const one = (t, l, i, j, v = 1, down = 0) => { const p = new Px(40, 124); ART[t][l](p, v); put(g, p, Math.round(cx + (i - j) * 16) - 20, Math.round(top + (i + j + 1) * 8) + 1 - 124 + down, down ? top - 6 : S); };
+  one('house', 4, -1, -1, 1, 30); one('house', 3, -.95, 0, 0); one('house', 3, 0, -1, 1); one('house', 1, 0, 0, 0);
+  cloud(g, 72, 88, [[-9, -2, 5], [0, -5, 8], [9, -2, 6]]); cloud(g, 144, 76, [[-9, -2, 5], [-1, -5, 7], [8, -2, 5]]); cloud(g, 99, 66, [[-7, -1, 4], [0, -4, 6], [7, -1, 4]]); cloud(g, 130, 146, [[-13, -2, 5], [-3, -5, 8], [8, -3, 6], [15, -1, 3]]);
+  return g;
+};
+window.draw = (size, back, zoom = 1, round = 0) => { const g = window.logo().canvas(), c = document.createElement('canvas'); c.width = c.height = size; const x = c.getContext('2d'); if (round) { x.beginPath(); x.roundRect(0, 0, size, size, round * size); x.clip(); } if (back) { x.fillStyle = PAL[3]; x.fillRect(0, 0, size, size); } const k = size / S * zoom; x.imageSmoothingEnabled = k < 1 || k % 1 !== 0; x.imageSmoothingQuality = 'high'; x.drawImage(g, (size - S * k) / 2, (size - S * k) / 2, S * k, S * k); return c.toDataURL().split(',')[1]; };
+document.body.innerHTML = `<img src="data:image/png;base64,${window.draw(576, true)}">`;
+</script>

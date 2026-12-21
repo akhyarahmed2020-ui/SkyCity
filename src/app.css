@@ -1,0 +1,11 @@
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+html,body{margin:0;overflow:hidden;background:#3a3a3a}
+button{font-family:inherit;font-size:inherit;color:inherit;border:0;border-radius:0;padding:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px dashed #5a5a5a;outline-offset:4px}
+.px{background:#dcdcdc;color:#3a3a3a;box-shadow:0 -2px 0 #3a3a3a,0 2px 0 #3a3a3a,-2px 0 0 #3a3a3a,2px 0 0 #3a3a3a,inset 0 0 0 2px #dcdcdc,inset 0 0 0 4px #3a3a3a}
+.ink{background:#3a3a3a;color:#dcdcdc;box-shadow:0 -2px 0 #3a3a3a,0 2px 0 #3a3a3a,-2px 0 0 #3a3a3a,2px 0 0 #3a3a3a,inset 0 0 0 2px #3a3a3a,inset 0 0 0 3px #dcdcdc}
+.off{background:#c4c4c4;color:#4a4a4a;box-shadow:0 -2px 0 #5a5a5a,0 2px 0 #5a5a5a,-2px 0 0 #5a5a5a,2px 0 0 #5a5a5a;cursor:default}
+img{image-rendering:pixelated;flex-shrink:0}
+.scroll{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#5a5a5a #dcdcdc}
+:root{--top:max(44px,calc(var(--safe-area-inset-top,0px) + 10px));--bottom:max(24px,calc(var(--safe-area-inset-bottom,0px) + 12px))}
+html,body{height:100%;overscroll-behavior:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}

@@ -1,17 +1,19 @@
-# Floating Islands
+# SkyCity
 
 A calm focus game. Finish Pomodoro sessions to earn coins, and grow a small pixel-art island into a futuristic city.
 
-This repository holds the interactive design schematic. The real game has not been started.
+![SkyCity logo](docs/logo.png)
 
 ## What is here
 
-- `schematic/Main.dc.html`: the whole schematic, for a Galaxy S24 Ultra screen (412×915). It is a Claude Design canvas file, so it plays inside Claude and not by opening it in a browser.
-- `schematic/canvas.json`: the canvas layout and notes.
-- `schematic/src/`: the editable source. `game.js` holds every building, level, price, rule and island shape, plus the pixel art. `comp.js` is the behaviour, `view.html` the screens and `icons.js` the icons.
-- `schematic/build.py`: puts the source together into `Main.dc.html`. Run `python3 schematic/build.py` after an edit.
+- **The game:** `src/` for code and `config/` for every building, price, level, rule and island shape.
+- **The Android app:** `android/`, built by the "Build Android APK" workflow.
+- **The design schematic it grew from:** `schematic/`. It plays inside Claude, not by opening the file in a browser.
+- **Notes:** `docs/` and `CHANGELOG.md`.
 
-## How it works (version 4)
+To run it in a browser: `npm install`, then `npm run dev`.
+
+## How it works
 
 - **Two ways to grow:** outwards in 7 expansions, from about 100 to 2,500 squares, and upwards through 8 levels, from Camp to Sky City.
 - **Every building has a job:** homes bring people, farms and shops support them from Village, and factories employ them from Town.
@@ -20,6 +22,8 @@ This repository holds the interactive design schematic. The real game has not be
 
 Art, prices and numbers are placeholders. Biomes are planned for later.
 
-## Versions
+## Schematic versions
 
-Each version is a tag: `v1` first schematic, `v2` city-scale island, `v3` growing islands and levels, `v4` buildings with jobs.
+Each one is a tag: `v1` first schematic, `v2` city-scale island, `v3` growing islands and levels, `v4` buildings with jobs.
+
+The font is Jersey 15, used under the SIL Open Font License 1.1.

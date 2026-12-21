@@ -1,0 +1,7 @@
+{
+  "appId": "app.skycity.game",
+  "appName": "SkyCity",
+  "webDir": "dist",
+  "android": { "backgroundColor": "#3a3a3a" },
+  "plugins": { "SystemBars": { "style": "DARK", "insetsHandling": "disable", "initialViewportFitValueHint": "cover" } }
+}
