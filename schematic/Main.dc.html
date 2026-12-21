@@ -33,17 +33,24 @@ img{image-rendering:pixelated;flex-shrink:0}
       <span style="display: flex; gap: 2px"><sc-for list="{{coinDigits}}" as="d" hint-placeholder-count="4"><span style="width: 18px; height: 28px; background: #3a3a3a; color: #dcdcdc; font-size: 28px; line-height: 27px; text-align: center">{{d.c}}</span></sc-for></span>
     </div>
     <button type="button" class="px" onClick="{{openCity}}" aria-label="Civilisation level: {{rankName}}" style="height: 50px; width: 172px; padding: 0 13px; pointer-events: auto; text-align: left">
-      <span style="display: flex; justify-content: space-between; align-items: baseline"><strong style="font-size: 23px; font-weight: 400">{{rankName}}</strong><span style="font-size: 17px">{{rankNo}}</span></span>
-      <span style="display: block; height: 9px; border: 2px solid #3a3a3a; margin-top: 1px"><span style="display: block; height: 5px; width: {{rankBar}}; background: #3a3a3a"></span></span>
+      <span style="display: flex; justify-content: space-between; align-items: baseline"><strong style="font-size: 23px; font-weight: 400">{{rankName}}</strong></span><span style="display: block; font-size: 18px; line-height: 1">{{peopleLine}}</span>
     </button>
   </div>
 
+  <sc-if value="{{showGoals}}" hint-placeholder-val="{{ true }}">
+  <button type="button" class="px" onClick="{{openGoals}}" aria-label="Next goals" style="position: absolute; left: 14px; right: 14px; top: 105px; padding: 6px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4px; text-align: left">
+    <span style="display: flex; align-items: center; gap: 8px; padding: 6px 8px; background: {{hot1}}; color: {{hotT1}}"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 12 12" shape-rendering="crispEdges" style="flex-shrink: 0"><path d="{{ic.up}}" fill="{{hotT1}}"></path></svg><span style="flex-grow: 1"><span style="display: block; font-size: 20px; line-height: 1; white-space: nowrap">{{gLevel}}</span><span style="display: block; font-size: 18px; line-height: 1.1; white-space: nowrap">{{gLevelSub}}</span><span style="display: block; height: 7px; border: 2px solid {{hotT1}}; margin-top: 2px"><span style="display: block; height: 3px; width: {{gLevelPct}}; background: {{hotT1}}"></span></span></span></span>
+    <span style="display: flex; align-items: center; gap: 8px; padding: 6px 8px; background: {{hot2}}; color: {{hotT2}}"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 12 12" shape-rendering="crispEdges" style="flex-shrink: 0"><path d="{{ic.land}}" fill="{{hotT2}}"></path></svg><span style="flex-grow: 1"><span style="display: block; font-size: 20px; line-height: 1; white-space: nowrap">{{gLand}}</span><span style="display: block; font-size: 18px; line-height: 1.1; white-space: nowrap">{{gLandSub}}</span><span style="display: block; height: 7px; border: 2px solid {{hotT2}}; margin-top: 2px"><span style="display: block; height: 3px; width: {{gLandPct}}; background: {{hotT2}}"></span></span></span></span>
+  </button>
+  </sc-if>
+
   <sc-if value="{{showToast}}" hint-placeholder-val="{{ false }}">
-  <div role="status" style="position: absolute; left: 24px; right: 24px; top: 112px; z-index: 3; display: flex; justify-content: center; pointer-events: none"><div class="ink" style="padding: 10px 16px; text-align: center">{{toast}}</div></div>
+  <div role="status" style="position: absolute; left: 24px; right: 24px; top: 184px; z-index: 3; display: flex; justify-content: center; pointer-events: none"><div class="ink" style="padding: 10px 16px; text-align: center">{{toast}}</div></div>
   </sc-if>
 
   <sc-if value="{{isHome}}" hint-placeholder-val="{{ true }}">
   <div style="position: absolute; left: 14px; bottom: 136px; display: flex; flex-direction: column; gap: 12px">
+    <button type="button" class="px" onClick="{{openMap}}" style="width: 62px; height: 62px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; font-size: 18px"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 12 12" shape-rendering="crispEdges" style="flex-shrink: 0"><path d="{{ic.map}}" fill="#3a3a3a"></path></svg>Map</button>
     <button type="button" class="px" onClick="{{openGuide}}" style="width: 62px; height: 62px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; font-size: 18px"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 12 12" shape-rendering="crispEdges"><path d="{{ic.book}}" fill="#3a3a3a"></path></svg>Guide</button>
     <button type="button" class="px" onClick="{{openBuild}}" style="width: 62px; height: 62px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; font-size: 18px"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 12 12" shape-rendering="crispEdges"><path d="{{ic.hammer}}" fill="#3a3a3a"></path></svg>Build</button>
   </div>
@@ -116,57 +123,71 @@ img{image-rendering:pixelated;flex-shrink:0}
     <sc-if value="{{isBuild}}" hint-placeholder-val="{{ false }}">
     <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 11px">
       <sc-for list="{{seeds}}" as="s" hint-placeholder-count="7">
-        <button type="button" class="px" onClick="{{s.pick}}" aria-label="{{s.aria}}" style="height: 134px; padding: 8px 4px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end">
-          <span style="display: flex; align-items: flex-end; justify-content: center; height: 66px; width: 100%; overflow: hidden; opacity: {{s.op}}"><img src="{{s.img}}" alt="" style="width: {{s.w}}; height: {{s.h}}"></span>
+        <button type="button" class="px" onClick="{{s.pick}}" aria-label="{{s.aria}}" style="height: 134px; padding: 8px 3px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end">
+          <span style="display: flex; align-items: flex-end; justify-content: center; height: 66px; width: 100%; overflow: hidden; opacity: {{s.op}}"><img src="{{s.src}}" alt="" style="width: {{s.w}}; height: {{s.h}}"></span>
           <strong style="font-size: 20px; font-weight: 400; margin-top: 4px">{{s.name}}</strong>
           <span style="display: flex; align-items: center; gap: 4px"><sc-if value="{{s.coin}}" hint-placeholder-val="{{ true }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 12 12" shape-rendering="crispEdges"><path d="{{ic.coin}}" fill="#3a3a3a"></path></svg></sc-if>{{s.cost}}</span>
         </button>
       </sc-for>
-      <div style="height: 134px; border: 2px dashed #5a5a5a; display: grid; place-items: center; text-align: center; color: #4a4a4a">More to come</div>
+      <div style="height: 134px; grid-column: span 3; border: 2px dashed #5a5a5a; display: grid; place-items: center; text-align: center; color: #4a4a4a">More buildings to come</div>
     </div>
     </sc-if>
 
     <!-- Building panel -->
     <sc-if value="{{isItem}}" hint-placeholder-val="{{ false }}">
-    <sc-if value="{{hasStages}}" hint-placeholder-val="{{ true }}">
-    <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3px">
-      <sc-for list="{{stages}}" as="g" hint-placeholder-count="4">
-        <div style="padding: 6px 0 8px; display: flex; flex-direction: column; align-items: center; text-align: center; background: {{g.bg}}">
-          <span style="display: flex; align-items: flex-end; justify-content: center; width: 100%; height: 150px; overflow: hidden; opacity: {{g.op}}"><img src="{{g.img}}" alt="" style="width: {{g.w}}; height: {{g.h}}"></span>
-          <span style="margin-top: 5px; line-height: 1">{{g.name}}</span><span style="font-size: 18px; color: #444444">{{g.tag}}</span>
-        </div>
-      </sc-for>
+    <div style="display: grid; grid-template-columns: minmax(0, 1fr) 24px minmax(0, 1fr); align-items: center; gap: 6px; background: #c6c6c6; padding: 14px 8px 12px">
+      <div style="text-align: center"><span style="display: flex; align-items: flex-end; justify-content: center; min-height: 90px"><img src="{{now.src}}" alt="" style="width: {{now.w}}; height: {{now.h}}"></span><div style="font-size: 22px; line-height: 1; margin-top: 8px">{{now.name}}</div><div>{{now.line}}</div></div>
+      <sc-if value="{{hasNext}}" hint-placeholder-val="{{ true }}"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 12 12" shape-rendering="crispEdges"><path d="{{ic.play}}" fill="#3a3a3a"></path></svg><div style="text-align: center; align-self: end"><span style="display: flex; align-items: flex-end; justify-content: center; min-height: 90px; opacity: {{next.op}}"><img src="{{next.src}}" alt="" style="width: {{next.w}}; height: {{next.h}}"></span><div style="font-size: 22px; line-height: 1; margin-top: 8px">{{next.name}}</div><div>{{next.line}}</div></div></sc-if>
+    </div>
+    <div style="display: flex; gap: 14px; margin-top: 18px">
+      <button type="button" class="px" onClick="{{startMove}}" style="flex: 1 1 0; height: 58px; font-size: 23px">Move</button>
+      <sc-if value="{{canClear}}" hint-placeholder-val="{{ false }}"><button type="button" class="px" onClick="{{clear}}" style="flex: 1 1 0; height: 58px; font-size: 23px">Clear</button></sc-if>
+      <button type="button" class="{{upCls}}" onClick="{{upgrade}}" aria-disabled="{{upOff}}" style="flex: 2 1 0; height: 58px; font-size: 22px">{{upLabel}}</button>
     </div>
     </sc-if>
-    <div style="display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 14px; margin-top: 16px">
-      <button type="button" class="px" onClick="{{startMove}}" style="height: 58px; font-size: 23px">Move</button>
-      <button type="button" class="{{upCls}}" onClick="{{upgrade}}" aria-disabled="{{upOff}}" style="height: 58px; font-size: 23px">{{upLabel}}</button>
+
+    <!-- Next goals -->
+    <sc-if value="{{isGoals}}" hint-placeholder-val="{{ false }}">
+    <sc-for list="{{paths}}" as="p" hint-placeholder-count="2"><div style="border-top: 2px solid #989898; padding: 12px 0 16px">
+      <div style="font-size: 27px; line-height: 1">{{p.title}}</div><div style="color: #444444; margin: 2px 0 8px">{{p.sub}}</div>
+      <sc-for list="{{p.rows}}" as="r" hint-placeholder-count="2"><div style="display: flex; align-items: center; gap: 10px; padding: 4px 0; font-size: 22px"><span style="width: 20px; height: 20px; border: 3px solid #3a3a3a; padding: 2px"><span style="display: block; width: 10px; height: 10px; background: {{r.tick}}"></span></span><span style="flex-grow: 1">{{r.name}}</span><span>{{r.val}}</span></div></sc-for>
+      <button type="button" class="{{p.cls}}" onClick="{{p.act}}" aria-disabled="{{p.off}}" style="width: 100%; height: 54px; margin-top: 10px; font-size: 23px">{{p.cta}}</button>
+    </div></sc-for>
+    <sc-if value="{{allDone}}" hint-placeholder-val="{{ false }}"><p style="margin: 0 0 14px">This island is complete. Open the map to settle a new one.</p><button type="button" class="ink" onClick="{{openMap}}" style="height: 56px; font-size: 23px">Open the map</button></sc-if>
+    </sc-if>
+
+    <!-- Islands -->
+    <sc-if value="{{isMap}}" hint-placeholder-val="{{ false }}">
+    <div class="scroll" style="flex: 1 1 0; background: #3a3a3a {{seaBg}}; image-rendering: pixelated; padding: 14px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-content: start">
+      <sc-for list="{{islands}}" as="q" hint-placeholder-count="1"><button type="button" onClick="{{q.go}}" style="background: transparent; color: #dcdcdc; min-height: 212px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 8px"><img src="{{q.src}}" alt="" style="width: {{q.w}}; height: {{q.h}}; margin: auto"><span class="px" style="width: 100%; padding: 8px 4px; text-align: center"><span style="display: block; font-size: 22px; line-height: 1">{{q.name}}</span><span style="display: block; font-size: 18px">{{q.line}}</span><span style="display: block; font-size: 18px; text-decoration: underline">{{q.tag}}</span></span></button></sc-for>
+      <button type="button" class="{{newCls}}" onClick="{{openShape}}" aria-disabled="{{newOff}}" style="min-height: 150px; align-self: end; padding: 12px 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 12 12" shape-rendering="crispEdges" style="flex-shrink: 0"><path d="{{ic.plus}}" fill="#3a3a3a"></path></svg><span style="font-size: 22px; line-height: 1">New island</span><span style="font-size: 18px; line-height: 1.05">{{newLine}}</span></button>
     </div>
+    </sc-if>
+    <sc-if value="{{isShape}}" hint-placeholder-val="{{ false }}">
+    <div class="scroll" style="flex: 1 1 0; background: #3a3a3a; padding: 10px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-content: start">
+      <sc-for list="{{shapes}}" as="q" hint-placeholder-count="5"><button type="button" onClick="{{q.pick}}" aria-pressed="{{q.on}}" style="background: transparent; color: #dcdcdc; border: {{q.ring}}; min-height: 156px; padding: 8px 4px; display: flex; flex-direction: column; align-items: center"><img src="{{q.src}}" alt="" style="width: {{q.w}}; height: {{q.h}}; flex-shrink: 0; margin: auto"><span style="font-size: 22px; line-height: 1; margin-top: 6px">{{q.name}}</span><span style="font-size: 18px; line-height: 1.05">{{q.line}}</span></button></sc-for>
+    </div>
+    <button type="button" class="ink" onClick="{{settle}}" style="flex-shrink: 0; height: 58px; margin-top: 16px; font-size: 23px">{{settleLabel}}</button>
     </sc-if>
 
     <!-- Game guide -->
     <sc-if value="{{isGuide}}" hint-placeholder-val="{{ false }}">
-    <div style="flex-shrink: 0; display: grid; grid-template-columns: 50px 56px 56px minmax(0, 1fr) 72px; gap: 9px; margin-bottom: 14px"><sc-for list="{{tabs}}" as="t" hint-placeholder-count="5"><button type="button" class="{{t.cls}}" onClick="{{t.pick}}" aria-pressed="{{t.on}}" style="height: 46px; font-size: 20px">{{t.name}}</button></sc-for></div>
+    <div style="flex-shrink: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; margin-bottom: 14px"><sc-for list="{{tabs}}" as="t" hint-placeholder-count="5"><button type="button" class="{{t.cls}}" onClick="{{t.pick}}" aria-pressed="{{t.on}}" style="height: 46px; font-size: 20px">{{t.name}}</button></sc-for></div>
     <div class="scroll" style="flex: 1 1 0; margin: 0 -6px; padding: 2px 6px 10px">
       <sc-if value="{{tCity}}" hint-placeholder-val="{{ true }}">
-        <div style="font-size: 44px; line-height: 1">{{rankName}}</div>
-        <div style="height: 14px; border: 2px solid #3a3a3a; margin: 8px 0 6px"><div style="height: 10px; width: {{rankBar}}; background: #3a3a3a"></div></div>
-        <div>{{rankLine}}</div>
-        <p style="margin: 10px 0 14px; color: #444444">Every building gives points equal to its stage, so a hut is 1 and a tower is 4.</p>
-        <sc-for list="{{ranks}}" as="r" hint-placeholder-count="6"><div style="padding: 10px 12px; background: {{r.bg}}; color: {{r.fg}}; border-top: 2px solid #989898"><div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-size: 25px">{{r.name}}</span><span>{{r.tag}}</span></div><div>{{r.gives}}</div></div></sc-for>
+        <sc-for list="{{ranks}}" as="r" hint-placeholder-count="6"><div style="padding: 10px 12px; background: {{r.bg}}; color: {{r.fg}}; border-top: 2px solid #989898"><div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-size: 25px">{{r.name}}</span><span>{{r.tag}}</span></div><div>{{r.gives}}</div><div style="opacity: .85; font-size: 18px">{{r.need}}</div></div></sc-for>
+        <div style="font-size: 27px; border-top: 2px solid #989898; padding: 14px 0 6px">Island size</div>
+        <sc-for list="{{lands}}" as="q" hint-placeholder-count="8"><div style="display: flex; justify-content: space-between; gap: 10px; border-top: 2px solid #b4b4b4; padding: 7px 0"><span><span style="display: block; font-size: 21px; line-height: 1.05">{{q.sq}}</span><span style="font-size: 18px; color: #444444">{{q.line}}</span></span><span>{{q.tag}}</span></div></sc-for>
       </sc-if>
       <sc-if value="{{tBuild}}" hint-placeholder-val="{{ false }}">
         <sc-for list="{{book}}" as="b" hint-placeholder-count="7"><div style="border-top: 2px solid #989898; padding: 12px 0 14px">
           <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px"><span style="font-size: 27px; line-height: 1">{{b.name}}</span><span style="font-size: 18px; color: #444444; text-align: right">{{b.info}}</span></div>
           <div style="color: #444444">{{b.note}}</div>
-          <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: end; margin-top: 4px"><sc-for list="{{b.st}}" as="g" hint-placeholder-count="4"><div style="text-align: center"><span style="display: flex; align-items: flex-end; justify-content: center; max-height: 146px; overflow: hidden"><img src="{{g.img}}" alt="" style="width: {{g.w}}; height: {{g.h}}"></span><div style="line-height: 1; margin-top: 4px">{{g.name}}</div><div style="display: flex; justify-content: center; align-items: center; gap: 4px"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 12 12" shape-rendering="crispEdges"><path d="{{ic.coin}}" fill="#3a3a3a"></path></svg>{{g.cost}}</div></div></sc-for></div>
+          <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: end; gap: 16px 6px; margin-top: 10px"><sc-for list="{{b.st}}" as="g" hint-placeholder-count="6"><div style="text-align: center"><img src="{{g.src}}" alt="" style="width: {{g.w}}; height: {{g.h}}"><div style="line-height: 1; margin-top: 4px">{{g.name}}</div><div style="display: flex; justify-content: center; align-items: center; gap: 4px"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 12 12" shape-rendering="crispEdges" style="flex-shrink: 0"><path d="{{ic.coin}}" fill="#3a3a3a"></path></svg>{{g.cost}}</div><div style="font-size: 17px; line-height: 1; min-height: 17px; color: #444444">{{g.from}}</div></div></sc-for></div>
         </div></sc-for>
       </sc-if>
       <sc-if value="{{tRules}}" hint-placeholder-val="{{ false }}">
         <sc-for list="{{rules}}" as="r" hint-placeholder-count="5"><div style="border-top: 2px solid #989898; padding: 12px 0"><div style="font-size: 25px; line-height: 1.1">{{r.name}}</div><div style="color: #444444">{{r.line}}</div></div></sc-for>
-      </sc-if>
-      <sc-if value="{{tIsles}}" hint-placeholder-val="{{ false }}">
-        <sc-for list="{{isles}}" as="r" hint-placeholder-count="3"><div style="border-top: 2px solid #989898; padding: 12px 0"><div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-size: 25px">{{r.name}}</span><span>{{r.tag}}</span></div><div style="color: #444444">{{r.line}}</div></div></sc-for>
       </sc-if>
       <sc-if value="{{tOpts}}" hint-placeholder-val="{{ false }}">
         <div style="display: flex; flex-direction: column; gap: 14px; padding: 2px"><sc-for list="{{options}}" as="o" hint-placeholder-count="3"><button type="button" class="px" onClick="{{o.act}}" style="min-height: 60px; padding: 0 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px; text-align: left"><span style="font-size: 21px">{{o.name}}</span><span style="text-align: right">{{o.val}}</span></button></sc-for></div>
@@ -182,34 +203,52 @@ img{image-rendering:pixelated;flex-shrink:0}
 // GAME DATA. Add a building, level, rank, rule or island here and the
 // build menu, game guide and unlock rules pick it up. Trial values.
 // =====================================================================
-const BUILDS = {
-  house:    { name: 'House', size: 1, solid: true, rank: 0, cost: [4, 8, 16, 40], stages: ['Hut', 'Cottage', 'Town house', 'Tower'], note: 'Homes for your people' },
-  shop:     { name: 'Shop', size: 1, solid: true, rank: 1, cost: [6, 12, 24, 50], stages: ['Stall', 'Shop', 'Market hall', 'Trade tower'], note: 'Brings streets to life' },
-  workshop: { name: 'Workshop', size: 2, solid: true, rank: 2, cost: [10, 20, 40, 80], stages: ['Shed', 'Workshop', 'Factory', 'Tech tower'], note: 'Industry with chimneys' },
-  farm:     { name: 'Farm', size: 2, solid: true, rank: 1, cost: [6, 12, 24, 60], stages: ['Plot', 'Crop field', 'Greenhouse', 'Farm tower'], note: 'Fields at the city edge' },
+const BUILDS = { // rank: level that unlocks it. people: residents at each stage
+  house:    { name: 'House', size: 1, solid: true, rank: 0, cost: [4, 8, 16, 40, 100, 200], people: [2, 5, 12, 30, 70, 150], stages: ['Hut', 'Cottage', 'Town house', 'Tower', 'Glass tower', 'Sky spire'], note: 'The only place people live, so it drives your levels' },
+  shop:     { name: 'Shop', size: 1, solid: true, rank: 0, cost: [6, 12, 24, 50, 110, 220], stages: ['Stall', 'Shop', 'Market hall', 'Trade tower', 'Neon mall', 'Holo plaza'], note: 'Every level needs a few more' },
+  farm:     { name: 'Farm', size: 2, solid: true, rank: 0, cost: [6, 12, 24, 60, 130, 260], stages: ['Plot', 'Crop field', 'Greenhouse', 'Farm tower', 'Hydro dome', 'Sky garden'], note: 'Feeds a growing city' },
   tree:     { name: 'Tree', size: 1, solid: false, rank: 0, cost: [1, 2, 4, 10], stages: ['Sapling', 'Tree', 'Grove', 'Giant tree'], note: 'Keeps a side open and green' },
   lake:     { name: 'Lake', size: 1, solid: false, rank: 0, water: true, cost: [3, 4, 8, 15], stages: ['Pond', 'Lily pond', 'Boat lake', 'Fountain'], note: 'Squares join into one lake' },
-  road:     { name: 'Road', size: 1, solid: false, rank: 0, cost: [1], stages: ['Road'], note: 'Links up by itself' }
+  road:     { name: 'Road', size: 1, solid: false, rank: 0, cost: [1], stages: ['Road'], note: 'Links up by itself' },
+  workshop: { name: 'Workshop', size: 2, solid: true, rank: 1, cost: [10, 20, 40, 80, 160, 320], stages: ['Shed', 'Workshop', 'Factory', 'Tech tower', 'Robot works', 'Fusion core'], note: 'Industry, then technology' },
+  beacon:   { name: 'Beacon', size: 1, solid: true, rank: 4, cost: [20, 30, 50, 80, 140, 240], stages: ['Lamp', 'Lookout', 'Lighthouse', 'Grand light', 'Laser light', 'Star beacon'], note: 'A landmark to show off' },
+  hover:    { name: 'Hover home', size: 1, solid: true, rank: 7, stageRank: [7, 7, 7], cost: [150, 250, 400], people: [100, 200, 350], stages: ['Hover pod', 'Hover villa', 'Hover palace'], note: 'Floats above the ground' }
 };
-const RANKS = [ // civilisation levels: points = the stages of everything you built, added up
-  { name: 'Camp', at: 0, gives: 'Houses, trees, lakes and roads' },
-  { name: 'Hamlet', at: 12, gives: 'Shops and farms' },
-  { name: 'Village', at: 40, gives: 'Workshops, and stage 3 of everything' },
-  { name: 'Town', at: 100, gives: 'Stage 4: towers' },
-  { name: 'City', at: 500, gives: 'Room for a future unlock' },
-  { name: 'Metropolis', at: 2000, gives: 'Room for a future unlock' }
+// Path 1, upwards. Each level lists what you need to reach it.
+const LEVELS = [
+  { name: 'Camp', gives: 'Houses, shops, farms, trees, lakes and roads', need: {} },
+  { name: 'Hamlet', gives: 'Workshops', need: { people: 10 } },
+  { name: 'Village', gives: 'Stage 3 buildings', need: { people: 30, shop: 2, farm: 1 } },
+  { name: 'Town', gives: 'Stage 4: towers', need: { people: 65, shop: 4, farm: 2, workshop: 1 } },
+  { name: 'City', gives: 'Beacons, a new building', need: { people: 120, shop: 6, farm: 3, workshop: 2 } },
+  { name: 'Metropolis', gives: 'Stage 5: glass towers and more', need: { people: 200, shop: 8, farm: 4, workshop: 4 } },
+  { name: 'Neon City', gives: 'Stage 6: sky spires and more', need: { people: 320, shop: 10, farm: 5, workshop: 6 } },
+  { name: 'Sky City', gives: 'Hover homes, and a new island', need: { people: 480, shop: 12, farm: 6, workshop: 8 } }
 ];
-const STAGE_RANK = [0, 0, 2, 3]; // rank needed for each upgrade stage
+const STAGE_RANK = [0, 0, 2, 3, 5, 6]; // level needed for each upgrade stage
+// Path 2, outwards. level: the level you need first, one step behind the land.
+const LANDS = [
+  { squares: 100 }, { squares: 196, builds: 6, coins: 20, level: 0 }, { squares: 324, builds: 14, coins: 40, level: 1 }, { squares: 529, builds: 24, coins: 70, level: 2 },
+  { squares: 784, builds: 36, coins: 110, level: 3 }, { squares: 1156, builds: 50, coins: 160, level: 4 }, { squares: 1681, builds: 66, coins: 220, level: 5 }, { squares: 2500, builds: 84, coins: 300, level: 6 }
+];
+// Island shapes. f(x, y) is above 0 on land, in squares seen from above; gem is where you start.
+const SHAPES = {
+  round:    { name: 'Round', line: 'Open and easy', gem: [0, 4], f: (x, y) => 29 - Math.hypot(x, y) },
+  crescent: { name: 'Crescent', line: 'Arms round a bay', gem: [-22, 0], f: (x, y) => Math.min(36 - Math.hypot(x, y), Math.hypot(x - 17, y) - 25) },
+  ridge:    { name: 'Long ridge', line: 'Narrow and tall', gem: [0, 24], f: (x, y) => 15 - Math.hypot(x + Math.sin(y / 13) * 6, Math.max(0, Math.abs(y) - 30)) },
+  ring:     { name: 'Lagoon ring', line: 'Land round a lake', gem: [0, 25], f: (x, y) => 9 - Math.abs(Math.hypot(x, y) - 25) },
+  isles:    { name: 'Isles', line: 'One big, many small', gem: [0, 3], hop: true, f: (x, y) => Math.max(15 - Math.hypot(x, y), 11.5 - Math.hypot(x - 25, y + 13), 11.5 - Math.hypot(x + 25, y + 11), 12 - Math.hypot(x - 17, y - 25), 11 - Math.hypot(x + 18, y - 25), 9 - Math.hypot(x, y + 27)) }
+};
 const RULES = [
   ['Keep one side open', 'A building needs at least one side that is not another building. Grass, trees, roads and water all count as open.'],
   ['Do not box in neighbours', 'You cannot place a building that closes the last open side of the one next door.'],
-  ['Give the gemstone space', 'Nothing can be built right around the gemstone.'],
+  ['Give the gemstone space', 'Nothing can be built on the squares around the gemstone.'],
   ['Stay on dry land', 'Everything goes on free squares of the island. The sea is off limits.'],
-  ['Grow in order', 'Stage 3 needs a Village and stage 4 needs a Town.']
+  ['Two ways to grow', 'Level up with people, shops, farms and workshops. Grow your land with buildings and coins. Land can be one step ahead of your level.'],
+  ['Settle a new island', 'Each Sky City earns you one new island. You choose its shape, and your other islands stay saved. Coins are shared.']
 ];
-const ISLANDS = [['Grey Island', 'You are here. Meadows, forest and mountains.', 'Open'], ['Second island', 'Still to be designed, with its own land and buildings.', 'Later'], ['Third island', 'Still to be designed.', 'Later']];
 const TIMERS = [{ name: 'Short', focus: 15, rest: 3, long: 10 }, { name: 'Classic', focus: 25, rest: 5, long: 15 }, { name: 'Deep', focus: 50, rest: 10, long: 20 }];
-const ROUNDS = 4, START_COINS = 80, KEY = 'idle-island-schematic-city-1';
+const ROUNDS = 4, START_COINS = 12, KEY = 'idle-island-schematic-grow-1', NAMES = ['Grey Island', 'Second Island', 'Third Island', 'Fourth Island', 'Fifth Island', 'Sixth Island'];
 const PAL = ['', '#3a3a3a', '#5a5a5a', '#989898', '#dcdcdc'];
 
 // ---- Pixel art engine: 4 greys, light from the left, 32x16 squares ----
@@ -256,6 +295,8 @@ class Px {
       this.set(x, y, e ? 1 : dith(base - (x - cx) / rx * 1.35 - (y - cy) / ry * .7 + (hash(x, y) - .5) * .7, x, y));
     }
   }
+  disc(cx, cy, rx, h, top, side) { const ry = rx / 2; for (let x = -rx; x <= rx; x++) { const e = Math.sqrt(Math.max(0, 1 - x * x / rx / rx)) * ry; for (let y = Math.round(cy - e); y <= cy + e + h; y++) { const on = y <= cy + e; this.set(cx + x, y, Math.abs(x) >= rx - .5 || y < cy - e + 1 || y > cy + e + h - 1 || (on && y > cy + e - 1) ? 1 : on ? (typeof top === 'function' ? top(x, y) : top) : (typeof side === 'function' ? side(x, y) : side)); } } }
+  dome(cx, cy, r, f) { for (let x = -r; x <= r; x++) { const t = Math.sqrt(r * r - x * x), b = Math.sqrt(Math.max(0, r * r - x * x)) / 2; for (let y = Math.round(cy - t); y <= cy + b; y++) this.set(cx + x, y, Math.abs(x) >= r - .5 || y < cy - t + 1 || y > cy + b - 1 ? 1 : f(x, y - cy)); } }
   pine(cx, by, w, h, t = 0) { // layered fir tree
     for (let y = 0; y < h; y++) { const q = y / h, r = Math.max(.6, (((y % 5) / 5) * .45 + q * .75) * w); for (let x = -Math.floor(r); x <= r; x++) this.set(cx + x, by - 2 - h + y, Math.abs(x) > r - 1.1 ? 1 : x < -r * .15 ? dith(3.3, x & 7, y) : dith(1.7 + t, x & 7, y)); }
     this.set(cx, by - 1, 1); this.set(cx, by - 2, 1); this.set(cx, by, 1);
@@ -312,57 +353,98 @@ const ART = {
   ],
   road: [() => {}]
 };
+// ---- Futuristic stages ----
+const glass = (d, k = 1) => (x, y) => { const q = ((x * k + y * 1) % 17 + 17) % 17; return y % 5 === 0 ? 1 : q < 3 ? 4 : dith(d, x, y); };
+const neon = (x, y) => y % 4 === 0 ? 4 : 1;
+ART.house.push(
+  (g, v) => { g.box(.1, .1, .9, .9, 0, 5, 4, shd2, 3); g.box(.17, .17, .83, .83, 5, 74 + v * 3, glass(3.2), glass(2, -1), 4); const z = 74 + v * 3; g.box(.3, .3, .7, .7, z, z + 6, 4, 2, 3); const p = g.P(.5, .5, z + 6); g.line(p, [p[0], p[1] - 8], 1); g.set(p[0] - 1, p[1] - 8, 1); g.set(p[0] + 1, p[1] - 8, 1); g.line(g.P(.83, .83, 5), g.P(.83, .83, z), 4); },
+  (g, v) => { const c = g.P(.5, .5, 0), x = c[0], y = c[1]; g.disc(x, y - 3, 14, 4, 4, 2); [[9, 6, 34], [7, 40, 28], [5, 68, 20]].forEach(([w, z, h]) => { for (let b = 0; b < h; b++) for (let a = -w; a <= w; a++) g.set(x + a, y - z - b + Math.sqrt(Math.max(0, w * w - a * a)) * .4, Math.abs(a) === w ? 1 : b % 5 === 0 ? 1 : a < -w * .35 ? 4 : dith(3 - a / w * 1.3, a & 7, b)); g.disc(x, y - z - h, w + 3, 2, 4, 2); }); g.line([x, y - 90], [x, y - 108], 1); g.disc(x, y - 97, 5 + (v & 1), 1, 3, 1); g.set(x, y - 109, 1); });
+ART.shop.push(
+  g => { g.box(.06, .06, .94, .94, 0, 24, neon, neon, 4); const a = g.P(.06, .94, 0), b = g.P(.94, .94, 0); g.rect(0, a, 3, 0, 9, 8, 4); g.rect(0, a, 5, 0, 5, 7, 1); g.rect(1, b, 2, 9, 11, 11, (x, y) => x === 0 || y === 0 || x === 10 || y === 10 ? 4 : hash(x, y >> 1) > .5 ? 4 : 2); g.box(.3, .3, .74, .74, 24, 52, glass(2.8), glass(1.9, -1), 3); g.rect(0, g.P(.3, .74, 24), 1, 8, 6, 16, (x, y) => x === 0 || x === 5 || y === 0 || y === 15 ? 1 : y % 4 < 2 ? 4 : 1); const p = g.P(.52, .52, 52); g.line(p, [p[0], p[1] - 8], 1); g.disc(p[0], p[1] - 9, 5, 1, 4, 1); },
+  g => { const c = g.P(.5, .5, 0), x = c[0], y = c[1]; g.disc(x, y - 4, 15, 5, 4, neon); g.disc(x, y - 9, 10, 4, 3, 2); g.dome(x, y - 14, 8, (a, b) => dith(3.4 - a * .15 + b * .03, a & 7, b & 7)); for (let q = 0; q < 26; q++) { const w = Math.round(q * .42); g.set(x - w, y - 24 - q, q % 3 ? 3 : 0); g.set(x + w, y - 24 - q, q % 3 ? 2 : 0); } g.dome(x, y - 54, 11, (a, b) => (a + 22) % 6 === 0 || (b + 22) % 6 === 0 ? 1 : dith(3.6 - a * .12, a & 7, b & 7)); for (let a = 0; a < 6.28; a += .05) if (Math.sin(a) > -.3) g.set(x + Math.cos(a) * 17, y - 54 + Math.sin(a) * 5, 1); });
+ART.farm.push(
+  g => { crop(g, 1, true); fence(g, .03, .97, .97, .97); fence(g, .97, .97, .97, .03); const c = g.P(.5, .5, 0), x = c[0], y = c[1]; g.disc(x, y, 25, 4, 4, 2); [[-11, -2], [9, -4], [-1, 3], [0, -8]].forEach(([a, b]) => { g.line([x + a, y + b], [x + a, y + b - 4], 1); g.blob(x + a, y + b - 8, 5, 6); }); for (let a = 0; a < 6.3; a += .02) { g.set(x + Math.cos(a) * 23, y - 1 + (Math.sin(a) < 0 ? Math.sin(a) * 28 : Math.sin(a) * 11), 1); } [-12, 0, 12].forEach(q => { for (let t = -28; t < 10; t++) { const k = Math.sqrt(Math.max(0, 1 - (t / 28) ** 2)); if (t < 0 || q === 0) g.set(x + q * k, y - 1 + t, 1); } }); for (let q = 0; q < 9; q++) { g.set(x - 15 + q * .5, y - 12 - q, 4); g.set(x - 14 + q * .5, y - 12 - q, 4); } },
+  g => { const c = g.P(.5, .5, 0), x = c[0], y = c[1]; crop(g, 1, true); fence(g, .03, .97, .97, .97); fence(g, .97, .97, .97, .03); g.disc(x, y + 1, 13, 4, 4, 2); for (let z = 0; z < 88; z++) for (let a = -3; a <= 3; a++) g.set(x + a, y - z, Math.abs(a) === 3 ? 1 : a < 0 ? 4 : z % 4 === 0 ? 1 : 2); [[22, 26], [18, 54], [13, 82]].forEach(([w, z]) => { g.disc(x, y - z, w, 4, (a, b) => dith(3.5, a & 7, b), neon); const n = Math.round(w / 3); for (let k = 0; k < n; k++) { const t = k / n * 6.28 + z, X = x + Math.cos(t) * w * .68, Y = y - z + Math.sin(t) * w * .32; g.blob(X, Y - 4, 4, 5); } }); });
+ART.workshop.push(
+  g => { g.box(.06, .06, .94, .94, 0, 16, 4, shd, 4); const a = g.P(.06, .94, 0), b = g.P(.94, .94, 0); g.rect(0, a, 3, 5, 24, 5, (x, y) => y === 0 || y === 4 || x % 6 === 0 ? 1 : 3); g.rect(1, b, 4, 0, 9, 11, (x, y) => x === 0 || x === 8 || y === 10 ? 1 : y % 3 ? 2 : 1); g.rect(1, b, 16, 5, 11, 5, 1); const c = g.P(.36, .36, 16); g.disc(c[0], c[1], 16, 3, 4, 2); g.dome(c[0], c[1] - 1, 13, (x, y) => (x + 26) % 7 === 0 ? 1 : dith(3.6 - x * .1, x & 7, y & 7)); const arm = (X, Y, s) => { g.line([X, Y], [X, Y - 17], 1); g.line([X + 1, Y], [X + 1, Y - 17], 3); g.line([X - 1, Y], [X - 1, Y - 17], 1); g.line([X, Y - 17], [X + 11 * s, Y - 24], 1); g.line([X, Y - 16], [X + 11 * s, Y - 23], 1); g.line([X + 11 * s, Y - 24], [X + 13 * s, Y - 14], 1); g.blob(X, Y - 17, 2.5, 2.5); g.blob(X + 11 * s, Y - 24, 2, 2); }; const p = g.P(.84, .3, 16), q = g.P(.28, .86, 16); arm(p[0], p[1], -1); arm(q[0], q[1], 1); const e = g.P(.36, .36, 30); g.line(e, [e[0], e[1] - 12], 1); g.disc(e[0], e[1] - 13, 4, 1, 4, 1); },
+  g => { g.box(.05, .05, .95, .95, 0, 10, 4, shd, 4); const a = g.P(.05, .95, 0), b = g.P(.95, .95, 0); for (let k = 0; k < 5; k++) { g.rect(0, a, 3 + k * 5, 3, 3, 4, 1); g.rect(1, b, 3 + k * 5, 3, 3, 4, 1); } [[.14, .14], [.86, .14], [.14, .86], [.86, .86]].forEach(([u, v]) => { const p = g.P(u, v, 10); for (let z = 0; z < 48; z++) for (let q = -2; q <= 2; q++) g.set(p[0] + q, p[1] - z, Math.abs(q) === 2 || z % 8 === 0 ? 1 : q < 0 ? 4 : 3); g.blob(p[0], p[1] - 50, 3.5, 3.5); }); const c = g.P(.5, .5, 10), x = c[0], y = c[1]; g.disc(x, y, 15, 3, 1, 2); g.dome(x, y - 34, 17, (p, q) => { const r = Math.hypot(p + 5, q + 6); return r < 4 ? 4 : dith(4.2 - r * .13, p & 7, q & 7); }); const ring = (R, k, o) => { for (let t = 0; t < 6.28; t += .02) { const X = Math.cos(t) * R, Y = Math.sin(t) * R * .3 + X * k; if (Math.sin(t) > -.1) { g.set(x + X, y - 30 + o + Y, 1); g.set(x + X, y - 29 + o + Y, 4); g.set(x + X, y - 28 + o + Y, 1); } } }; ring(23, .22, 0); ring(23, -.22, 0); });
+ART.beacon = [
+  g => { const c = g.P(.5, .5, 0); g.disc(c[0], c[1], 6, 2, 4, 2); g.line(c, [c[0], c[1] - 15], 1); g.line([c[0] + 1, c[1]], [c[0] + 1, c[1] - 15], 1); g.box(.4, .4, .6, .6, 15, 21, 4, 3, 1); },
+  g => { [[.28, .28], [.72, .28], [.28, .72], [.72, .72]].forEach(([a, b]) => g.line(g.P(a, b, 0), g.P(.5 + (a - .5) * .75, .5 + (b - .5) * .75, 24), 1)); g.line(g.P(.28, .72, 2), g.P(.68, .68, 20), 1); g.line(g.P(.72, .72, 2), g.P(.32, .68, 20), 1); g.line(g.P(.72, .28, 2), g.P(.68, .68, 20), 1); g.box(.24, .24, .76, .76, 24, 33, plank, plankS, 3); g.pyr(.18, .18, .82, .82, 33, 9, roofB, roofC); pane(g, 0, g.P(.24, .76, 24), 3, 3, 3, 4); },
+  g => lightTower(g, 7, 34, 0), g => { g.box(.5, .1, .94, .5, 0, 9, 4, shd, 3); g.gable(.5, .1, .94, .5, 9, 7, roofB, shd); lightTower(g, 8, 52, 1); },
+  g => { lightTower(g, 8, 60, 2); const c = g.P(.5, .5, 0); for (let k = 0; k < 14; k++) { g.set(c[0] - 6 - k, c[1] - 67 - k * .3, k % 2 ? 1 : 3); g.set(c[0] + 6 + k, c[1] - 67 - k * .3, k % 2 ? 1 : 3); } },
+  g => { const c = g.P(.5, .5, 0), x = c[0], y = c[1]; g.disc(x, y - 2, 13, 5, 4, neon); [-9, 9].forEach(s => { for (let z = 0; z < 48; z++) { const X = x + s * (1 - Math.sin(z / 48 * 1.6) * .1) + (z > 34 ? -Math.sign(s) * (z - 34) * .2 : 0); g.set(X - 1, y - 6 - z, 1); g.set(X, y - 6 - z, z % 6 ? 4 : 1); g.set(X + 1, y - 6 - z, 1); } }); g.poly([[x, y - 92], [x + 8, y - 72], [x, y - 44], [x - 8, y - 72]], (a, b) => dith(a < x ? 4 : 2.3, a, b)); g.line([x, y - 92], [x, y - 44], 1); g.line([x - 8, y - 72], [x + 8, y - 72], 1); for (let a = 0; a < 6.28; a += .05) if (Math.sin(a) > -.2) g.set(x + Math.cos(a) * 14, y - 70 + Math.sin(a) * 5, 1); }
+];
+const lightTower = (g, w, h, k) => { const c = g.P(.5, .5, 0), x = c[0], y = c[1]; g.disc(x, y, w + 4, 3, 4, 2); for (let z = 0; z < h; z++) { const r = Math.round(w - z / h * w * .35); for (let a = -r; a <= r; a++) { const band = Math.floor(z / (h / 5)) & 1; g.set(x + a, y - z + Math.sqrt(Math.max(0, r * r - a * a)) * .45, Math.abs(a) === r ? 1 : band ? (a < 0 ? 2 : 1) : a < r * .3 ? 4 : 3); } } const t = y - h; g.disc(x, t, w, 2, 4, 1); g.box; for (let z = 1; z < 9; z++) for (let a = -3; a <= 3; a++) g.set(x + a, t - z, Math.abs(a) === 3 || a === 0 ? 1 : 4); for (let z = 0; z < 5; z++) for (let a = -4 + z; a <= 4 - z; a++) g.set(x + a, t - 9 - z, 1); if (k === 2) g.disc(x, t - 16, 6, 1, 4, 1); };
+const hoverBase = (g, w, z) => { const c = g.P(.5, .5, 0), x = c[0], y = c[1]; for (let a = -w; a <= w; a++) for (let b = -Math.floor(w / 2); b <= w / 2; b++) if (a * a + b * b * 4 < w * w * .8 && ((a + b) & 1)) g.set(x + a, y + b, 2); for (let k = 0; k < 4; k++) { g.set(x - 5 + k * 3, y - 3 - k % 2 * 3, 1); g.set(x - 5 + k * 3, y - 4 - k % 2 * 3, 3); } g.disc(x, y - z, w, 3, 4, neon); g.disc(x, y - z + 4, Math.round(w * .5), 3, 2, 1); g.disc(x, y - z, w, 3, 4, neon); return [x, y - z]; };
+ART.hover = [
+  g => { const [x, y] = hoverBase(g, 12, 16); g.dome(x, y - 1, 8, (a, b) => b > -4 && b < -1 ? 1 : dith(3.8 - a * .15, a & 7, b & 7)); },
+  g => { const [x, y] = hoverBase(g, 15, 20); g.dome(x - 3, y - 3, 7, (a, b) => b > -4 && b < -1 ? 1 : dith(3.8 - a * .15, a & 7, b & 7)); for (let z = 0; z < 22; z++) for (let a = -4; a <= 4; a++) g.set(x + 5 + a, y - z, Math.abs(a) === 4 || z % 5 === 0 ? 1 : a < 0 ? 4 : 3); g.disc(x + 5, y - 22, 6, 2, 4, 2); g.blob(x - 9, y + 1, 3, 4); },
+  g => { const [x, y] = hoverBase(g, 17, 24); [[-8, 26, 4], [8, 32, 4], [0, 46, 5]].forEach(([d, h, w]) => { for (let z = 0; z < h; z++) for (let a = -w; a <= w; a++) g.set(x + d + a, y - z + (d ? 0 : 3), Math.abs(a) === w || z % 6 === 0 ? 1 : a < 0 ? 4 : dith(2.6, a & 7, z)); for (let z = 0; z < 10; z++) for (let a = -Math.round(w - z * w / 10); a <= w - z * w / 10; a++) g.set(x + d + a, y - h - z + (d ? 0 : 3), a < 0 ? 3 : 1); }); g.blob(x - 13, y + 2, 3, 4); g.blob(x + 13, y + 2, 3, 4); }
+];
 const drawRock = v => { const g = new Px(76, 72, 32), by = 66; const peak = (cx, b, w, h, sd) => { for (let y = 0; y < h; y++) { const q = y / h, L = q * w * (.92 + hash(y >> 2, sd) * .16), R = q * w * (.92 + hash(y >> 2, sd + 5) * .16), m = Math.sin(y * .45 + sd) * 1.6 + (hash(y >> 1, sd + 9) - .5) * 2; for (let x = -Math.floor(L); x <= R; x++) { const e = x <= -L + 1 || x >= R - 1; const crack = hash((x + (y >> 1)) >> 1, (y >> 2) + sd * 7); g.set(cx + x, b - h + y, e ? 1 : x < m ? (crack > .86 ? 1 : dith(4.1 - q * .7, x & 7, y)) : (crack > .7 ? 3 : dith(1.9 - q * .4, x & 7, y))); } } };
   if (v & 1) { peak(50, by - 8, 20, 34, 3 + v); peak(26, by - 4, 24, 50, 7 + v); peak(48, by, 14, 18, 2 + v); } else { peak(24, by - 9, 19, 32, 5 + v); peak(42, by - 4, 27, 56, 1 + v); peak(20, by + 1, 13, 17, 8 + v); } return g; };
 // ---- The Generator: a floating, slowly turning gemstone ----
 const GF = 16;
-const drawGem = fr => { const g = new Px(96, 138), cx = 48, n = 8, th = fr / GF * Math.PI * 2 / n, ring = (r, y) => Array.from({ length: n }, (_, k) => { const a = th + k * Math.PI * 2 / n; return [cx + Math.cos(a) * r, y + Math.sin(a) * r * .32, Math.sin(a), a]; });
-  const crown = ring(20, 20), girdle = ring(35, 47), tip = [cx, 133], fc = (pts, a, up) => { if (Math.sin(a) < -.08) return; const li = Math.cos(a - 2.35), v = 2.75 + li * 1.45 + up; g.poly(pts, (x, y) => ((x * 2 + y) % 23 === 0 && v > 2.6) ? 4 : dith(v, x, y), 1); };
+const drawGem = fr => { const g = new Px(72, 100), cx = 36, n = 8, th = fr / GF * Math.PI * 2 / n, ring = (r, y) => Array.from({ length: n }, (_, k) => { const a = th + k * Math.PI * 2 / n; return [cx + Math.cos(a) * r, y + Math.sin(a) * r * .32, Math.sin(a), a]; });
+  const crown = ring(15, 15), girdle = ring(26, 35), tip = [cx, 96], fc = (pts, a, up) => { if (Math.sin(a) < -.08) return; const li = Math.cos(a - 2.35), v = 2.75 + li * 1.45 + up; g.poly(pts, (x, y) => ((x * 2 + y) % 23 === 0 && v > 2.6) ? 4 : dith(v, x, y), 1); };
   for (let k = 0; k < n; k++) { const j = (k + 1) % n, a = th + (k + .5) * Math.PI * 2 / n; fc([girdle[k], girdle[j], tip], a, -.25); fc([crown[k], crown[j], girdle[j], girdle[k]], a, .35); }
-  g.poly(crown, (x, y) => dith(4.2 - (x - cx + 20) / 46, x, y)); const c = ring(9, 20); g.poly(c, 4, 3); return g.canvas(); };
+  g.poly(crown, (x, y) => dith(4.2 - (x - cx + 15) / 34, x, y)); const c = ring(7, 15); g.poly(c, 4, 3); return g.canvas(); };
 const drawShard = () => { const g = new Px(9, 15); g.poly([[4, 0], [8, 5], [4, 14], [0, 5]], x => x < 4 ? 4 : 2); g.line([4, 0], [4, 14], 1); return g.canvas(); };
-// ---- Island shape ----
-const N = 88, HW = 16, HH = 8, MID = 88, GEM = { i: 55, j: 45, r: 3 };
-const coast = (u, v) => { const a = (u + v - MID) / 74, b = (u - v) / 47, e = (1 - Math.sqrt(a * a + b * b)) * 46; return e > 9 ? e : e + (smooth(u / 7 + 3, v / 7 + 8) - .5) * 11 + (smooth(u / 2.1, v / 2.1) - .5) * 2.4; };
-const LAND = new Uint8Array(N * N); for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) LAND[i * N + j] = coast(i + .5, j + .5) > 1.1 && coast(i, j) > .7 && coast(i + 1, j) > .7 && coast(i, j + 1) > .7 && coast(i + 1, j + 1) > .7 ? 1 : 0;
-const isLand = (i, j) => i >= 0 && j >= 0 && i < N && j < N && LAND[i * N + j] === 1;
-const nearGem = (i, j, s) => i + s > GEM.i - GEM.r && i <= GEM.i + GEM.r && j + s > GEM.j - GEM.r && j <= GEM.j + GEM.r;
+// ---- Island shape and growth ----
+const N = 88, HW = 16, HH = 8, C = 44, V = N + 1;
+const toXY = (u, v) => [(u - v) / 1.414 * 1.2, (u + v - 2 * C) / 1.414 / 1.2], toUV = (x, y) => { const a = y * 1.2 * 1.414, b = x / 1.2 * 1.414; return [C + (a + b) / 2, C + (a - b) / 2]; };
+const GEO = {}, BASE = {};
+const countLand = F => { const L = new Uint8Array(N * N); let n = 0; for (let i = 1; i < N - 1; i++) for (let j = 1; j < N - 1; j++) if (F[i * V + j] > .4 && F[(i + 1) * V + j] > .4 && F[i * V + j + 1] > .4 && F[(i + 1) * V + j + 1] > .4) { L[i * N + j] = 1; n++; } return [L, n]; };
+const baseOf = shape => { if (BASE[shape]) return BASE[shape]; const S = SHAPES[shape], F = new Float32Array(V * V), W = new Float32Array(V * V); for (let i = 0; i < V; i++) for (let j = 0; j < V; j++) W[i * V + j] = (smooth(i / 6 + 3, j / 6 + 8) - .5) * 6 + (smooth(i / 2.2, j / 2.2) - .5) * 1.6;
+  let lo = .6, hi = 1.6; for (let k = 0; k < 14; k++) { const z = (lo + hi) / 2; for (let i = 0; i < V; i++) for (let j = 0; j < V; j++) { const [x, y] = toXY(i, j); F[i * V + j] = S.f(x / z, y / z) * z + W[i * V + j]; } countLand(F)[1] < LANDS[LANDS.length - 1].squares ? lo = z : hi = z; }
+  const g = toUV(S.gem[0] * hi, S.gem[1] * hi).map(Math.round), gem = { i: g[0], j: g[1], r: 1 }, D = new Float32Array(V * V).fill(1e6); D[gem.i * V + gem.j] = 0; const wet = S.hop ? 1.15 : 5; // walking distance from the gemstone decides what appears first
+  for (let more = true, pass = 0; more && pass < 60; pass++) { more = false; for (let a = 0; a < V * V; a++) { const q = pass & 1 ? V * V - 1 - a : a, i = (q / V) | 0, j = q % V, m = F[q] > 0 ? 1 : wet; for (let di = -1; di <= 1; di++) for (let dj = -1; dj <= 1; dj++) { const x = i + di, y = j + dj; if (x < 0 || y < 0 || x >= V || y >= V || (!di && !dj)) continue; const d = D[x * V + y] + (di && dj ? 1.414 : 1) * m; if (d < D[q] - 1e-4) { D[q] = d; more = true; } } } }
+  for (let i = 0; i < V; i++) for (let j = 0; j < V; j++) { const near = Math.min(1, D[i * V + j] / 8); D[i * V + j] += (smooth(i / 4 + 50, j / 4) - .5) * 4 * near; }
+  return BASE[shape] = { F, D, gem }; };
+const geo = (shape, k) => { const key = shape + k; if (GEO[key]) return GEO[key]; const b = baseOf(shape), last = k >= LANDS.length - 1, F = new Float32Array(V * V), fill = R => { for (let q = 0; q < V * V; q++) F[q] = Math.min(b.F[q], R - b.D[q]); }; if (last) F.set(b.F); else { let lo = 3, hi = 140; for (let n = 0; n < 16; n++) { const R = (lo + hi) / 2; fill(R); countLand(F)[1] < LANDS[k].squares ? lo = R : hi = R; } fill(hi); }
+  const [land, n] = countLand(F); let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) if (land[i * N + j]) { const x = (i - j) * HW, y = (i + j + 1) * HH; x0 = Math.min(x0, x - 16); x1 = Math.max(x1, x + 16); y0 = Math.min(y0, y - 8); y1 = Math.max(y1, y + 8); }
+  return GEO[key] = { land, n, F, gem: b.gem, box: [x0, y0, x1, y1] }; };
+const onLand = (g, i, j) => i >= 0 && j >= 0 && i < N && j < N && g.land[i * N + j] === 1;
+const nearGem = (g, i, j, s) => i + s > g.gem.i - g.gem.r && i <= g.gem.i + g.gem.r && j + s > g.gem.j - g.gem.r && j <= g.gem.j + g.gem.r;
 const OX = 850, OY = 60, GW = 1700, GH = 1420;
 const seaTile = fr => { const W = 288, H = 180, cw = 36, ch = 20, nx = W / cw, ny = H / ch, g = new Px(W, H); const M = (a, n) => ((a % n) + n) % n;
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const px = x + Math.sin(y * Math.PI * 2 / 45) * 3, py = y + Math.sin(x * Math.PI * 2 / 48) * 2.2, a0 = Math.floor(px / cw), b0 = Math.floor(py / ch); let f = [1e9, 1e9, 1e9]; for (let a = a0 - 1; a <= a0 + 1; a++) for (let b = b0 - 1; b <= b0 + 1; b++) { const A = M(a, nx), B = M(b, ny), dx = (a + .1 + hash(A, B + 40) * .8) * cw - px, dy = ((b + .1 + hash(A + 60, B) * .8) * ch - py) * 1.7, D = Math.hypot(dx, dy); if (D < f[0]) f = [D, f[0], f[1]]; else if (D < f[1]) f = [f[0], D, f[1]]; else if (D < f[2]) f[2] = D; }
     const e = f[1] - f[0], knot = f[2] - f[0]; g.d[y * W + x] = knot < 4.6 && ((x + y + fr) & 1) ? 4 : e < 1.25 && (x + y * 2 + fr) % 3 !== 0 && hash(x >> 4, y >> 3) > .16 ? 3 + ((x + fr) & 1) : 1; }
   return g; };
-const drawGround = () => { const g = new Px(GW, GH);
-  for (let Y = 0; Y < GH; Y++) for (let X = 0; X < GW; X++) { const x = X - OX, y = Y - OY, u = (x / HW + y / HH) / 2, v = (y / HH - x / HW) / 2; const a = (u + v - MID) / 74, b = (u - v) / 47; if (a * a + b * b > 1.75) continue; const d = coast(u, v) * 11; if (d < -20) continue; let c = 0; const B = (BAY[(Y & 3) * 4 + (X & 3)] + .5) / 16;
-    if (d < 0) { if (d > -1.6) c = 1; else if (B < .75 + d / 22) c = d > -8 ? 4 : 3; }
+const drawGround = (G, next) => { const g = new Px(GW, GH), at = (F, u, v) => { const i = Math.max(0, Math.min(N - 1, u | 0)), j = Math.max(0, Math.min(N - 1, v | 0)), p = u - i, q = v - j, k = i * V + j; return (F[k] * (1 - p) + F[k + V] * p) * (1 - q) + (F[k + 1] * (1 - p) + F[k + V + 1] * p) * q; };
+  for (let Y = 0; Y < GH; Y++) for (let X = 0; X < GW; X++) { const x = X - OX, y = Y - OY, u = (x / HW + y / HH) / 2, v = (y / HH - x / HW) / 2; if (u < 0 || v < 0 || u >= N || v >= N) continue; const f = at(G.F, u, v); let c = 0;
+    if (f < -2) { if (next) { const e = at(next.F, u, v); if (e > 0 && e < .16 && ((X >> 2) & 1)) g.d[Y * GW + X] = 3; } continue; }
+    const d = f * 11 + (f < 2 ? (smooth(u * 1.3, v * 1.3) - .5) * 6 : 0), B = (BAY[(Y & 3) * 4 + (X & 3)] + .5) / 16;
+    if (d < 0) { if (d > -1.6) c = 1; else if (B < .75 + d / 22) c = d > -8 ? 4 : 3; else if (next) { const e = at(next.F, u, v); if (e > 0 && e < .16 && ((X >> 2) & 1)) c = 3; } }
     else if (d < 2) c = 1; else if (d < 11 && B > d / 11 + .25) c = 3;
     else { c = 4; const h = hash(x >> 2, y >> 1); if (h > .972 && (x & 3) < 2) c = (x & 3) ? 3 : 2; const p = u - Math.round(u), q = v - Math.round(v); if ((Math.abs(p) < .032 || Math.abs(q) < .032) && (x & 3) === 0) c = 3; }
     g.d[Y * GW + X] = c; }
-  // paved ring under the gemstone
-  const cx = (GEM.i - GEM.j) * HW, cy = (GEM.i + GEM.j + 1) * HH; for (let y = -58; y <= 58; y++) for (let x = -112; x <= 112; x++) { const r = Math.hypot(x / 2, y), an = Math.atan2(y, x / 2); if (r > 54) continue; let c = r > 52.6 ? 1 : r > 47 ? (Math.floor(an * 12 + 40) & 1 ? 4 : 2) : r > 45.6 ? 1 : r > 32 ? ((Math.floor(r) % 7 === 0) || Math.abs(Math.sin(an * 8)) < .06 ? 3 : 4) : r > 30.4 ? 1 : r > 25 ? 1 : r > 23.6 ? 4 : dith(1.2 + (24 - r) / 24 * 1.5, x, y); if (r > 25 && r <= 30.4 && Math.abs(Math.sin(an * 6)) > .93) c = 4; g.set(OX + cx + x, OY + cy + y, c); }
+  const cx = (G.gem.i - G.gem.j) * HW, cy = (G.gem.i + G.gem.j + 1) * HH; for (let y = -24; y <= 24; y++) for (let x = -47; x <= 47; x++) { const r = Math.hypot(x / 2, y), an = Math.atan2(y, x / 2); if (r > 22.6) continue; let c = r > 21.4 ? 1 : r > 18 ? (Math.floor(an * 8 + 40) & 1 ? 4 : 2) : r > 16.8 ? 1 : r > 14.6 ? 4 : r > 11 ? (Math.abs(Math.sin(an * 4)) > .92 ? 4 : 1) : r > 10 ? 4 : dith(1.2 + (10 - r) / 10 * 1.5, x, y); g.set(OX + cx + x, OY + cy + y, c); }
   return g; };
-// ---- Sample city, built from the same rules a player follows ----
-const makeCity = sample => { const out = [], occ = new Uint8Array(N * N); let id = 1; const S = t => BUILDS[t] ? BUILDS[t].size : 2;
-  const free = (i, j, s) => { for (let a = 0; a < s; a++) for (let b = 0; b < s; b++) if (!isLand(i + a, j + b) || occ[(i + a) * N + j + b]) return false; return !nearGem(i, j, s); };
-  const add = (t, i, j, l) => { const s = S(t); if (!free(i, j, s)) return false; out.push({ id: id++, t, i, j, l }); for (let a = 0; a < s; a++) for (let b = 0; b < s; b++) occ[(i + a) * N + j + b] = 1; return true; };
-  for (let i = 2; i < N - 2; i += 1) for (let j = 2; j < N - 2; j += 1) { const a = i + j - MID, b = i - j; if (a < -34 && Math.abs(b + 5) < 34 + (a + 34) * .2 && smooth(i / 5, j / 5) > .42 && hash(i, j) > .55) add('rock', i, j, 0); }
-  if (sample) {
-    const RI = [22, 27, 31, 36, 40, 45, 50, 60, 65, 69], RJ = [20, 24, 29, 33, 38, 51, 55, 60, 64, 69], gem = (i, j) => nearGem(i, j, 1);
-    const town = (i, j) => { const a = (i + j - MID - 2) / 46, b = (i - j) / 33; return Math.sqrt(a * a + b * b) + (smooth(i / 6, j / 6 + 20) - .5) * .5 < .86; };
-    const lake = (i, j) => { const x = i - 38, y = j - 57; return Math.hypot(x, y * .8) + (smooth(i / 2, j / 2) - .5) * 3 < 4.2; };
-    for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) if (lake(i, j)) add('lake', i, j, hash(i, j) > .93 ? 2 : hash(i, j) > .72 ? 1 : 0);
-    for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) { const main = (i === 50 && j > 20 && j < 74) || (j === 38 && i > 16 && i < 74); if ((RI.includes(i) || RJ.includes(j)) && town(i, j) || main && coast(i, j) > 3) add('road', i, j, 0); }
-    const road = (i, j) => i >= 0 && j >= 0 && i < N && j < N && R[i * N + j]; const R = new Uint8Array(N * N); out.forEach(o => { if (o.t === 'road') R[o.i * N + o.j] = 1; });
-    const side = (i, j, s) => { for (let k = 0; k < s; k++) if (road(i + k, j - 1) || road(i + k, j + s) || road(i - 1, j + k) || road(i + s, j + k)) return true; return false; };
-    for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) { if (!town(i, j)) continue; const b = i - j, a = i + j - MID, h = hash(i + 7, j + 3); if (b < -13 && a > -14 && side(i, j, 2) && h > .35) add('workshop', i, j, h > .93 ? 3 : h > .66 ? 2 : h > .45 ? 1 : 0); else if (b > 14 && a < 8 && side(i, j, 2) && h > .3) add('farm', i, j, h > .95 ? 3 : h > .85 ? 2 : h > .45 ? 1 : 0); }
-    for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) { if (!town(i, j) || !side(i, j, 1)) continue; const h = hash(i, j), core = Math.hypot(i - 41, j - 40) + (hash(j, i) - .5) * 7; if (h < .2) add('tree', i, j, 1 + (h > .08)); else if (hash(i + 31, j) > .83) add('shop', i, j, core < 6 && h > .6 ? 3 : core < 13 ? 2 : h > .5 ? 1 : 0); else add('house', i, j, core < 5 && h > .55 ? 3 : core < 12 && h > .5 ? 2 : h > .3 ? 1 : 0); }
-    for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) if (town(i, j)) { const h = hash(i + 3, j + 11); if (h > .45) add('tree', i, j, h > .97 ? 3 : h > .75 ? 2 : 1); }
-  } else { for (let k = 0; k < 6; k++) add('road', GEM.i - 9 + k, GEM.j, 0); }
-  for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) { const n = smooth(i / 5 + 30, j / 5) + smooth(i / 2, j / 2 + 9) * .35, h = hash(i + 17, j + 5); if (n > .84 && h > .25) add('tree', i, j, h > .55 ? 2 : 1); else if (h > .955) add('tree', i, j, 1); }
-  return out; };
-const pack = a => a.map(o => [o.t, o.i, o.j, o.l].join()).join(';'), unpack = s => s.split(';').map((q, k) => { const [t, i, j, l] = q.split(','); return { id: k + 1, t, i: +i, j: +j, l: +l }; });
-const pointsOf = items => items.reduce((n, o) => n + (BUILDS[o.t] && BUILDS[o.t].solid ? o.l + 1 : 0), 0);
-const rankOf = p => { let r = 0; RANKS.forEach((q, k) => { if (p >= q.at) r = k; }); return r; };
+// Wild trees and mountains that come with new land
+const wild = (G, old, items) => { const out = items.slice(), occ = new Uint8Array(N * N); let id = out.reduce((a, o) => Math.max(a, o.id), 0) + 1; out.forEach(o => { const s = o.t === 'rock' ? 2 : BUILDS[o.t].size; for (let a = 0; a < s; a++) for (let b = 0; b < s; b++) occ[(o.i + a) * N + o.j + b] = 1; });
+  const fresh = (i, j, s) => { for (let a = 0; a < s; a++) for (let b = 0; b < s; b++) if (!onLand(G, i + a, j + b) || (old && onLand(old, i + a, j + b)) || occ[(i + a) * N + j + b]) return false; return !nearGem(G, i, j, s); }, add = (t, i, j, l, s) => { out.push({ id: id++, t, i, j, l }); for (let a = 0; a < s; a++) for (let b = 0; b < s; b++) occ[(i + a) * N + j + b] = 1; };
+  if (old) for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) if (smooth(i / 4 + 70, j / 4) > .74 && hash(i, j) > .5 && fresh(i, j, 2)) add('rock', i, j, 0, 2);
+  for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) { const n = smooth(i / 4 + 30, j / 4), h = hash(i + 17, j + 5); if (fresh(i, j, 1)) { if (n > .66 && h > .35) add('tree', i, j, h > .7 ? 2 : 1, 1); else if (h > .955) add('tree', i, j, 1, 1); } } return out; };
+// A finished city for previewing, built inside the same rules a player follows
+const makeCity = shape => { const G = geo(shape, LANDS.length - 1), gm = G.gem, out = [], occ = new Uint8Array(N * N), R = new Uint8Array(N * N); let id = 1; const free = (i, j, s) => { for (let a = 0; a < s; a++) for (let b = 0; b < s; b++) if (!onLand(G, i + a, j + b) || occ[(i + a) * N + j + b]) return false; return !nearGem(G, i, j, s); };
+  const add = (t, i, j, l) => { const s = t === 'rock' ? 2 : BUILDS[t].size; if (!free(i, j, s)) return false; out.push({ id: id++, t, i, j, l }); for (let a = 0; a < s; a++) for (let b = 0; b < s; b++) occ[(i + a) * N + j + b] = 1; return true; };
+  const inn = (i, j) => onLand(G, i, j) && G.F[i * V + j] > 2.2 && smooth(i / 6, j / 6 + 20) < .8, ri = i => ((i - gm.i + 2) % 9 + 9) % 9, on = i => { const q = ri(i); return q === 0 || q === 4; };
+  for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) if (inn(i, j) && smooth(i / 3.4 + 12, j / 3.4) > .8) add('lake', i, j, hash(i, j) > .92 ? 2 : hash(i, j) > .7 ? 1 : 0);
+  for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) if ((on(i) || ri(j) === 0 || ri(j) === 5) && inn(i, j) && add('road', i, j, 0)) R[i * N + j] = 1;
+  const side = (i, j, s) => { for (let k = 0; k < s; k++) if (R[(i + k) * N + j - 1] || R[(i + k) * N + j + s] || R[(i - 1) * N + j + k] || R[(i + s) * N + j + k]) return true; return false; }, core = (i, j) => Math.hypot(i - gm.i, j - gm.j) + (hash(j, i) - .5) * 8, st = (c, h) => c < 9 ? (h > .84 ? 5 : h > .68 ? 4 : h > .45 ? 3 : h > .25 ? 2 : 1) : c < 17 ? (h > .95 ? 4 : h > .82 ? 3 : h > .5 ? 2 : 1) : h > .93 ? 3 : h > .6 ? 2 : h > .25 ? 1 : 0;
+  for (let i = 1; i < N - 2; i++) for (let j = 1; j < N - 2; j++) { if (!inn(i, j) || !side(i, j, 2)) continue; const h = hash(i + 7, j + 3), z = smooth(i / 7 + 5, j / 7), c = core(i, j); if (h > .6 && z > .56) add('workshop', i, j, Math.min(5, st(c, hash(i, j + 2)))); else if (h > .6 && z < .4) add('farm', i, j, Math.min(5, st(c, hash(i, j + 2)))); }
+  for (let i = 1; i < N - 1; i++) for (let j = 1; j < N - 1; j++) { if (!inn(i, j) || !side(i, j, 1)) continue; const h = hash(i, j), q = hash(i + 31, j), c = core(i, j); const fr = i + j - gm.i - gm.j, open = fr > -2 && fr < 15 && Math.abs(i - j - gm.i + gm.j) < 7; if (h < .36) { if (hash(j + 9, i) > .3) add('tree', i, j, h > .2 ? 1 : 0); } else if (open) add('house', i, j, h > .8 ? 1 : 0); else if (q > .985) add('hover', i, j, 1); else if (q > .965) add('beacon', i, j, h > .5 ? 3 : 2); else if (q > .84) add('shop', i, j, st(c, h)); else add('house', i, j, st(c, h)); }
+  return wild(G, geo(shape, 0), out); };
+const pack = a => a.map(o => [o.t, o.i, o.j, o.l].join()).join(';'), unpack = s => !s ? [] : s.split(';').map((q, k) => { const [t, i, j, l] = q.split(','); return { id: k + 1, t, i: +i, j: +j, l: +l }; });
+const peopleOf = items => items.reduce((n, o) => n + ((BUILDS[o.t] && BUILDS[o.t].people) ? BUILDS[o.t].people[o.l] : 0), 0);
+const tally = items => { const n = { people: peopleOf(items), builds: 0 }; items.forEach(o => { n[o.t] = (n[o.t] || 0) + 1; if (BUILDS[o.t] && BUILDS[o.t].solid) n.builds++; }); return n; };
+const stageRank = (t, l) => BUILDS[t].stageRank ? BUILDS[t].stageRank[l] : Math.max(BUILDS[t].rank, STAGE_RANK[l]);
+const MINI = new Map();
+const mini = (shape, k, items) => { const key = items || shape + k; if (MINI.has(key)) return MINI.get(key); const G = geo(shape, k), [x0, y0, x1, y1] = G.box, X0 = x0 / 16, Y0 = y0 / 16, w = Math.ceil((x1 - x0) / 16) + 2, h = Math.ceil((y1 - y0) / 16) + 2, c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d'), put = (i, j, f, s = 1) => { x.fillStyle = f; x.fillRect(Math.round(i - j - 1 - X0) + 1, Math.floor((i + j) / 2 - Y0) + 1, 2 * s, s); };
+  for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) if (G.land[i * N + j]) put(i, j, PAL[4]); (items || []).forEach(o => put(o.i, o.j, o.t === 'road' ? PAL[4] : o.t === 'lake' ? PAL[1] : o.t === 'tree' || o.t === 'rock' ? PAL[3] : hash(o.i, o.j) > .6 ? PAL[2] : PAL[3])); put(G.gem.i, G.gem.j, PAL[1], 2); const q = Math.min(2, 150 / w, 92 / h), r = { src: c.toDataURL(), w: Math.round(w * q) + 'px', h: Math.round(h * q) + 'px' }; if (MINI.size > 40) MINI.clear(); MINI.set(key, r); return r; };
+const PACKED = new WeakMap(), packOf = items => { if (!PACKED.has(items)) PACKED.set(items, pack(items)); return PACKED.get(items); };
 const ICONS = {
   coin: '...XXXXXX...|..X......X..|.X...XX...X.|X...XXXX...X|X..XX..XX..X|X..XX......X|X..XX......X|X..XX..XX..X|X...XXXX...X|.X...XX...X.|..X......X..|...XXXXXX...',
   plus: '............|............|.....XX.....|.....XX.....|.....XX.....|..XXXXXXXX..|..XXXXXXXX..|.....XX.....|.....XX.....|.....XX.....|............|............',
@@ -370,6 +452,9 @@ const ICONS = {
   fit: '............|.XXXX..XXXX.|.XX......XX.|.X........X.|.X...XX...X.|....XXXX....|....XXXX....|.X...XX...X.|.X........X.|.XX......XX.|.XXXX..XXXX.|............',
   hammer: '...XXXXXX...|..XXXXXXXXX.|.XXXXXXXXXX.|..XXXXXX..X.|.....XX.....|.....XX.....|.....XX.....|.....XX.....|.....XX.....|.....XX.....|.....XX.....|.....XX.....',
   book: '............|.XXXX..XXXX.|X....XX....X|X.XX.XX.XX.X|X....XX....X|X.XX.XX.XX.X|X....XX....X|X.XX.XX.XX.X|X....XX....X|XXXX.XX.XXXX|....XXXX....|............',
+  map: '............|..XX....XX..|.XXXX..XXXX.|XX.XXXXXX.XX|XX..XX.XX.XX|XX..XX..X.XX|XX.XX..XX.XX|XX.XX..XX.XX|XX.XXXXXX.XX|XXXX.XX.XXXX|.XX......XX.|............',
+  up: '............|.....XX.....|....XXXX....|...XXXXXX...|..XXXXXXXX..|.XXXXXXXXXX.|....XXXX....|....XXXX....|....XXXX....|....XXXX....|....XXXX....|............',
+  land: '............|............|.....XX.....|...XX..XX...|.XX......XX.|XX........XX|XXXX....XXXX|.XXXXXXXXXX.|...XXXXXX...|.....XX.....|............|............',
   x: '............|.XX......XX.|.XXX....XXX.|..XXX..XXX..|...XXXXXX...|....XXXX....|....XXXX....|...XXXXXX...|..XXX..XXX..|.XXX....XXX.|.XX......XX.|............',
   gem: '............|...XXXXXX...|..X.X..X.X..|.X..X..X..X.|XXXXXXXXXXXX|.X..X..X..X.|..X.X..X.X..|..X..XX..X..|...X.XX.X...|....XXXX....|.....XX.....|............',
   play: '............|..XX........|..XXXX......|..XXXXXX....|..XXXXXXXX..|..XXXXXXXXX.|..XXXXXXXXX.|..XXXXXXXX..|..XXXXXX....|..XXXX......|..XX........|............',
@@ -379,29 +464,47 @@ const icPath = s => s.split('|').map((r, y) => [...r].map((c, x) => c === 'X' ? 
 class Component extends DCLogic {
   constructor(p) {
     super(p); this.ic = {}; for (const k in ICONS) this.ic[k] = icPath(ICONS[k]);
-    this.dpr = Math.max(2, Math.min(3.5, window.devicePixelRatio || 1)); this.cam = this.home(); this.to = null; this.ptr = new Map(); this.fx = [];
-    let s = null; try { s = JSON.parse(localStorage.getItem(KEY)); if (s) s.items = unpack(s.items); } catch (e) { s = null; }
-    this.state = Object.assign(this.fresh(true), s || {}, { panel: null, mode: null, ghost: null, sel: null, tab: 'city', sure: '', toast: s ? '' : 'Tap the gemstone to focus and earn coins' });
+    this.dpr = Math.max(2, Math.min(3.5, window.devicePixelRatio || 1)); this.to = null; this.ptr = new Map(); this.fx = [];
+    let s = null; try { s = JSON.parse(localStorage.getItem(KEY)); if (s) s.isles = s.isles.map(q => ({ ...q, items: unpack(q.items) })); if (s) Object.assign(s, s.isles[s.cur]); } catch (e) { s = null; }
+    this.state = Object.assign(this.fresh(), s || {}, { panel: null, mode: null, ghost: null, sel: null, tab: 'city', sure: '', pick: 'crescent', toast: s ? '' : 'Welcome! Tap Build to place your first hut' }); this.cam = this.home();
     this.cv = el => { if (el && el !== this.el) { this.el = el; this.ctx = el.getContext('2d'); } };
   }
   snap(z) { return Math.max(1, Math.min(8, Math.round(z * this.dpr))) / this.dpr; }
-  home() { return { x: 76, y: 716, z: this.snap(.8) }; }
-  fresh(sample) { return { v: 1, coins: START_COINS, mins: 0, day: this.day(), items: makeCity(sample), fast: true, plan: 1, round: 1, phase: 'focus', left: TIMERS[1].focus * 60, at: null }; }
+  G() { return geo(this.state.shape, this.state.ex); }
+  home() { const [x0, y0, x1, y1] = this.G().box, z = Math.min(1.55, 404 / (x1 - x0), 560 / (y1 - y0)), q = Math.floor(z * this.dpr + .02) / this.dpr; return { x: (x0 + x1) / 2, y: (y0 + y1) / 2 - 10 / z, z: q * this.dpr >= 1 ? q : z }; }
+  settle(shape, n) { return { name: NAMES[n] || 'Island ' + (n + 1), shape, ex: 0, lv: 0, items: wild(geo(shape, 0), null, []) }; }
+  fresh() { const a = this.settle('round', 0); return { v: 1, coins: START_COINS, mins: 0, day: this.day(), isles: [a], cur: 0, ...a, fast: true, plan: 1, round: 1, phase: 'focus', left: TIMERS[1].focus * 60, at: null }; }
+  isles() { const { isles, cur, name, shape, ex, lv, items } = this.state; return isles.map((q, k) => k === cur ? { name, shape, ex, lv, items } : q); }
+  visit(k) { const isles = this.isles(); Object.assign(this.state, { isles, cur: k, ...isles[k] }); this.setState({ panel: null, sel: null, mode: null, ghost: null }); this.cam = this.home(); this.cam.z *= .8; this.to = this.home(); this.say(isles[k].name); }
+  newIsle(shape) { const isles = this.isles(); if (!this.canSettle()) return; isles.push(this.settle(shape, isles.length)); this.state.isles = isles; Object.assign(this.state, isles[this.state.cur]); this.visit(isles.length - 1); this.say('Welcome to your ' + isles[isles.length - 1].name.toLowerCase() + '!'); }
+  canSettle() { const a = this.isles(); return a.length < 1 + a.filter(q => q.lv >= LEVELS.length - 1).length; }
+  // ---- The two ways to grow ----
+  goals() {
+    const s = this.state; if (this.gFor === s.items && this.gKey === s.lv + '/' + s.ex + '/' + s.coins) return this.gVal; this.gFor = s.items; this.gKey = s.lv + '/' + s.ex + '/' + s.coins; const n = this.tally = tally(s.items), row = (name, have, need) => ({ name, have, need, ok: have >= need }), wrap = rows => ({ rows, ok: rows.every(r => r.ok), pct: Math.round(rows.reduce((a, r) => a + Math.min(1, r.have / Math.max(1, r.need)), 0) / rows.length * 100) });
+    const L = LEVELS[s.lv + 1], E = LANDS[s.ex + 1], words = { people: 'People', shop: 'Shops', farm: 'Farms', workshop: 'Workshops' };
+    const level = L && { ...wrap(Object.keys(L.need).map(k => row(words[k], n[k] || 0, L.need[k]))), name: L.name, gives: L.gives };
+    const land = E && { ...wrap([row('Buildings', n.builds, E.builds), row('Coins', s.coins, E.coins), ...(E.level ? [{ name: 'Level', have: LEVELS[s.lv].name, need: LEVELS[E.level].name, ok: s.lv >= E.level, level: true }] : [])]), squares: E.squares, coins: E.coins }; if (land) land.pct = Math.round(land.rows.reduce((a, r) => a + (r.level ? (r.ok ? 1 : 0) : Math.min(1, r.have / r.need)), 0) / land.rows.length * 100);
+    return this.gVal = { level, land };
+  }
+  levelUp() { const g = this.goals().level; if (!g || !g.ok) return; const lv = this.state.lv + 1; this.setState({ lv, panel: null }); this.party(); this.say(lv === LEVELS.length - 1 ? 'You reached Sky City! Open the map to settle a new island' : 'You are now a ' + g.name + '! Unlocked: ' + g.gives.toLowerCase()); }
+  expand() { const s = this.state, g = this.goals().land; if (!g || !g.ok) return; const a = geo(s.shape, s.ex), b = geo(s.shape, s.ex + 1); const items = wild(b, a, s.items); Object.assign(s, { ex: s.ex + 1 }); this.setState({ items, coins: s.coins - g.coins, panel: null }); this.to = this.home(); let k = 0; for (let n = 0; n < 4000 && k < 26; n++) { const i = Math.floor(hash(n, 1) * N), j = Math.floor(hash(n, 2) * N); if (onLand(b, i, j) && !onLand(a, i, j)) { this.puff(i, j, 1); k++; } } this.say('Your island grew to ' + b.n + ' squares'); }
+  party() { const g = this.G().gem; for (let k = 0; k < 10; k++) this.fx.push({ x: (g.i - g.j) * HW + (hash(k, 3) - .5) * 180, y: (g.i + g.j) * HH + (hash(k, 4) - .5) * 110, r: 1.4, t: -k * 70 }); }
+  hint(g) { const r = g.rows.find(q => !q.ok); return r.level ? 'Reach ' + r.need : (r.need - r.have) + ' more ' + (r.need - r.have === 1 ? { People: 'person', Shops: 'shop', Farms: 'farm', Workshops: 'workshop', Buildings: 'building', Coins: 'coin' }[r.name] : r.name.toLowerCase()); }
   day() { const d = new Date(); return d.getFullYear() + '-' + d.getMonth() + '-' + d.getDate(); }
   componentDidMount() {
     this.spr = {}; this.url = {};
     this.sea = [0, 1, 2].map(f => { const g = seaTile(f); return g.canvas(); });
     this.tiles();
-    for (const t in ART) ART[t].forEach((f, l) => { const one = BUILDS[t].size === 1; for (let v = 0; v < 4; v++) { if (!one && v) { this.spr[t + l + v] = this.spr[t + l + 0]; continue; } const g = one ? new Px(40, 84) : new Px(72, 124, 32); f(g, v); this.spr[t + l + v] = { c: g.canvas(), g }; } this.url[t + l] = this.thumb(t, l); });
+    for (const t in ART) ART[t].forEach((f, l) => { const one = BUILDS[t].size === 1; for (let v = 0; v < 4; v++) { if (!one && v) { this.spr[t + l + v] = this.spr[t + l + 0]; continue; } const g = one ? new Px(40, 124) : new Px(72, 160, 32); f(g, v); this.spr[t + l + v] = { c: g.canvas(), g }; } this.url[t + l] = this.thumb(t, l); });
     for (let v = 0; v < 4; v++) { const g = drawRock(v); this.spr['rock0' + v] = { c: g.canvas(), g }; }
-    this.gem = Array.from({ length: GF }, (_, k) => drawGem(k)); this.shard = drawShard(); this.url.gem = this.gem[2].toDataURL();
-    this.ground = drawGround().canvas(); this.world = document.createElement('canvas'); this.world.width = GW; this.world.height = GH;
+    this.gem = Array.from({ length: GF }, (_, k) => drawGem(k)); this.shard = drawShard(); this.url.gem = this.gem[2].toDataURL(); this.seaUrl = this.sea[0].toDataURL();
+    this.world = document.createElement('canvas'); this.world.width = GW; this.world.height = GH;
     this.mq = matchMedia('(prefers-reduced-motion: reduce)'); this.last = this.tick = 0;
     const loop = t => { this.raf = requestAnimationFrame(loop); const busy = this.ptr.size || this.to || this.fx.length; if (t - this.last < (busy ? 15 : 60)) return; const dt = Math.min(100, t - this.last); this.last = t; this.draw(t, dt); if (this.state.at && t - this.tick > 200) { this.tick = t; if (this.left() <= 0) this.finish(); else this.forceUpdate(); } };
     this.raf = requestAnimationFrame(loop); this.forceUpdate(); if (this.state.toast) this.toastT = setTimeout(() => this.setState({ toast: '' }), 7000);
   }
   componentWillUnmount() { cancelAnimationFrame(this.raf); clearTimeout(this.toastT); }
-  componentDidUpdate() { const { v, coins, mins, day, items, fast, plan, round, phase, left, at } = this.state; if (this.packed !== items) { this.packed = items; this.packStr = pack(items); } const s = JSON.stringify({ v, coins, mins, day, items: this.packStr, fast, plan, round, phase, left, at }); if (s === this.saved) return; this.saved = s; try { localStorage.setItem(KEY, s); } catch (e) {} }
+  componentDidUpdate() { const { v, coins, mins, day, cur, fast, plan, round, phase, left, at } = this.state; const s = JSON.stringify({ v, coins, mins, day, cur, isles: this.isles().map(q => ({ ...q, items: packOf(q.items) })), fast, plan, round, phase, left, at }); if (s === this.saved) return; this.saved = s; try { localStorage.setItem(KEY, s); } catch (e) {} }
   say(m) { clearTimeout(this.toastT); this.setState({ toast: m }); this.toastT = setTimeout(() => this.setState({ toast: '' }), 3200); }
   // ---- Pomodoro timer: always worked out from the saved start time ----
   total(ph = this.state.phase) { const p = TIMERS[this.state.plan]; return (ph === 'focus' ? p.focus : ph === 'short' ? p.rest : p.long) * 60; }
@@ -418,15 +521,15 @@ class Component extends DCLogic {
   at(i, j) { return i >= 0 && j >= 0 && i < N && j < N ? this.occ()[i * N + j] : 0; }
   ring(i, j, s) { const r = []; for (let k = 0; k < s; k++) r.push([i + k, j - 1], [i + k, j + s], [i - 1, j + k], [i + s, j + k]); return r; }
   check(t, i, j, id = 0) {
-    const b = BUILDS[t], s = b.size; this.occ(); const inside = (x, y) => x >= i && x < i + s && y >= j && y < j + s;
-    for (let a = 0; a < s; a++) for (let c = 0; c < s; c++) { if (!isLand(i + a, j + c)) return 'That is off the island'; const o = this.at(i + a, j + c); if (o && o !== id) return 'Something is already there'; }
-    if (nearGem(i, j, s)) return 'Give the gemstone some space'; if (!b.solid) return '';
+    const b = BUILDS[t], s = b.size, G = this.G(); this.occ(); const inside = (x, y) => x >= i && x < i + s && y >= j && y < j + s;
+    for (let a = 0; a < s; a++) for (let c = 0; c < s; c++) { if (!onLand(G, i + a, j + c)) return 'That is off the island'; const o = this.at(i + a, j + c); if (o && o !== id) return 'Something is already there'; }
+    if (nearGem(G, i, j, s)) return 'Give the gemstone some space'; if (!b.solid) return '';
     const solid = o => { const q = o && o !== id && this.byId.get(o); return q && q.t !== 'rock' && BUILDS[q.t].solid; }, R = this.ring(i, j, s); if (R.every(([x, y]) => solid(this.at(x, y)))) return 'A building needs one open side';
     for (const [x, y] of R) { const o = this.at(x, y); if (!solid(o)) continue; const q = this.byId.get(o); if (this.ring(q.i, q.j, BUILDS[q.t].size).every(([c, d]) => inside(c, d) || solid(this.at(c, d)))) return 'That would box in the building next door'; }
     return '';
   }
   spot(t, near) { // nearest open ground first, then any legal square
-    this.occ(); const s = BUILDS[t].size, roomy = (i, j) => { for (let a = -1; a <= s; a++) for (let b = -1; b <= s; b++) { const o = this.at(i + a, j + b); if (!isLand(i + a, j + b) || (o && this.byId.get(o).t !== t)) return false; } return true; };
+    this.occ(); const G = this.G(), s = BUILDS[t].size, roomy = (i, j) => { for (let a = -1; a <= s; a++) for (let b = -1; b <= s; b++) { const o = this.at(i + a, j + b); if (!onLand(G, i + a, j + b) || (o && this.byId.get(o).t !== t)) return false; } return true; };
     for (const need of [true, false]) { let best = null, bd = 1e9; for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) { const d = Math.hypot(i - near.i, j - near.j); if (d < bd && !this.check(t, i, j) && (!need || roomy(i, j))) { bd = d; best = { i, j }; } } if (best) return best; } return null;
   }
   // ---- Camera and touch ----
@@ -435,7 +538,7 @@ class Component extends DCLogic {
   world_(e) { const r = this.el.getBoundingClientRect(), k = 412 / r.width, x = (e.clientX - r.left) * k, y = (e.clientY - r.top) * k; return { x, y, wx: (x - 206) / this.cam.z + this.cam.x, wy: (y - 420) / this.cam.z + this.cam.y }; }
   zoom(f, at) { const z = Math.max(.264, Math.min(8 / this.dpr, this.cam.z * f)); this.cam.x = at.wx - (at.x - 206) / z; this.cam.y = at.wy - (at.y - 420) / z; this.cam.z = z; this.to = null; this.clamp(); }
   step(d) { const c = this.to || this.cam; this.to = { x: c.x, y: c.y, z: this.snap(c.z + d / this.dpr) }; }
-  clamp() { this.cam.x = Math.max(-780, Math.min(780, this.cam.x)); this.cam.y = Math.max(60, Math.min(1340, this.cam.y)); }
+  clamp() { const [a, b, x, y] = this.G().box; this.cam.x = Math.max(a - 40, Math.min(x + 40, this.cam.x)); this.cam.y = Math.max(b - 60, Math.min(y + 60, this.cam.y)); }
   onDown(e) { try { e.currentTarget.setPointerCapture(e.pointerId); } catch (_) {} const p = this.world_(e); this.ptr.set(e.pointerId, p); this.start = this.ptr.size === 1 ? p : null; this.to = null; }
   onMove(e) {
     if (!this.ptr.has(e.pointerId)) return; const a = this.ptr.get(e.pointerId), p = this.world_(e);
@@ -446,7 +549,7 @@ class Component extends DCLogic {
   key(o) { return o.t + o.l + (o.id & 3); }
   pos(o) { const g = this.spr[this.key(o)].g, s = o.t === 'rock' ? 2 : BUILDS[o.t].size; return [(o.i - o.j) * HW - g.w / 2, (o.i + o.j + 2 * s) * HH + 1 - g.h]; }
   hit(p) {
-    const gx = (GEM.i - GEM.j) * HW, gy = (GEM.i + GEM.j + 1) * HH; if (Math.abs(p.wx - gx) < 50 && p.wy > gy - 164 && p.wy < gy + 34) return 'gem';
+    const gm = this.G().gem, gx = (gm.i - gm.j) * HW, gy = (gm.i + gm.j + 1) * HH; if (Math.abs(p.wx - gx) < 30 && p.wy > gy - 118 && p.wy < gy + 20) return 'gem';
     const L = this.sorted; for (let k = L.length - 1; k >= 0; k--) { const o = L[k]; if (o.t === 'lake' || o.t === 'road') continue; const [x, y] = this.pos(o), g = this.spr[this.key(o)].g, X = Math.floor(p.wx - x), Y = Math.floor(p.wy - y); if (X < 0 || Y < 0 || X >= g.w || Y >= g.h) continue; if (g.get(X, Y) || g.get(X + 1, Y + 1) || g.get(X - 1, Y - 1)) return o; }
     const q = this.tileAt(p.wx, p.wy); return this.byId.get(this.at(q.i, q.j)) || null;
   }
@@ -454,8 +557,8 @@ class Component extends DCLogic {
     const s = this.state; if (s.mode) { const q = this.tileAt(p.wx, p.wy); if (s.mode.size === 2) { q.i--; q.j--; q.i += 0; } if (q.i >= -1 && q.j >= -1 && q.i < N && q.j < N) this.setState({ ghost: q }); return; }
     const o = this.hit(p); if (o === 'gem') return this.openGen(); if (!o) return; if (o.t === 'rock') return this.say('Mountains are part of the island'); this.look(o.i, o.j, BUILDS[o.t].size); this.setState({ panel: 'item', sel: o.id, toast: '' });
   }
-  openGen() { this.look(GEM.i, GEM.j, -9); this.setState({ panel: 'gen', toast: '', sel: null }); }
-  grow(items, extra) { const a = rankOf(pointsOf(this.state.items)), b = rankOf(pointsOf(items)); this.setState({ items, ...extra }); if (b > a) this.say('Your city is now a ' + RANKS[b].name + '!'); }
+  openGen() { const g = this.G().gem; this.look(g.i, g.j, -5); this.setState({ panel: 'gen', toast: '', sel: null }); }
+  grow(items, extra) { const a = this.goals(), was = [a.level && a.level.ok, a.land && a.land.ok]; this.setState({ items, ...extra }); this.state.items = items; Object.assign(this.state, extra); const b = this.goals(); if (b.level && b.level.ok && !was[0]) this.say('Ready to become a ' + b.level.name + '. Tap your goals'); else if (b.land && b.land.ok && !was[1]) this.say('Your island is ready to grow. Tap your goals'); }
   puff(i, j, s) { this.fx.push({ x: (i - j) * HW, y: (i + j + s) * HH, r: s, t: 0 }); }
   // ---- Drawing ----
   tiles() { // roads and lakes join up with their neighbours: 16 shapes each
@@ -465,13 +568,14 @@ class Component extends DCLogic {
         let s = Math.min(D[0] - .1 - .05 * Math.sin(v * 12.566), D[1] - .1 - .05 * Math.sin(v * 12.566 + 2), D[2] - .1 - .05 * Math.sin(u * 12.566), D[3] - .1 - .05 * Math.sin(u * 12.566 + 2)); const co = (p, q) => { if (p < .45 && q < .45) s = Math.min(s, .38 - Math.hypot(.45 - p, .45 - q)); }; co(D[0], D[2]); co(D[0], D[3]); co(D[1], D[2]); co(D[1], D[3]); if (s > .05) h.d[y * 32 + X] = 1; else a.d[y * 32 + X] = s > -.01 ? 1 : s > -.13 && ((X + y) & 1) ? 3 : 0; }
       this.road.push(r.canvas()); this.shore.push(a.canvas()); this.hole.push(h.canvas()); }
   }
-  thumb(t, l) { const s = this.spr[t + l + 0]; if (t !== 'lake' && t !== 'road') return s.c.toDataURL(); const c = document.createElement('canvas'); c.width = 40; c.height = 84; const x = c.getContext('2d'); if (t === 'road') x.drawImage(this.road[3], 4, 67); else { x.drawImage(this.hole[0], 4, 67); x.globalCompositeOperation = 'source-in'; x.drawImage(this.sea[0], 0, -20); x.globalCompositeOperation = 'source-over'; x.drawImage(this.shore[0], 4, 67); x.drawImage(s.c, 0, 0); } return c.toDataURL(); }
+  thumb(t, l) { const s = this.spr[t + l + 0]; if (t !== 'lake' && t !== 'road') return this.crop(s.c); const c = document.createElement('canvas'); c.width = 40; c.height = 124; const x = c.getContext('2d'); if (t === 'road') x.drawImage(this.road[3], 4, 107); else { x.drawImage(this.hole[0], 4, 107); x.globalCompositeOperation = 'source-in'; x.drawImage(this.sea[0], 0, 0); x.globalCompositeOperation = 'source-over'; x.drawImage(this.shore[0], 4, 107); x.drawImage(s.c, 0, 0); } return this.crop(c); }
+  crop(c) { const x = c.getContext('2d'), d = x.getImageData(0, 0, c.width, c.height).data; let a = c.width, b = c.height, e = 0, f = 0; for (let i = 0; i < c.width; i++) for (let j = 0; j < c.height; j++) if (d[(j * c.width + i) * 4 + 3]) { a = Math.min(a, i); b = Math.min(b, j); e = Math.max(e, i); f = Math.max(f, j); } const w = e - a + 1, h = f - b + 1, o = document.createElement('canvas'); o.width = w; o.height = h; o.getContext('2d').drawImage(c, -a, -b); return { src: o.toDataURL(), w, h }; }
   bake() {
-    const s = this.state, k = s.mode ? 'm' + s.mode.t + (s.mode.id || 0) : ''; if (this.bakedItems === s.items && this.bakedMode === k) return; this.bakedItems = s.items; this.bakedMode = k; this.occ();
+    const s = this.state, G = this.G(), gk = s.shape + s.ex, k = gk + (s.mode ? 'm' + s.mode.t + (s.mode.id || 0) : ''); if (this.groundKey !== gk) { this.groundKey = gk; this.ground = drawGround(G, s.ex + 1 < LANDS.length ? geo(s.shape, s.ex + 1) : null).canvas(); } if (this.bakedItems === s.items && this.bakedMode === k) return; this.bakedItems = s.items; this.bakedMode = k; this.occ();
     const c = this.world.getContext('2d'); c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.clearRect(0, 0, GW, GH); c.drawImage(this.ground, 0, 0); c.translate(OX, OY); const hide = s.mode && s.mode.id, L = this.sorted = s.items.map(o => ({ ...o, d: o.i + o.j + (o.t === 'rock' || BUILDS[o.t].size === 2 ? 1 : 0) })).sort((a, b) => a.d - b.d);
     const mask = (o, t) => [[-1, 0], [1, 0], [0, -1], [0, 1]].reduce((m, [a, b], n) => { const q = this.byId.get(this.at(o.i + a, o.j + b)); return q && q.t === t && q.id !== hide ? m | 1 << n : m; }, 0);
     L.forEach(o => { if (o.id === hide || (o.t !== 'lake' && o.t !== 'road')) return; const x = (o.i - o.j) * HW - 16, y = (o.i + o.j) * HH, m = mask(o, o.t); if (o.t === 'road') c.drawImage(this.road[m], x, y); else { c.globalCompositeOperation = 'destination-out'; c.drawImage(this.hole[m], x, y); c.globalCompositeOperation = 'source-over'; c.drawImage(this.shore[m], x, y); } });
-    if (s.mode) { c.fillStyle = 'rgba(58,58,58,.42)'; for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) { if (!isLand(i, j)) continue; const o = this.at(i, j), bad = s.mode.size === 1 ? this.check(s.mode.t, i, j, hide || 0) : (o && o !== hide) || nearGem(i, j, 1); if (bad) this.dia(c, i, j, 1, true); } c.globalAlpha = .55; }
+    if (s.mode) { c.fillStyle = 'rgba(58,58,58,.42)'; for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) { if (!onLand(G, i, j)) continue; const o = this.at(i, j), bad = s.mode.size === 1 ? this.check(s.mode.t, i, j, hide || 0) : (o && o !== hide) || nearGem(G, i, j, 1); if (bad) this.dia(c, i, j, 1, true); } c.globalAlpha = .55; }
     L.forEach(o => { if (o.id === hide || o.t === 'road') return; const [x, y] = this.pos(o); c.drawImage(this.spr[this.key(o)].c, x, y); }); c.globalAlpha = 1;
   }
   dia(c, i, j, s, fill) { const x = (i - j) * HW, y = (i + j) * HH; c.beginPath(); c.moveTo(x, y); c.lineTo(x + HW * s, y + HH * s); c.lineTo(x, y + 2 * HH * s); c.lineTo(x - HW * s, y + HH * s); c.closePath(); fill ? c.fill() : c.stroke(); }
@@ -483,34 +587,41 @@ class Component extends DCLogic {
     const sel = s.panel === 'item' && this.byId.get(s.sel); if (sel) { c.strokeStyle = PAL[1]; c.lineWidth = 2; this.dia(c, sel.i, sel.j, BUILDS[sel.t].size); if (sel.t !== 'road') { const [x, y] = this.pos(sel); c.drawImage(this.spr[this.key(sel)].c, x, y); } }
     this.drawGenerator(c, T, !!s.at && s.phase === 'focus');
     if (!still && !s.mode) this.sorted.forEach(o => { if (o.t !== 'workshop' || o.l !== 2) return; const x = (o.i - o.j) * HW, y = (o.i + o.j + 4) * HH; if (Math.abs(x - cam.x) > 260 / cam.z || Math.abs(y - cam.y) > 560 / cam.z) return; for (let k = 0; k < 8; k++) { const q = (t / 3200 + (k >> 1) / 4 + o.i * .3) % 1, b = k & 1, r = Math.round(2 + q * 4); c.globalAlpha = 1 - q; c.fillStyle = k & 2 ? PAL[3] : PAL[4]; c.strokeStyle = PAL[2]; c.lineWidth = .5; const X = Math.round(x + (b ? 11 : -1) + q * 9), Y = Math.round(y - (b ? 86 : 100) - q * 22); c.fillRect(X, Y, r, r); c.strokeRect(X, Y, r, r); } c.globalAlpha = 1; });
-    if (s.mode && s.ghost) { const g = s.ghost, m = s.mode, ok = !this.check(m.t, g.i, g.j, m.id || 0); c.fillStyle = ok ? PAL[4] : 'rgba(58,58,58,.8)'; this.dia(c, g.i, g.j, m.size, true); c.strokeStyle = PAL[1]; c.lineWidth = 2; this.dia(c, g.i, g.j, m.size); c.globalAlpha = ok ? 1 : .55; const o = { t: m.t, l: m.l, id: m.id || 0, i: g.i, j: g.j }, [x, y] = this.pos(o); if (m.t === 'road') c.drawImage(this.road[0], (g.i - g.j) * HW - 16, (g.i + g.j) * HH); else if (m.t === 'lake') { c.save(); this.dia(c, g.i, g.j, .9, true); c.clip(); c.drawImage(this.sea[0], (g.i - g.j) * HW - 60, (g.i + g.j) * HH - 40); c.restore(); } c.drawImage(this.spr[this.key(o)].c, x, y); c.globalAlpha = 1; const ax = (g.i - g.j) * HW, ay = Math.min(y + 40, (g.i + g.j) * HH - 26) + Math.round(Math.sin(T / 160) * 2); for (let k = 0; k < 7; k++) { c.fillStyle = PAL[1]; c.fillRect(ax - 8 + k, ay - 8 + k, 17 - 2 * k, 3); } for (let k = 0; k < 5; k++) { c.fillStyle = PAL[4]; c.fillRect(ax - 5 + k, ay - 6 + k, 11 - 2 * k, 1); } }
-    this.fx = this.fx.filter(f => { f.t += dt; const q = f.t / 600; if (q >= 1 || still) return false; for (let k = 0; k < 12; k++) { const a = k / 12 * 6.28, r = (8 + q * 18) * f.r, w = Math.round(5 * (1 - q)) + 1, X = Math.round(f.x + Math.cos(a) * r), Y = Math.round(f.y + Math.sin(a) * r * .5 - q * 8); c.fillStyle = PAL[1]; c.fillRect(X - 1, Y - 1, w + 2, w + 2); c.fillStyle = k % 2 ? PAL[4] : PAL[3]; c.fillRect(X, Y, w, w); } return true; });
+    if (s.mode && s.ghost) { const g = s.ghost, m = s.mode, ok = !this.check(m.t, g.i, g.j, m.id || 0); c.fillStyle = ok ? PAL[4] : 'rgba(58,58,58,.8)'; this.dia(c, g.i, g.j, m.size, true); c.strokeStyle = PAL[1]; c.lineWidth = 2; this.dia(c, g.i, g.j, m.size); c.globalAlpha = ok ? 1 : .55; const o = { t: m.t, l: m.l, id: m.id || 0, i: g.i, j: g.j }, [x, y] = this.pos(o); if (m.t === 'road') c.drawImage(this.road[0], (g.i - g.j) * HW - 16, (g.i + g.j) * HH); else if (m.t === 'lake') { c.save(); this.dia(c, g.i, g.j, .9, true); c.clip(); c.drawImage(this.sea[0], (g.i - g.j) * HW - 60, (g.i + g.j) * HH - 40); c.restore(); } c.drawImage(this.spr[this.key(o)].c, x, y); c.globalAlpha = 1; const ax = (g.i - g.j) * HW, ay = Math.min(y + 80, (g.i + g.j) * HH - 26) + Math.round(Math.sin(T / 160) * 2); for (let k = 0; k < 7; k++) { c.fillStyle = PAL[1]; c.fillRect(ax - 8 + k, ay - 8 + k, 17 - 2 * k, 3); } for (let k = 0; k < 5; k++) { c.fillStyle = PAL[4]; c.fillRect(ax - 5 + k, ay - 6 + k, 11 - 2 * k, 1); } }
+    this.fx = this.fx.filter(f => { f.t += dt; const q = f.t / 600; if (q >= 1 || still) return false; if (q < 0) return true; for (let k = 0; k < 12; k++) { const a = k / 12 * 6.28, r = (8 + q * 18) * f.r, w = Math.round(5 * (1 - q)) + 1, X = Math.round(f.x + Math.cos(a) * r), Y = Math.round(f.y + Math.sin(a) * r * .5 - q * 8); c.fillStyle = PAL[1]; c.fillRect(X - 1, Y - 1, w + 2, w + 2); c.fillStyle = k % 2 ? PAL[4] : PAL[3]; c.fillRect(X, Y, w, w); } return true; });
   }
   drawGenerator(c, t, on) {
-    const x = (GEM.i - GEM.j) * HW, y = (GEM.i + GEM.j + 1) * HH, sp = on ? 2.2 : 1, bob = Math.round(Math.sin(t / 900) * 4), top = y - 158 + bob, mid = top + 62;
-    const orbit = front => { for (let k = 0; k < 72; k++) { const a = k / 72 * 6.283 + t / 5200 * sp, q = Math.sin(a); if ((q > 0) !== front || k % 4 === 3) continue; c.fillStyle = front ? PAL[1] : PAL[3]; c.fillRect(Math.round(x + Math.cos(a) * 56), Math.round(mid + q * 15), 2, 2); } for (let k = 0; k < 5; k++) { const a = k / 5 * 6.283 + t / 2600 * sp, q = Math.sin(a); if ((q > 0) === front) c.drawImage(this.shard, Math.round(x + Math.cos(a) * 64 - 4), Math.round(mid - 8 + q * 20 + Math.sin(t / 700 + k) * 2)); } };
-    c.fillStyle = PAL[4]; for (let k = 0; k < (on ? 22 : 9); k++) { const q = (t / (on ? 1300 : 3000) + hash(k, 4)) % 1, a = hash(k, 7) * 6.283, r = 20 * (1 - q * .7); c.fillStyle = k & 1 ? PAL[4] : PAL[2]; c.fillRect(Math.round(x + Math.cos(a) * r), Math.round(y + Math.sin(a) * r * .45 - q * 34), 2, 2); }
-    orbit(false); c.drawImage(this.gem[Math.floor(t / 150 * sp) % GF], x - 48, top); orbit(true);
-    for (let k = 0; k < 3; k++) { const q = (t / 1700 + k / 3) % 1, w = Math.sin(q * 3.14); if (w < .35) continue; const X = Math.round(x + [-40, 33, 13][k]), Y = Math.round(top + [10, 22, 80][k]), r = w > .75 ? 3 : 2; c.fillStyle = PAL[1]; c.fillRect(X - r - 1, Y - 1, 2 * r + 3, 3); c.fillRect(X - 1, Y - r - 1, 3, 2 * r + 3); c.fillStyle = PAL[4]; c.fillRect(X - r, Y, 2 * r + 1, 1); c.fillRect(X, Y - r, 1, 2 * r + 1); }
+    const gm = this.G().gem, x = (gm.i - gm.j) * HW, y = (gm.i + gm.j + 1) * HH, sp = on ? 2.2 : 1, bob = Math.round(Math.sin(t / 900) * 4), top = y - 112 + bob, mid = top + 44;
+    const orbit = front => { for (let k = 0; k < 72; k++) { const a = k / 72 * 6.283 + t / 5200 * sp, q = Math.sin(a); if ((q > 0) !== front || k % 4 === 3) continue; c.fillStyle = front ? PAL[1] : PAL[3]; c.fillRect(Math.round(x + Math.cos(a) * 42), Math.round(mid + q * 11), 2, 2); } for (let k = 0; k < 5; k++) { const a = k / 5 * 6.283 + t / 2600 * sp, q = Math.sin(a); if ((q > 0) === front) c.drawImage(this.shard, Math.round(x + Math.cos(a) * 47 - 4), Math.round(mid - 8 + q * 14 + Math.sin(t / 700 + k) * 2)); } };
+    c.fillStyle = PAL[4]; for (let k = 0; k < (on ? 22 : 9); k++) { const q = (t / (on ? 1300 : 3000) + hash(k, 4)) % 1, a = hash(k, 7) * 6.283, r = 11 * (1 - q * .7); c.fillStyle = k & 1 ? PAL[4] : PAL[2]; c.fillRect(Math.round(x + Math.cos(a) * r), Math.round(y + Math.sin(a) * r * .45 - q * 34), 2, 2); }
+    orbit(false); c.drawImage(this.gem[Math.floor(t / 150 * sp) % GF], x - 36, top); orbit(true);
+    for (let k = 0; k < 3; k++) { const q = (t / 1700 + k / 3) % 1, w = Math.sin(q * 3.14); if (w < .35) continue; const X = Math.round(x + [-29, 24, 9][k]), Y = Math.round(top + [8, 16, 58][k]), r = w > .75 ? 3 : 2; c.fillStyle = PAL[1]; c.fillRect(X - r - 1, Y - 1, 2 * r + 3, 3); c.fillRect(X - 1, Y - r - 1, 3, 2 * r + 3); c.fillStyle = PAL[4]; c.fillRect(X - r, Y, 2 * r + 1, 1); c.fillRect(X, Y - r, 1, 2 * r + 1); }
   }
   // ---- Values for the screens ----
   renderVals() {
     const s = this.state, set = o => this.setState(o), url = this.url || {}, P = s.panel, m = s.mode, gh = s.ghost, many = (n, w) => n + ' ' + w + (n === 1 ? '' : 's'), pad = n => String(n).padStart(2, '0');
-    if (this.ptsFor !== s.items) { this.ptsFor = s.items; this.pts = pointsOf(s.items); } const pts = this.pts, rk = rankOf(pts), R = RANKS[rk], Q = RANKS[rk + 1], rankPct = Q ? Math.round((pts - R.at) / (Q.at - R.at) * 100) : 100;
+    const g = this.goals(), rk = s.lv, R = LEVELS[rk], people = this.tally.people, pic = (k, z, mh) => { const u = url[k]; if (!u) return { src: '', w: '1px', h: '1px' }; const q = Math.min(z, mh / u.h); return { src: u.src, w: Math.round(u.w * q) + 'px', h: Math.round(u.h * q) + 'px' }; };
     const left = this.left(), sec = Math.ceil(left), tot = this.total(), pct = Math.min(100, (1 - left / tot) * 100), clock = pad(Math.floor(sec / 60)) + ':' + pad(sec % 60), focus = s.phase === 'focus', run = !!s.at, plan = TIMERS[s.plan], started = run || left < tot, phaseName = focus ? 'Focus' : s.phase === 'short' ? 'Short break' : 'Long break', earned = Math.floor((tot - left) / 60);
-    const it = P === 'item' && this.byId && this.byId.get(s.sel) || s.items.find(o => o.id === s.sel), def = it && BUILDS[it.t], nx = it && it.l + 1 < def.stages.length ? it.l + 1 : 0, cost = nx ? def.cost[nx] : 0, lock = nx ? STAGE_RANK[nx] > rk : false, short = nx && !lock && cost > s.coins;
+    const it = P === 'item' && this.byId && this.byId.get(s.sel) || s.items.find(o => o.id === s.sel), def = it && BUILDS[it.t], nx = it && it.l + 1 < def.stages.length ? it.l + 1 : 0, cost = nx ? def.cost[nx] : 0, lock = nx ? stageRank(it.t, nx) > rk : false, short = nx && !lock && cost > s.coins;
     const why = m && gh && this.world ? this.check(m.t, gh.i, gh.j, m.id || 0) : '', poor = m && !m.id && m.cost > s.coins, bad = !!why || poor;
     const mins = s.day === this.day() ? s.mins : 0, today = mins >= 60 ? Math.floor(mins / 60) + 'h ' + mins % 60 + 'm' : mins + 'm';
-    const titles = { gen: ['The gemstone', 'Focus to charge it and earn coins'], done: [this.full ? 'Focus complete' : 'Session ended early', many(this.got || 0, 'minute') + ' of focus, ' + today + ' today'], build: ['Build', 'You are a ' + R.name], item: [it ? def.stages[it.l] : '', it ? (def.stages.length > 1 ? def.name + ', stage ' + (it.l + 1) + ' of ' + def.stages.length : def.note) : ''], guide: ['Game guide', ''] };
-    const again = (k, f) => () => { if (s.sure !== k) return set({ sure: k }); this.to = this.home(); f(); };
+    const titles = { goals: ['Next goals', 'Do them in any order'], map: ['Your islands', 'Coins are shared between them'], shape: ['Choose a shape', 'It starts small and grows into this'], gen: ['The gemstone', 'Focus to charge it and earn coins'], done: [this.full ? 'Focus complete' : 'Session ended early', many(this.got || 0, 'minute') + ' of focus, ' + today + ' today'], build: ['Build', R.name + ', ' + many(s.coins, 'coin') + ' to spend'], item: [it ? def.stages[it.l] : '', it ? (def.stages.length > 1 ? def.name + ', stage ' + (it.l + 1) + ' of ' + def.stages.length : def.note) : ''], guide: ['Game guide', ''] };
+    const again = (k, f) => () => { if (s.sure !== k) return set({ sure: k }); f(); this.to = this.home(); };
     const T = s.tab, seg = on => on ? 'ink' : 'px';
     return {
       cv: this.cv, down: e => this.onDown(e), move: e => this.onMove(e), up: e => this.onUp(e), click: () => { const p = this.tapped; this.tapped = null; if (p) this.tap(p); }, cancel: e => { this.ptr.delete(e.pointerId); this.start = null; }, wheel: e => this.zoom(e.deltaY < 0 ? 1.12 : .89, this.world_(e)),
       ic: this.ic, gemImg: url.gem, coinDigits: String(s.coins).padStart(4, '0').split('').map(c => ({ c })), clockDigits: clock.split('').map(c => ({ c, bg: c === ':' ? 'transparent' : '#3a3a3a', fg: c === ':' ? '#3a3a3a' : '#dcdcdc', w: c === ':' ? '8px' : '19px' })),
-      rankName: R.name, rankNo: 'Level ' + (rk + 1), rankBar: rankPct + '%', rankLine: Q ? pts + ' of ' + Q.at + ' points to ' + Q.name : pts + ' points, the top level', toast: s.toast, showToast: !!s.toast && P !== 'done', isHome: !P && !m, hasPanel: !!P, isPlacing: !!m, showBottom: !P && !m,
-      zoomIn: () => this.step(1), zoomOut: () => this.step(-1), fit: () => { const f = { x: 0, y: 740, z: .264 }; this.to = Math.abs(this.cam.z - f.z) < .01 ? this.home() : f; },
+      rankName: R.name, peopleLine: people + (people === 1 ? ' person' : ' people'), toast: s.toast, showToast: !!s.toast && P !== 'done', isHome: !P && !m, hasPanel: !!P, isPlacing: !!m, showGoals: !m && P !== 'guide',
+      gLevel: g.level ? g.level.name : 'Top level', gLevelSub: !g.level ? 'Sky City' : g.level.ok ? 'Ready!' : this.hint(g.level), gLevelPct: (g.level ? g.level.pct : 100) + '%', gLand: g.land ? 'More land' : 'Full size', gLandSub: !g.land ? LANDS[s.ex].squares + ' squares' : g.land.ok ? 'Ready!' : this.hint(g.land), gLandPct: (g.land ? g.land.pct : 100) + '%',
+      hot1: g.level && g.level.ok ? '#3a3a3a' : 'transparent', hotT1: g.level && g.level.ok ? '#dcdcdc' : '#3a3a3a', hot2: g.land && g.land.ok ? '#3a3a3a' : 'transparent', hotT2: g.land && g.land.ok ? '#dcdcdc' : '#3a3a3a',
+      isGoals: P === 'goals', openGoals: () => set({ panel: 'goals', toast: '', sel: null }), paths: [g.level && { title: 'Become a ' + g.level.name, sub: 'Unlocks: ' + g.level.gives, rows: g.level.rows, ok: g.level.ok, cta: g.level.ok ? 'Level up' : 'Not ready yet', act: () => this.levelUp() }, g.land && { title: 'Grow your island', sub: 'From ' + LANDS[s.ex].squares + ' to ' + g.land.squares + ' squares', rows: g.land.rows, ok: g.land.ok, cta: g.land.ok ? 'Expand for ' + g.land.coins : 'Not ready yet', act: () => this.expand() }].filter(Boolean).map(p => ({ ...p, cls: p.ok ? 'ink' : 'off', off: !p.ok, rows: p.rows.map(r => ({ name: r.name, val: r.level ? r.need : Math.min(r.have, r.need) + ' of ' + r.need, tick: r.ok ? '#3a3a3a' : 'transparent' })) })), allDone: !g.level && !g.land,
+      isMap: P === 'map', openMap: () => set({ panel: 'map', toast: '', sel: null }), isShape: P === 'shape', seaBg: this.seaUrl ? 'url(' + this.seaUrl + ')' : 'none',
+      islands: P === 'map' ? this.isles().map((q, k) => { const u = mini(q.shape, q.ex, q.items); return { name: q.name, line: LEVELS[q.lv].name + ', ' + peopleOf(q.items) + ' people', src: u.src, w: u.w, h: u.h, tag: k === s.cur ? 'You are here' : 'Visit', go: () => k === s.cur ? set({ panel: null }) : this.visit(k) }; }) : [],
+      newLine: this.canSettle() ? 'Ready to settle' : 'Reach Sky City on your newest island', newCls: this.canSettle() ? 'px' : 'off', newOff: !this.canSettle(), openShape: () => this.canSettle() ? set({ panel: 'shape' }) : this.say('Reach Sky City first. Guide, then Options, can jump there'),
+      shapes: P === 'shape' ? Object.keys(SHAPES).map(k => { const u = mini(k, LANDS.length - 1); return { name: SHAPES[k].name, line: SHAPES[k].line, src: u.src, w: u.w, h: u.h, on: s.pick === k, ring: s.pick === k ? '4px solid #dcdcdc' : '4px solid transparent', pick: () => set({ pick: k }) }; }) : [], settleLabel: 'Settle ' + (SHAPES[s.pick] || SHAPES.round).name.toLowerCase() + ' island', settle: () => this.newIsle(s.pick),
+      zoomIn: () => this.step(1), zoomOut: () => this.step(-1), fit: () => { this.to = this.home(); },
       openBuild: () => set({ panel: 'build', toast: '', sel: null }), openGuide: () => set({ panel: 'guide', toast: '', sel: null, sure: '' }), openCity: () => set({ panel: 'guide', tab: 'city', toast: '', sel: null }), openGen: () => this.openGen(), close: () => set({ panel: null, sel: null, sure: '' }),
-      panelTitle: P ? titles[P][0] : '', panelSub: P ? titles[P][1] : '', isGen: P === 'gen', isDone: P === 'done', isBuild: P === 'build', isItem: P === 'item' && !!it, isGuide: P === 'guide', sheetTop: P === 'guide' ? '112px' : 'auto',
+      panelTitle: P ? titles[P][0] : '', panelSub: P ? titles[P][1] : '', isGen: P === 'gen', isDone: P === 'done', isBuild: P === 'build', isItem: P === 'item' && !!it, isGuide: P === 'guide', sheetTop: P === 'guide' ? '112px' : P === 'map' || P === 'shape' ? '190px' : 'auto',
       // timer
       phaseName, clock, timerPct: pct + '%', gemClip: 'inset(' + (focus ? 100 - pct : pct) + '% 0 0 0)', roundLine: focus ? 'Round ' + s.round + ' of ' + ROUNDS : 'Rest your eyes', pips: Array.from({ length: ROUNDS }, (_, k) => ({ bg: k + 1 < s.round || (!focus && k + 1 === s.round) ? '#dcdcdc' : 'transparent' })),
       toggle: () => this.toggle(), playIcon: run ? this.ic.pause : this.ic.play, playLabel: run ? 'Pause' : 'Start', bigLabel: run ? 'Pause' : started ? 'Carry on' : focus ? 'Start focus' : 'Start break', earnLine: focus ? (run || started ? many(earned, 'coin') + ' charged so far' : many(plan.focus, 'coin') + ' when it ends') : 'Next: ' + plan.focus + ' minutes of focus',
@@ -518,20 +629,20 @@ class Component extends DCLogic {
       plans: TIMERS.map((p, k) => ({ name: p.name, line: p.focus + ' + ' + p.rest + ' min', cls: seg(k === s.plan), on: k === s.plan, pick: () => set({ plan: k, left: p.focus * 60 }) })), fast: s.fast, fastBg: s.fast ? '#3a3a3a' : 'transparent', toggleFast: () => set({ fast: !s.fast, left: this.left(), at: s.at ? Date.now() : null }),
       earned: '+' + (this.got || 0), startBreak: () => set({ at: Date.now(), panel: null }), breakLabel: focus ? 'Focus again' : 'Start ' + tot / 60 + ' min break',
       // build menu
-      seeds: Object.keys(BUILDS).map(t => { const b = BUILDS[t], lk = b.rank > rk, c = b.cost[0]; return { name: b.name, cost: lk ? RANKS[b.rank].name : c, coin: !lk, img: url[t + 0], h: b.size === 1 ? '168px' : '124px', w: b.size === 1 ? '80px' : '72px', op: lk ? .4 : 1, aria: b.name + (lk ? ', needs ' + RANKS[b.rank].name : ', ' + many(c, 'coin')), pick: () => { if (lk) return this.say(b.name + ' unlocks at ' + RANKS[b.rank].name); if (c > s.coins) return this.say('You need ' + many(c - s.coins, 'more coin')); const g = this.spot(t, this.tileAt(this.cam.x, this.cam.y)); if (!g) return this.say('No free space for this'); this.look(g.i, g.j, b.size); set({ panel: null, toast: '', mode: { t, l: 0, cost: c, size: b.size }, ghost: g }); } }; }),
+      seeds: Object.keys(BUILDS).map(t => { const b = BUILDS[t], lk = b.rank > rk, c = b.cost[0]; return { name: b.name, cost: lk ? LEVELS[b.rank].name : c, coin: !lk, ...pic(t + 0, b.size === 1 ? 2 : 1.1, 62), op: lk ? .4 : 1, aria: b.name + (lk ? ', needs ' + LEVELS[b.rank].name : ', ' + many(c, 'coin')), pick: () => { if (lk) return this.say(b.name + ' unlocks at ' + LEVELS[b.rank].name); if (c > s.coins) return this.say('You need ' + many(c - s.coins, 'more coin')); const gm = this.G().gem, at = this.tileAt(this.cam.x, this.cam.y), g = this.spot(t, Math.hypot(at.i - gm.i, at.j - gm.j) < 6 ? { i: gm.i + 3, j: gm.j + 3 } : at); if (!g) return this.say('No free space for this'); this.look(g.i, g.j, b.size); set({ panel: null, toast: '', mode: { t, l: 0, cost: c, size: b.size }, ghost: g }); } }; }),
       // building panel
-      stages: it ? def.stages.map((n, l) => ({ name: n, img: url[it.t + l], h: def.size === 1 ? '168px' : '124px', w: def.size === 1 ? '80px' : '72px', tag: l < it.l ? 'Built' : l === it.l ? 'Now' : STAGE_RANK[l] > rk ? RANKS[STAGE_RANK[l]].name : def.cost[l] + ' coins', bg: l === it.l ? '#bcbcbc' : 'transparent', op: l <= nx || l <= it.l ? 1 : .45 })) : [], hasStages: !!it && def.stages.length > 1,
-      upLabel: !nx ? 'Fully grown' : lock ? 'Needs ' + RANKS[STAGE_RANK[nx]].name : short ? 'Need ' + many(cost - s.coins, 'more coin') : 'Upgrade for ' + cost, upCls: !nx || lock || short ? 'off' : 'ink', upOff: !nx || lock || !!short,
+      now: it ? { ...pic(it.t + it.l, def.size === 1 ? 2 : 1.6, 190), name: def.stages[it.l], line: def.people ? def.people[it.l] + ' people' : 'Now' } : {}, next: it && nx ? { ...pic(it.t + nx, def.size === 1 ? 2 : 1.6, 190), name: def.stages[nx], line: def.people ? def.people[nx] + ' people' : 'Next', op: lock ? .45 : 1 } : {}, hasNext: !!nx, onlyNow: !nx && it && it.t !== 'road', canClear: !!it && !def.solid, clear: () => { this.puff(it.i, it.j, 1); this.grow(s.items.filter(o => o.id !== it.id), { panel: null, sel: null }); },
+      upLabel: !nx ? 'Fully grown' : lock ? 'Needs ' + LEVELS[stageRank(it.t, nx)].name : short ? 'Need ' + many(cost - s.coins, 'more coin') : 'Upgrade for ' + cost, upCls: !nx || lock || short ? 'off' : 'ink', upOff: !nx || lock || !!short,
       upgrade: () => { if (!nx || lock || short) return; this.puff(it.i, it.j, def.size); this.grow(s.items.map(o => o.id === it.id ? { ...o, l: nx } : o), { coins: s.coins - cost }); },
       startMove: () => set({ panel: null, sel: null, mode: { t: it.t, l: it.l, id: it.id, size: def.size }, ghost: { i: it.i, j: it.j } }),
       placeTitle: m ? (m.id ? 'Move ' : 'Place ') + BUILDS[m.t].stages[m.l].toLowerCase() : '', placeHint: why || (poor ? 'You need more coins, so focus for a bit' : 'Tap a light square, then confirm'), placeCls: bad ? 'off' : 'ink', placeBad: bad, placeCta: m ? (m.id ? 'Move here' : 'Place for ' + m.cost) : '', leaveLabel: m && !m.id && m.n ? 'Done' : 'Cancel', cancelPlace: () => set({ mode: null, ghost: null }),
       confirmPlace: () => { if (bad) return; this.puff(gh.i, gh.j, m.size); if (m.id) return this.grow(s.items.map(o => o.id === m.id ? { ...o, i: gh.i, j: gh.j } : o), { mode: null, ghost: null }); this.grow([...s.items, { id: s.items.reduce((a, o) => Math.max(a, o.id), 0) + 1, t: m.t, i: gh.i, j: gh.j, l: 0 }], { coins: s.coins - m.cost, mode: { ...m, n: (m.n || 0) + 1 } }); setTimeout(() => { if (!this.state.mode) return; const g = this.spot(m.t, gh); if (g) { this.setState({ ghost: g }); if (Math.hypot(g.i - gh.i, g.j - gh.j) > 7) this.look(g.i, g.j, m.size); } }, 60); },
       // guide
-      tabs: [['city', 'City'], ['build', 'Build'], ['rules', 'Rules'], ['isles', 'Islands'], ['opts', 'Options']].map(([k, name]) => ({ name, cls: seg(T === k), on: T === k, pick: () => set({ tab: k, sure: '' }) })), tCity: T === 'city', tBuild: T === 'build', tRules: T === 'rules', tIsles: T === 'isles', tOpts: T === 'opts',
-      ranks: RANKS.map((r, k) => ({ name: r.name, gives: r.gives, tag: k < rk ? 'Reached' : k === rk ? 'You are here' : r.at + ' points', bg: k === rk ? '#3a3a3a' : 'transparent', fg: k === rk ? '#dcdcdc' : '#3a3a3a' })),
-      book: Object.keys(BUILDS).map(t => { const b = BUILDS[t]; return { name: b.name, note: b.note, info: (b.size === 1 ? '1 square' : '2 by 2 squares') + (b.rank ? ', from ' + RANKS[b.rank].name : ''), st: b.stages.map((n, l) => ({ name: n, img: url[t + l], cost: b.cost[l], h: b.size === 1 ? '168px' : '124px', w: b.size === 1 ? '80px' : '72px' })) }; }),
-      rules: RULES.map(([name, line]) => ({ name, line })), isles: ISLANDS.map(([name, line, tag]) => ({ name, line, tag })),
-      options: [{ name: 'Preview speed', val: s.fast ? '1 second = 1 minute' : 'Real time', act: () => set({ fast: !s.fast, left: this.left(), at: s.at ? Date.now() : null }) }, { name: s.sure === 'c' ? 'Replace this island?' : 'Load the sample city', val: s.sure === 'c' ? 'Tap again' : 'Load', act: again('c', () => set({ ...this.fresh(true), panel: null, sure: '' })) }, { name: s.sure === 'e' ? 'Replace this island?' : 'Start on an empty island', val: s.sure === 'e' ? 'Tap again' : 'Start', act: again('e', () => set({ ...this.fresh(false), panel: null, sure: '' })) }]
+      tabs: [['city', 'Levels'], ['build', 'Build'], ['rules', 'Rules'], ['opts', 'Options']].map(([k, name]) => ({ name, cls: seg(T === k), on: T === k, pick: () => set({ tab: k, sure: '' }) })), tCity: T === 'city', tBuild: T === 'build', tRules: T === 'rules', tOpts: T === 'opts',
+      ranks: LEVELS.map((r, k) => ({ name: r.name, gives: r.gives, need: k ? 'Needs ' + Object.keys(r.need).map(q => q === 'people' ? r.need[q] + ' people' : many(r.need[q], q)).join(', ') : '', tag: k < rk ? 'Reached' : k === rk ? 'You are here' : '', bg: k === rk ? '#3a3a3a' : 'transparent', fg: k === rk ? '#dcdcdc' : '#3a3a3a' })), lands: LANDS.map((q, k) => ({ sq: q.squares + ' squares', line: k ? q.builds + ' buildings, ' + q.coins + ' coins' + (q.level ? ', ' + LEVELS[q.level].name : '') : 'Where you start', tag: k < s.ex ? 'Done' : k === s.ex ? 'Now' : '' })),
+      book: P === 'guide' && T === 'build' ? Object.keys(BUILDS).map(t => { const b = BUILDS[t]; return { name: b.name, note: b.note, info: (b.size === 1 ? '1 square' : '2 by 2 squares') + (b.rank ? ', from ' + LEVELS[b.rank].name : ''), st: b.stages.map((n, l) => ({ name: n, ...pic(t + l, b.size === 1 ? 1.5 : 1.2, 160), cost: b.cost[l], from: stageRank(t, l) > rk ? LEVELS[stageRank(t, l)].name : b.people ? b.people[l] + ' people' : '' })) }; }) : [],
+      rules: RULES.map(([name, line]) => ({ name, line })),
+      options: [{ name: 'Preview speed', val: s.fast ? '1 second = 1 minute' : 'Real time', act: () => set({ fast: !s.fast, left: this.left(), at: s.at ? Date.now() : null }) }, { name: 'Add 200 coins', val: 'Preview', act: () => { set({ coins: s.coins + 200 }); this.say('200 preview coins added'); } }, { name: s.sure === 'c' ? 'Replace this island with a finished one?' : 'Jump to Sky City', val: s.sure === 'c' ? 'Tap again' : 'Preview', act: again('c', () => { const items = makeCity(s.shape); Object.assign(this.state, { ex: LANDS.length - 1, lv: LEVELS.length - 1, items }); set({ panel: null, sure: '' }); this.say('Open the map to settle a new island'); }) }, { name: s.sure === 'e' ? 'Erase every island?' : 'Start over from nothing', val: s.sure === 'e' ? 'Tap again' : 'Reset', act: again('e', () => { Object.assign(this.state, this.fresh()); set({ panel: null, sure: '' }); }) }]
     };
   }
 }
