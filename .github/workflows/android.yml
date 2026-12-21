@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write # for the draft release
 
 concurrency:
   group: android-${{ github.ref }}
@@ -49,3 +49,13 @@ jobs:
         with:
           name: SkyCity-${{ env.GAME_VERSION_NAME }}-unsigned
           path: android/app/build/outputs/apk/release/*.apk
+
+      # A draft is only visible to people who can edit this repository. It is where the APK is picked up for signing.
+      - name: Hand over for signing
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir out
+          cp android/app/build/outputs/apk/release/*.apk "out/SkyCity-$GAME_VERSION_NAME-unsigned.apk"
+          gh release create "v$GAME_VERSION_NAME" out/*.apk --draft --target "$GITHUB_SHA" --title "SkyCity $GAME_VERSION_NAME" --notes "Unsigned build, waiting to be signed."
