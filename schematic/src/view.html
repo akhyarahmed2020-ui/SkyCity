@@ -1,0 +1,199 @@
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jersey+15&amp;display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+html,body{margin:0;overflow:hidden;background:#3a3a3a}
+a{color:#3a3a3a}a:hover{color:#5a5a5a}
+button{font-family:inherit;font-size:inherit;color:inherit;border:0;border-radius:0;padding:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px dashed #5a5a5a;outline-offset:4px}
+.px{background:#dcdcdc;color:#3a3a3a;box-shadow:0 -2px 0 #3a3a3a,0 2px 0 #3a3a3a,-2px 0 0 #3a3a3a,2px 0 0 #3a3a3a,inset 0 0 0 2px #dcdcdc,inset 0 0 0 4px #3a3a3a}
+.ink{background:#3a3a3a;color:#dcdcdc;box-shadow:0 -2px 0 #3a3a3a,0 2px 0 #3a3a3a,-2px 0 0 #3a3a3a,2px 0 0 #3a3a3a,inset 0 0 0 2px #3a3a3a,inset 0 0 0 3px #dcdcdc}
+.off{background:#c4c4c4;color:#4a4a4a;box-shadow:0 -2px 0 #5a5a5a,0 2px 0 #5a5a5a,-2px 0 0 #5a5a5a,2px 0 0 #5a5a5a;cursor:default}
+img{image-rendering:pixelated;flex-shrink:0}
+.scroll{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#5a5a5a #dcdcdc}
+</style>
+</helmet>
+<div style="position: relative; width: 412px; height: 915px; overflow: hidden; background: #3a3a3a; color: #3a3a3a; font-family: 'Jersey 15', 'Courier New', monospace; font-size: 20px; line-height: 1.15; user-select: none; -webkit-user-select: none">
+  <canvas ref="{{cv}}" onPointerDown="{{down}}" onPointerMove="{{move}}" onPointerUp="{{up}}" onClick="{{click}}" onPointerCancel="{{cancel}}" onWheel="{{wheel}}" role="img" aria-label="A grey pixel city on a large island, with a floating gemstone" style="position: absolute; left: 0; top: 0; width: 412px; height: 915px; touch-action: none; display: block"></canvas>
+
+  <!-- Top bar -->
+  <div style="position: absolute; left: 14px; right: 14px; top: 44px; display: flex; justify-content: space-between; gap: 14px; pointer-events: none">
+    <div class="px" aria-label="Coins" style="height: 50px; padding: 0 12px 0 10px; display: flex; align-items: center; gap: 7px">
+      <svg aria-hidden="true" width="24" height="24" viewBox="0 0 12 12" shape-rendering="crispEdges"><path d="{{ic.coin}}" fill="#3a3a3a"></path></svg>
+      <span style="display: flex; gap: 2px"><sc-for list="{{coinDigits}}" as="d" hint-placeholder-count="4"><span style="width: 18px; height: 28px; background: #3a3a3a; color: #dcdcdc; font-size: 28px; line-height: 27px; text-align: center">{{d.c}}</span></sc-for></span>
+    </div>
+    <button type="button" class="px" onClick="{{openCity}}" aria-label="Civilisation level: {{rankName}}" style="height: 50px; width: 172px; padding: 0 13px; pointer-events: auto; text-align: left">
+      <span style="display: flex; justify-content: space-between; align-items: baseline"><strong style="font-size: 23px; font-weight: 400">{{rankName}}</strong></span><span style="display: block; font-size: 18px; line-height: 1">{{peopleLine}}</span>
+    </button>
+  </div>
+
+  <sc-if value="{{showGoals}}" hint-placeholder-val="{{ true }}">
+  <button type="button" class="px" onClick="{{openGoals}}" aria-label="Next goals" style="position: absolute; left: 14px; right: 14px; top: 105px; padding: 6px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4px; text-align: left">
+    <span style="display: flex; align-items: center; gap: 8px; padding: 6px 8px; background: {{hot1}}; color: {{hotT1}}"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 12 12" shape-rendering="crispEdges" style="flex-shrink: 0"><path d="{{ic.up}}" fill="{{hotT1}}"></path></svg><span style="flex-grow: 1"><span style="display: block; font-size: 20px; line-height: 1; white-space: nowrap">{{gLevel}}</span><span style="display: block; font-size: 18px; line-height: 1.1; white-space: nowrap">{{gLevelSub}}</span><span style="display: block; height: 7px; border: 2px solid {{hotT1}}; margin-top: 2px"><span style="display: block; height: 3px; width: {{gLevelPct}}; background: {{hotT1}}"></span></span></span></span>
+    <span style="display: flex; align-items: center; gap: 8px; padding: 6px 8px; background: {{hot2}}; color: {{hotT2}}"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 12 12" shape-rendering="crispEdges" style="flex-shrink: 0"><path d="{{ic.land}}" fill="{{hotT2}}"></path></svg><span style="flex-grow: 1"><span style="display: block; font-size: 20px; line-height: 1; white-space: nowrap">{{gLand}}</span><span style="display: block; font-size: 18px; line-height: 1.1; white-space: nowrap">{{gLandSub}}</span><span style="display: block; height: 7px; border: 2px solid {{hotT2}}; margin-top: 2px"><span style="display: block; height: 3px; width: {{gLandPct}}; background: {{hotT2}}"></span></span></span></span>
+  </button>
+  </sc-if>
+
+  <sc-if value="{{showToast}}" hint-placeholder-val="{{ false }}">
+  <div role="status" style="position: absolute; left: 24px; right: 24px; top: 184px; z-index: 3; display: flex; justify-content: center; pointer-events: none"><div class="ink" style="padding: 10px 16px; text-align: center">{{toast}}</div></div>
+  </sc-if>
+
+  <sc-if value="{{isHome}}" hint-placeholder-val="{{ true }}">
+  <div style="position: absolute; left: 14px; bottom: 136px; display: flex; flex-direction: column; gap: 12px">
+    <button type="button" class="px" onClick="{{openMap}}" style="width: 62px; height: 62px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; font-size: 18px"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 12 12" shape-rendering="crispEdges" style="flex-shrink: 0"><path d="{{ic.map}}" fill="#3a3a3a"></path></svg>Map</button>
+    <button type="button" class="px" onClick="{{openGuide}}" style="width: 62px; height: 62px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; font-size: 18px"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 12 12" shape-rendering="crispEdges"><path d="{{ic.book}}" fill="#3a3a3a"></path></svg>Guide</button>
+    <button type="button" class="px" onClick="{{openBuild}}" style="width: 62px; height: 62px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; font-size: 18px"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 12 12" shape-rendering="crispEdges"><path d="{{ic.hammer}}" fill="#3a3a3a"></path></svg>Build</button>
+  </div>
+  <div style="position: absolute; right: 14px; bottom: 136px; display: flex; flex-direction: column; gap: 10px">
+    <button type="button" class="px" onClick="{{zoomIn}}" aria-label="Zoom in" style="width: 46px; height: 46px; display: grid; place-items: center"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 12 12" shape-rendering="crispEdges"><path d="{{ic.plus}}" fill="#3a3a3a"></path></svg></button>
+    <button type="button" class="px" onClick="{{zoomOut}}" aria-label="Zoom out" style="width: 46px; height: 46px; display: grid; place-items: center"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 12 12" shape-rendering="crispEdges"><path d="{{ic.minus}}" fill="#3a3a3a"></path></svg></button>
+    <button type="button" class="px" onClick="{{fit}}" aria-label="Show whole island" style="width: 46px; height: 46px; display: grid; place-items: center"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 12 12" shape-rendering="crispEdges"><path d="{{ic.fit}}" fill="#3a3a3a"></path></svg></button>
+  </div>
+  <div class="px" style="position: absolute; left: 14px; right: 14px; bottom: 34px; height: 82px; padding: 0 14px 0 12px; display: flex; align-items: center; gap: 12px">
+    <button type="button" onClick="{{openGen}}" aria-label="Open the focus timer" style="flex-grow: 1; height: 62px; background: transparent; display: flex; align-items: center; gap: 10px; text-align: left">
+      <img src="{{gemImg}}" alt="" style="width: 40px; height: 58px">
+      <span style="flex-grow: 1"><span style="display: flex; align-items: center; justify-content: space-between; gap: 8px"><span><strong style="display: block; font-size: 24px; font-weight: 400; line-height: 1">{{phaseName}}</strong><span style="font-size: 17px; white-space: nowrap">{{roundLine}}</span></span>
+        <span style="display: flex; gap: 2px"><sc-for list="{{clockDigits}}" as="d" hint-placeholder-count="5"><span style="width: {{d.w}}; height: 32px; background: {{d.bg}}; color: {{d.fg}}; font-size: 30px; line-height: 31px; text-align: center">{{d.c}}</span></sc-for></span></span>
+        <span style="display: block; height: 9px; border: 2px solid #3a3a3a; margin-top: 5px"><span style="display: block; height: 5px; width: {{timerPct}}; background: #3a3a3a"></span></span></span>
+    </button>
+    <button type="button" class="ink" onClick="{{toggle}}" aria-label="{{playLabel}}" style="width: 54px; height: 54px; flex-shrink: 0; display: grid; place-items: center"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 12 12" shape-rendering="crispEdges"><path d="{{playIcon}}" fill="#dcdcdc"></path></svg></button>
+  </div>
+  </sc-if>
+
+  <!-- Placing or moving -->
+  <sc-if value="{{isPlacing}}" hint-placeholder-val="{{ false }}">
+  <div class="px" style="position: absolute; left: 14px; right: 14px; bottom: 34px; padding: 16px">
+    <div style="font-size: 26px">{{placeTitle}}</div>
+    <div role="status" style="margin: 2px 0 14px">{{placeHint}}</div>
+    <div style="display: grid; grid-template-columns: 116px minmax(0, 1fr); gap: 14px">
+      <button type="button" class="px" onClick="{{cancelPlace}}" style="height: 54px; font-size: 22px">{{leaveLabel}}</button>
+      <button type="button" class="{{placeCls}}" onClick="{{confirmPlace}}" aria-disabled="{{placeBad}}" style="height: 54px; font-size: 22px">{{placeCta}}</button>
+    </div>
+  </div>
+  </sc-if>
+
+  <sc-if value="{{hasPanel}}" hint-placeholder-val="{{ false }}">
+  <button type="button" onClick="{{close}}" aria-label="Close panel" tabindex="-1" style="position: absolute; left: 0; right: 0; top: 100px; bottom: 0; background: transparent; outline: none"></button>
+  <div class="px" role="dialog" aria-label="{{panelTitle}}" style="position: absolute; left: 12px; right: 12px; top: {{sheetTop}}; bottom: 30px; padding: 17px 16px 18px; display: flex; flex-direction: column">
+    <div style="flex-shrink: 0; display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px">
+      <div><h1 style="margin: 0; font-size: 30px; font-weight: 400; line-height: 1">{{panelTitle}}</h1><div style="color: #4a4a4a">{{panelSub}}</div></div>
+      <button type="button" class="px" onClick="{{close}}" aria-label="Close" style="width: 46px; height: 46px; flex-shrink: 0; display: grid; place-items: center"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 12 12" shape-rendering="crispEdges"><path d="{{ic.x}}" fill="#3a3a3a"></path></svg></button>
+    </div>
+
+    <!-- Pomodoro -->
+    <sc-if value="{{isGen}}" hint-placeholder-val="{{ false }}">
+    <div style="background: #3a3a3a; color: #dcdcdc; padding: 16px 16px 18px; display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 14px; align-items: center">
+      <span style="position: relative; width: 96px; height: 138px"><img src="{{gemImg}}" alt="" style="position: absolute; left: 0; top: 0; width: 96px; height: 138px; opacity: .28"><img src="{{gemImg}}" alt="" style="position: absolute; left: 0; top: 0; width: 96px; height: 138px; clip-path: {{gemClip}}"></span>
+      <div style="text-align: center">
+        <div style="font-size: 24px; line-height: 1">{{phaseName}}</div>
+        <div role="timer" style="font-size: 92px; line-height: .95">{{clock}}</div>
+        <div style="display: flex; justify-content: center; align-items: center; gap: 7px; margin-top: 4px"><sc-for list="{{pips}}" as="p" hint-placeholder-count="4"><span style="width: 14px; height: 14px; border: 2px solid #dcdcdc; background: {{p.bg}}"></span></sc-for><span style="margin-left: 4px">{{roundLine}}</span></div>
+      </div>
+      <div style="grid-column: 1 / -1"><div style="height: 12px; border: 2px solid #dcdcdc"><div style="height: 8px; width: {{timerPct}}; background: #dcdcdc"></div></div><div style="text-align: center; margin-top: 8px">{{earnLine}}</div></div>
+    </div>
+    <sc-if value="{{canPlan}}" hint-placeholder-val="{{ true }}">
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 16px"><sc-for list="{{plans}}" as="p" hint-placeholder-count="3"><button type="button" class="{{p.cls}}" onClick="{{p.pick}}" aria-pressed="{{p.on}}" style="height: 60px"><span style="display: block; font-size: 22px; line-height: 1">{{p.name}}</span><span style="font-size: 18px">{{p.line}}</span></button></sc-for></div>
+    </sc-if>
+    <button type="button" class="ink" onClick="{{toggle}}" style="width: 100%; height: 60px; margin-top: 16px; font-size: 26px">{{bigLabel}}</button>
+    <sc-if value="{{canEnd}}" hint-placeholder-val="{{ false }}"><button type="button" class="px" onClick="{{endNow}}" style="width: 100%; height: 50px; margin-top: 14px; font-size: 21px">{{endLabel}}</button></sc-if>
+    <button type="button" onClick="{{toggleFast}}" aria-pressed="{{fast}}" style="width: 100%; min-height: 46px; margin-top: 10px; background: transparent; display: flex; align-items: center; gap: 12px; text-align: left"><span style="width: 24px; height: 24px; flex-shrink: 0; border: 3px solid #3a3a3a; padding: 3px"><span style="display: block; width: 12px; height: 12px; background: {{fastBg}}"></span></span><span>Preview speed: 1 second = 1 minute</span></button>
+    </sc-if>
+
+    <sc-if value="{{isDone}}" hint-placeholder-val="{{ false }}">
+    <div style="background: #3a3a3a; color: #dcdcdc; padding: 18px; display: flex; align-items: center; justify-content: center; gap: 16px">
+      <img src="{{gemImg}}" alt="" style="width: 64px; height: 92px"><span style="font-size: 76px; line-height: 1">{{earned}}</span><span style="font-size: 26px">coins</span>
+    </div>
+    <sc-if value="{{hasExtra}}" hint-placeholder-val="{{ false }}"><div style="text-align: center; font-size: 21px; margin-top: 10px">{{extraLine}}</div></sc-if>
+    <div style="display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 14px; margin-top: 18px">
+      <button type="button" class="px" onClick="{{openBuild}}" style="height: 58px; font-size: 23px">Build</button>
+      <button type="button" class="ink" onClick="{{startBreak}}" style="height: 58px; font-size: 23px">{{breakLabel}}</button>
+    </div>
+    </sc-if>
+
+    <!-- Build menu -->
+    <sc-if value="{{isBuild}}" hint-placeholder-val="{{ false }}">
+    <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 11px">
+      <sc-for list="{{seeds}}" as="s" hint-placeholder-count="7">
+        <button type="button" class="px" onClick="{{s.pick}}" aria-label="{{s.aria}}" style="height: 134px; padding: 8px 3px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end">
+          <span style="display: flex; align-items: flex-end; justify-content: center; height: 66px; width: 100%; overflow: hidden; opacity: {{s.op}}"><img src="{{s.src}}" alt="" style="width: {{s.w}}; height: {{s.h}}"></span>
+          <strong style="font-size: 20px; font-weight: 400; margin-top: 4px">{{s.name}}</strong>
+          <span style="display: flex; align-items: center; gap: 4px"><sc-if value="{{s.coin}}" hint-placeholder-val="{{ true }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 12 12" shape-rendering="crispEdges"><path d="{{ic.coin}}" fill="#3a3a3a"></path></svg></sc-if>{{s.cost}}</span>
+        </button>
+      </sc-for>
+      <div style="height: 134px; grid-column: span 3; border: 2px dashed #5a5a5a; display: grid; place-items: center; text-align: center; color: #4a4a4a">More buildings to come</div>
+    </div>
+    </sc-if>
+
+    <!-- Building panel -->
+    <sc-if value="{{isItem}}" hint-placeholder-val="{{ false }}">
+    <div style="display: grid; grid-template-columns: minmax(0, 1fr) 24px minmax(0, 1fr); align-items: center; gap: 6px; background: #c6c6c6; padding: 14px 8px 12px">
+      <div style="text-align: center"><span style="display: flex; align-items: flex-end; justify-content: center; min-height: 90px"><img src="{{now.src}}" alt="" style="width: {{now.w}}; height: {{now.h}}"></span><div style="font-size: 22px; line-height: 1; margin-top: 8px">{{now.name}}</div><div>{{now.line}}</div></div>
+      <sc-if value="{{hasNext}}" hint-placeholder-val="{{ true }}"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 12 12" shape-rendering="crispEdges"><path d="{{ic.play}}" fill="#3a3a3a"></path></svg><div style="text-align: center; align-self: end"><span style="display: flex; align-items: flex-end; justify-content: center; min-height: 90px; opacity: {{next.op}}"><img src="{{next.src}}" alt="" style="width: {{next.w}}; height: {{next.h}}"></span><div style="font-size: 22px; line-height: 1; margin-top: 8px">{{next.name}}</div><div>{{next.line}}</div></div></sc-if>
+    </div>
+    <sc-if value="{{hasStatus}}" hint-placeholder-val="{{ false }}"><div style="border: 2px solid #5a5a5a; padding: 8px 10px; margin-top: 12px; text-align: center; font-size: 21px">{{status}}</div></sc-if>
+    <div style="display: flex; gap: 14px; margin-top: 18px">
+      <button type="button" class="px" onClick="{{startMove}}" style="flex: 1 1 0; height: 58px; font-size: 23px">Move</button>
+      <sc-if value="{{canClear}}" hint-placeholder-val="{{ false }}"><button type="button" class="px" onClick="{{clear}}" style="flex: 1 1 0; height: 58px; font-size: 23px">Clear</button></sc-if>
+      <button type="button" class="{{upCls}}" onClick="{{upgrade}}" aria-disabled="{{upOff}}" style="flex: 2 1 0; height: 58px; font-size: 22px">{{upLabel}}</button>
+    </div>
+    </sc-if>
+
+    <!-- Next goals -->
+    <sc-if value="{{isGoals}}" hint-placeholder-val="{{ false }}">
+    <div class="scroll" style="max-height: 588px; margin-right: -6px; padding-right: 6px">
+    <sc-if value="{{hasTip}}" hint-placeholder-val="{{ false }}"><div style="border: 2px solid #5a5a5a; padding: 9px 11px; margin-bottom: 14px; font-size: 21px; line-height: 1.1">{{tip}}</div></sc-if>
+    <sc-for list="{{paths}}" as="p" hint-placeholder-count="2"><div style="border-top: 2px solid #989898; padding: 12px 0 16px">
+      <div style="font-size: 27px; line-height: 1">{{p.title}}</div><div style="color: #444444; margin: 2px 0 8px">{{p.sub}}</div>
+      <sc-for list="{{p.rows}}" as="r" hint-placeholder-count="2"><div style="display: flex; align-items: center; gap: 10px; padding: 4px 0; font-size: 22px"><span style="width: 20px; height: 20px; border: 3px solid #3a3a3a; padding: 2px"><span style="display: block; width: 10px; height: 10px; background: {{r.tick}}"></span></span><span style="flex-grow: 1">{{r.name}}</span><span>{{r.val}}</span></div></sc-for>
+      <button type="button" class="{{p.cls}}" onClick="{{p.act}}" aria-disabled="{{p.off}}" style="width: 100%; height: 54px; margin-top: 10px; font-size: 23px">{{p.cta}}</button>
+    </div></sc-for>
+    <sc-if value="{{allDone}}" hint-placeholder-val="{{ false }}"><p style="margin: 0 0 14px">This island is complete. Open the map to settle a new one.</p><button type="button" class="ink" onClick="{{openMap}}" style="height: 56px; font-size: 23px">Open the map</button></sc-if>
+    </div>
+    </sc-if>
+
+    <!-- Islands -->
+    <sc-if value="{{isMap}}" hint-placeholder-val="{{ false }}">
+    <div class="scroll" style="flex: 1 1 0; background: #3a3a3a {{seaBg}}; image-rendering: pixelated; padding: 14px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-content: start">
+      <sc-for list="{{islands}}" as="q" hint-placeholder-count="1"><button type="button" onClick="{{q.go}}" style="background: transparent; color: #dcdcdc; min-height: 212px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 8px"><img src="{{q.src}}" alt="" style="width: {{q.w}}; height: {{q.h}}; margin: auto"><span class="px" style="width: 100%; padding: 8px 4px; text-align: center"><span style="display: block; font-size: 22px; line-height: 1">{{q.name}}</span><span style="display: block; font-size: 18px">{{q.line}}</span><span style="display: block; font-size: 18px; text-decoration: underline">{{q.tag}}</span></span></button></sc-for>
+      <button type="button" class="{{newCls}}" onClick="{{openShape}}" aria-disabled="{{newOff}}" style="min-height: 150px; align-self: end; padding: 12px 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 12 12" shape-rendering="crispEdges" style="flex-shrink: 0"><path d="{{ic.plus}}" fill="#3a3a3a"></path></svg><span style="font-size: 22px; line-height: 1">New island</span><span style="font-size: 18px; line-height: 1.05">{{newLine}}</span></button>
+    </div>
+    </sc-if>
+    <sc-if value="{{isShape}}" hint-placeholder-val="{{ false }}">
+    <div class="scroll" style="flex: 1 1 0; background: #3a3a3a; padding: 10px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-content: start">
+      <sc-for list="{{shapes}}" as="q" hint-placeholder-count="5"><button type="button" onClick="{{q.pick}}" aria-pressed="{{q.on}}" style="background: transparent; color: #dcdcdc; border: {{q.ring}}; min-height: 156px; padding: 8px 4px; display: flex; flex-direction: column; align-items: center"><img src="{{q.src}}" alt="" style="width: {{q.w}}; height: {{q.h}}; flex-shrink: 0; margin: auto"><span style="font-size: 22px; line-height: 1; margin-top: 6px">{{q.name}}</span><span style="font-size: 18px; line-height: 1.05">{{q.line}}</span></button></sc-for>
+    </div>
+    <button type="button" class="ink" onClick="{{settle}}" style="flex-shrink: 0; height: 58px; margin-top: 16px; font-size: 23px">{{settleLabel}}</button>
+    </sc-if>
+
+    <!-- Game guide -->
+    <sc-if value="{{isGuide}}" hint-placeholder-val="{{ false }}">
+    <div style="flex-shrink: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; margin-bottom: 14px"><sc-for list="{{tabs}}" as="t" hint-placeholder-count="5"><button type="button" class="{{t.cls}}" onClick="{{t.pick}}" aria-pressed="{{t.on}}" style="height: 46px; font-size: 20px">{{t.name}}</button></sc-for></div>
+    <div class="scroll" style="flex: 1 1 0; margin: 0 -6px; padding: 2px 6px 10px">
+      <sc-if value="{{tCity}}" hint-placeholder-val="{{ true }}">
+        <sc-if value="{{hasRun}}" hint-placeholder-val="{{ false }}"><div style="margin-bottom: 16px"><div style="font-size: 27px; padding-bottom: 4px">This island</div>
+        <sc-for list="{{running}}" as="r" hint-placeholder-count="5"><div style="display: flex; justify-content: space-between; gap: 10px; border-top: 2px solid #b4b4b4; padding: 5px 0; font-size: 21px"><span>{{r.name}}</span><span>{{r.val}}</span></div></sc-for></div></sc-if>
+        <sc-for list="{{ranks}}" as="r" hint-placeholder-count="6"><div style="padding: 10px 12px; background: {{r.bg}}; color: {{r.fg}}; border-top: 2px solid #989898"><div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-size: 25px">{{r.name}}</span><span>{{r.tag}}</span></div><div>{{r.gives}}</div><div style="opacity: .85; font-size: 18px">{{r.need}}</div></div></sc-for>
+        <div style="font-size: 27px; border-top: 2px solid #989898; padding: 14px 0 6px">Island size</div>
+        <sc-for list="{{lands}}" as="q" hint-placeholder-count="8"><div style="display: flex; justify-content: space-between; gap: 10px; border-top: 2px solid #b4b4b4; padding: 7px 0"><span><span style="display: block; font-size: 21px; line-height: 1.05">{{q.sq}}</span><span style="font-size: 18px; color: #444444">{{q.line}}</span></span><span>{{q.tag}}</span></div></sc-for>
+      </sc-if>
+      <sc-if value="{{tBuild}}" hint-placeholder-val="{{ false }}">
+        <sc-for list="{{book}}" as="b" hint-placeholder-count="7"><div style="border-top: 2px solid #989898; padding: 12px 0 14px">
+          <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px"><span style="font-size: 27px; line-height: 1">{{b.name}}</span><span style="font-size: 18px; color: #444444; text-align: right">{{b.info}}</span></div>
+          <div style="color: #444444">{{b.note}}</div>
+          <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: end; gap: 16px 6px; margin-top: 10px"><sc-for list="{{b.st}}" as="g" hint-placeholder-count="6"><div style="text-align: center"><img src="{{g.src}}" alt="" style="width: {{g.w}}; height: {{g.h}}"><div style="line-height: 1; margin-top: 4px">{{g.name}}</div><div style="display: flex; justify-content: center; align-items: center; gap: 4px"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 12 12" shape-rendering="crispEdges" style="flex-shrink: 0"><path d="{{ic.coin}}" fill="#3a3a3a"></path></svg>{{g.cost}}</div><div style="font-size: 17px; line-height: 1; min-height: 17px; color: #444444">{{g.from}}</div></div></sc-for></div>
+        </div></sc-for>
+      </sc-if>
+      <sc-if value="{{tRules}}" hint-placeholder-val="{{ false }}">
+        <sc-for list="{{rules}}" as="r" hint-placeholder-count="5"><div style="border-top: 2px solid #989898; padding: 12px 0"><div style="font-size: 25px; line-height: 1.1">{{r.name}}</div><div style="color: #444444">{{r.line}}</div></div></sc-for>
+      </sc-if>
+      <sc-if value="{{tOpts}}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; flex-direction: column; gap: 14px; padding: 2px"><sc-for list="{{options}}" as="o" hint-placeholder-count="3"><button type="button" class="px" onClick="{{o.act}}" style="min-height: 60px; padding: 0 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px; text-align: left"><span style="font-size: 21px">{{o.name}}</span><span style="text-align: right">{{o.val}}</span></button></sc-for></div>
+      </sc-if>
+    </div>
+    </sc-if>
+  </div>
+  </sc-if>
+</div>
+</x-dc>

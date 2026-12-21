@@ -113,6 +113,7 @@ img{image-rendering:pixelated;flex-shrink:0}
     <div style="background: #3a3a3a; color: #dcdcdc; padding: 18px; display: flex; align-items: center; justify-content: center; gap: 16px">
       <img src="{{gemImg}}" alt="" style="width: 64px; height: 92px"><span style="font-size: 76px; line-height: 1">{{earned}}</span><span style="font-size: 26px">coins</span>
     </div>
+    <sc-if value="{{hasExtra}}" hint-placeholder-val="{{ false }}"><div style="text-align: center; font-size: 21px; margin-top: 10px">{{extraLine}}</div></sc-if>
     <div style="display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 14px; margin-top: 18px">
       <button type="button" class="px" onClick="{{openBuild}}" style="height: 58px; font-size: 23px">Build</button>
       <button type="button" class="ink" onClick="{{startBreak}}" style="height: 58px; font-size: 23px">{{breakLabel}}</button>
@@ -139,6 +140,7 @@ img{image-rendering:pixelated;flex-shrink:0}
       <div style="text-align: center"><span style="display: flex; align-items: flex-end; justify-content: center; min-height: 90px"><img src="{{now.src}}" alt="" style="width: {{now.w}}; height: {{now.h}}"></span><div style="font-size: 22px; line-height: 1; margin-top: 8px">{{now.name}}</div><div>{{now.line}}</div></div>
       <sc-if value="{{hasNext}}" hint-placeholder-val="{{ true }}"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 12 12" shape-rendering="crispEdges"><path d="{{ic.play}}" fill="#3a3a3a"></path></svg><div style="text-align: center; align-self: end"><span style="display: flex; align-items: flex-end; justify-content: center; min-height: 90px; opacity: {{next.op}}"><img src="{{next.src}}" alt="" style="width: {{next.w}}; height: {{next.h}}"></span><div style="font-size: 22px; line-height: 1; margin-top: 8px">{{next.name}}</div><div>{{next.line}}</div></div></sc-if>
     </div>
+    <sc-if value="{{hasStatus}}" hint-placeholder-val="{{ false }}"><div style="border: 2px solid #5a5a5a; padding: 8px 10px; margin-top: 12px; text-align: center; font-size: 21px">{{status}}</div></sc-if>
     <div style="display: flex; gap: 14px; margin-top: 18px">
       <button type="button" class="px" onClick="{{startMove}}" style="flex: 1 1 0; height: 58px; font-size: 23px">Move</button>
       <sc-if value="{{canClear}}" hint-placeholder-val="{{ false }}"><button type="button" class="px" onClick="{{clear}}" style="flex: 1 1 0; height: 58px; font-size: 23px">Clear</button></sc-if>
@@ -148,12 +150,15 @@ img{image-rendering:pixelated;flex-shrink:0}
 
     <!-- Next goals -->
     <sc-if value="{{isGoals}}" hint-placeholder-val="{{ false }}">
+    <div class="scroll" style="max-height: 588px; margin-right: -6px; padding-right: 6px">
+    <sc-if value="{{hasTip}}" hint-placeholder-val="{{ false }}"><div style="border: 2px solid #5a5a5a; padding: 9px 11px; margin-bottom: 14px; font-size: 21px; line-height: 1.1">{{tip}}</div></sc-if>
     <sc-for list="{{paths}}" as="p" hint-placeholder-count="2"><div style="border-top: 2px solid #989898; padding: 12px 0 16px">
       <div style="font-size: 27px; line-height: 1">{{p.title}}</div><div style="color: #444444; margin: 2px 0 8px">{{p.sub}}</div>
       <sc-for list="{{p.rows}}" as="r" hint-placeholder-count="2"><div style="display: flex; align-items: center; gap: 10px; padding: 4px 0; font-size: 22px"><span style="width: 20px; height: 20px; border: 3px solid #3a3a3a; padding: 2px"><span style="display: block; width: 10px; height: 10px; background: {{r.tick}}"></span></span><span style="flex-grow: 1">{{r.name}}</span><span>{{r.val}}</span></div></sc-for>
       <button type="button" class="{{p.cls}}" onClick="{{p.act}}" aria-disabled="{{p.off}}" style="width: 100%; height: 54px; margin-top: 10px; font-size: 23px">{{p.cta}}</button>
     </div></sc-for>
     <sc-if value="{{allDone}}" hint-placeholder-val="{{ false }}"><p style="margin: 0 0 14px">This island is complete. Open the map to settle a new one.</p><button type="button" class="ink" onClick="{{openMap}}" style="height: 56px; font-size: 23px">Open the map</button></sc-if>
+    </div>
     </sc-if>
 
     <!-- Islands -->
@@ -175,6 +180,8 @@ img{image-rendering:pixelated;flex-shrink:0}
     <div style="flex-shrink: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; margin-bottom: 14px"><sc-for list="{{tabs}}" as="t" hint-placeholder-count="5"><button type="button" class="{{t.cls}}" onClick="{{t.pick}}" aria-pressed="{{t.on}}" style="height: 46px; font-size: 20px">{{t.name}}</button></sc-for></div>
     <div class="scroll" style="flex: 1 1 0; margin: 0 -6px; padding: 2px 6px 10px">
       <sc-if value="{{tCity}}" hint-placeholder-val="{{ true }}">
+        <sc-if value="{{hasRun}}" hint-placeholder-val="{{ false }}"><div style="margin-bottom: 16px"><div style="font-size: 27px; padding-bottom: 4px">This island</div>
+        <sc-for list="{{running}}" as="r" hint-placeholder-count="5"><div style="display: flex; justify-content: space-between; gap: 10px; border-top: 2px solid #b4b4b4; padding: 5px 0; font-size: 21px"><span>{{r.name}}</span><span>{{r.val}}</span></div></sc-for></div></sc-if>
         <sc-for list="{{ranks}}" as="r" hint-placeholder-count="6"><div style="padding: 10px 12px; background: {{r.bg}}; color: {{r.fg}}; border-top: 2px solid #989898"><div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-size: 25px">{{r.name}}</span><span>{{r.tag}}</span></div><div>{{r.gives}}</div><div style="opacity: .85; font-size: 18px">{{r.need}}</div></div></sc-for>
         <div style="font-size: 27px; border-top: 2px solid #989898; padding: 14px 0 6px">Island size</div>
         <sc-for list="{{lands}}" as="q" hint-placeholder-count="8"><div style="display: flex; justify-content: space-between; gap: 10px; border-top: 2px solid #b4b4b4; padding: 7px 0"><span><span style="display: block; font-size: 21px; line-height: 1.05">{{q.sq}}</span><span style="font-size: 18px; color: #444444">{{q.line}}</span></span><span>{{q.tag}}</span></div></sc-for>
@@ -203,14 +210,14 @@ img{image-rendering:pixelated;flex-shrink:0}
 // GAME DATA. Add a building, level, rank, rule or island here and the
 // build menu, game guide and unlock rules pick it up. Trial values.
 // =====================================================================
-const BUILDS = { // rank: level that unlocks it. people: residents at each stage
-  house:    { name: 'House', size: 1, solid: true, rank: 0, cost: [4, 8, 16, 40, 100, 200], people: [2, 5, 12, 30, 70, 150], stages: ['Hut', 'Cottage', 'Town house', 'Tower', 'Glass tower', 'Sky spire'], note: 'The only place people live, so it drives your levels' },
-  shop:     { name: 'Shop', size: 1, solid: true, rank: 0, cost: [6, 12, 24, 50, 110, 220], stages: ['Stall', 'Shop', 'Market hall', 'Trade tower', 'Neon mall', 'Holo plaza'], note: 'Every level needs a few more' },
-  farm:     { name: 'Farm', size: 2, solid: true, rank: 0, cost: [6, 12, 24, 60, 130, 260], stages: ['Plot', 'Crop field', 'Greenhouse', 'Farm tower', 'Hydro dome', 'Sky garden'], note: 'Feeds a growing city' },
+const BUILDS = { // rank: level that unlocks it. people: homes at each stage. holds: people it feeds or serves. workers and bonus: jobs, and extra coins per 25 minutes of focus
+  house:    { name: 'House', size: 1, solid: true, rank: 0, cost: [4, 8, 16, 40, 100, 200], people: [2, 5, 12, 30, 70, 150], stages: ['Hut', 'Cottage', 'Town house', 'Tower', 'Glass tower', 'Sky spire'], note: 'Homes for people, who drive your levels' },
+  shop:     { name: 'Shop', size: 1, solid: true, rank: 0, cost: [6, 12, 24, 50, 110, 220], holds: [6, 12, 24, 45, 80, 130], stages: ['Stall', 'Shop', 'Market hall', 'Trade tower', 'Neon mall', 'Holo plaza'], note: 'Serves people, so more can live here' },
+  farm:     { name: 'Farm', size: 2, solid: true, rank: 0, cost: [6, 12, 24, 60, 130, 260], holds: [14, 28, 55, 110, 190, 300], stages: ['Plot', 'Crop field', 'Greenhouse', 'Farm tower', 'Hydro dome', 'Sky garden'], note: 'Feeds people, so more can live here' },
   tree:     { name: 'Tree', size: 1, solid: false, rank: 0, cost: [1, 2, 4, 10], stages: ['Sapling', 'Tree', 'Grove', 'Giant tree'], note: 'Keeps a side open and green' },
   lake:     { name: 'Lake', size: 1, solid: false, rank: 0, water: true, cost: [3, 4, 8, 15], stages: ['Pond', 'Lily pond', 'Boat lake', 'Fountain'], note: 'Squares join into one lake' },
   road:     { name: 'Road', size: 1, solid: false, rank: 0, cost: [1], stages: ['Road'], note: 'Links up by itself' },
-  workshop: { name: 'Workshop', size: 2, solid: true, rank: 1, cost: [10, 20, 40, 80, 160, 320], stages: ['Shed', 'Workshop', 'Factory', 'Tech tower', 'Robot works', 'Fusion core'], note: 'Industry, then technology' },
+  workshop: { name: 'Workshop', size: 2, solid: true, rank: 1, cost: [10, 20, 40, 80, 160, 320], workers: [8, 18, 35, 65, 110, 160], bonus: [1, 2, 3, 5, 7, 10], stages: ['Shed', 'Workshop', 'Factory', 'Tech tower', 'Robot works', 'Fusion core'], note: 'Needs workers, then earns extra coins' },
   beacon:   { name: 'Beacon', size: 1, solid: true, rank: 4, cost: [20, 30, 50, 80, 140, 240], stages: ['Lamp', 'Lookout', 'Lighthouse', 'Grand light', 'Laser light', 'Star beacon'], note: 'A landmark to show off' },
   hover:    { name: 'Hover home', size: 1, solid: true, rank: 7, stageRank: [7, 7, 7], cost: [150, 250, 400], people: [100, 200, 350], stages: ['Hover pod', 'Hover villa', 'Hover palace'], note: 'Floats above the ground' }
 };
@@ -218,8 +225,8 @@ const BUILDS = { // rank: level that unlocks it. people: residents at each stage
 const LEVELS = [
   { name: 'Camp', gives: 'Houses, shops, farms, trees, lakes and roads', need: {} },
   { name: 'Hamlet', gives: 'Workshops', need: { people: 10 } },
-  { name: 'Village', gives: 'Stage 3 buildings', need: { people: 30, shop: 2, farm: 1 } },
-  { name: 'Town', gives: 'Stage 4: towers', need: { people: 65, shop: 4, farm: 2, workshop: 1 } },
+  { name: 'Village', gives: 'Stage 3 buildings. Food starts to matter', need: { people: 30, shop: 2, farm: 1 } },
+  { name: 'Town', gives: 'Stage 4: towers. Factories start to earn', need: { people: 65, shop: 4, farm: 2, workshop: 1 } },
   { name: 'City', gives: 'Beacons, a new building', need: { people: 120, shop: 6, farm: 3, workshop: 2 } },
   { name: 'Metropolis', gives: 'Stage 5: glass towers and more', need: { people: 200, shop: 8, farm: 4, workshop: 4 } },
   { name: 'Neon City', gives: 'Stage 6: sky spires and more', need: { people: 320, shop: 10, farm: 5, workshop: 6 } },
@@ -239,11 +246,15 @@ const SHAPES = {
   ring:     { name: 'Lagoon ring', line: 'Land round a lake', gem: [0, 25], f: (x, y) => 9 - Math.abs(Math.hypot(x, y) - 25) },
   isles:    { name: 'Isles', line: 'One big, many small', gem: [0, 3], hop: true, f: (x, y) => Math.max(15 - Math.hypot(x, y), 11.5 - Math.hypot(x - 25, y + 13), 11.5 - Math.hypot(x + 25, y + 11), 12 - Math.hypot(x - 17, y - 25), 11 - Math.hypot(x + 18, y - 25), 9 - Math.hypot(x, y + 27)) }
 };
+const FREE_PEOPLE = 40, BONUS_CAP = 10, FOOD_LEVEL = 2, WORK_LEVEL = 3; // people who need no food, most extra coins per 25 minutes, levels where food and work begin
 const RULES = [
   ['Keep one side open', 'A building needs at least one side that is not another building. Grass, trees, roads and water all count as open.'],
   ['Do not box in neighbours', 'You cannot place a building that closes the last open side of the one next door.'],
   ['Give the gemstone space', 'Nothing can be built on the squares around the gemstone.'],
   ['Stay on dry land', 'Everything goes on free squares of the island. The sea is off limits.'],
+  ['Feed your people', 'From Village on, farms and shops decide how many homes can fill up. People already living here always stay.'],
+  ['Factories need workers', 'From Town on, every workshop and factory employs some of your people. Without enough it pauses until more arrive. Nothing is ever lost.'],
+  ['Factories pay you back', 'From Town on, working ones add coins when you finish a focus session, up to ' + BONUS_CAP + ' for every 25 minutes. They earn nothing on their own.'],
   ['Two ways to grow', 'Level up with people, shops, farms and workshops. Grow your land with buildings and coins. Land can be one step ahead of your level.'],
   ['Settle a new island', 'Each Sky City earns you one new island. You choose its shape, and your other islands stay saved. Coins are shared.']
 ];
@@ -438,8 +449,16 @@ const makeCity = shape => { const G = geo(shape, LANDS.length - 1), gm = G.gem, 
   for (let i = 1; i < N - 1; i++) for (let j = 1; j < N - 1; j++) { if (!inn(i, j) || !side(i, j, 1)) continue; const h = hash(i, j), q = hash(i + 31, j), c = core(i, j); const fr = i + j - gm.i - gm.j, open = fr > -2 && fr < 15 && Math.abs(i - j - gm.i + gm.j) < 7; if (h < .36) { if (hash(j + 9, i) > .3) add('tree', i, j, h > .2 ? 1 : 0); } else if (open) add('house', i, j, h > .8 ? 1 : 0); else if (q > .985) add('hover', i, j, 1); else if (q > .965) add('beacon', i, j, h > .5 ? 3 : 2); else if (q > .84) add('shop', i, j, st(c, h)); else add('house', i, j, st(c, h)); }
   return wild(G, geo(shape, 0), out); };
 const pack = a => a.map(o => [o.t, o.i, o.j, o.l].join()).join(';'), unpack = s => !s ? [] : s.split(';').map((q, k) => { const [t, i, j, l] = q.split(','); return { id: k + 1, t, i: +i, j: +j, l: +l }; });
-const peopleOf = items => items.reduce((n, o) => n + ((BUILDS[o.t] && BUILDS[o.t].people) ? BUILDS[o.t].people[o.l] : 0), 0);
-const tally = items => { const n = { people: peopleOf(items), builds: 0 }; items.forEach(o => { n[o.t] = (n[o.t] || 0) + 1; if (BUILDS[o.t] && BUILDS[o.t].solid) n.builds++; }); return n; };
+// How an island runs. q is an island: { items, lv, free }. Homes fill up to what farms and shops support (from FOOD_LEVEL),
+// then workers are shared out, oldest workplace first (from WORK_LEVEL). free: people who are always supported.
+const many = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
+const RUNS = new WeakMap();
+const sums = items => { if (RUNS.has(items)) return RUNS.get(items); const r = { homes: 0, holds: 0, builds: 0, work: [], n: {} }; items.forEach(o => { const b = BUILDS[o.t]; r.n[o.t] = (r.n[o.t] || 0) + 1; if (!b) return; if (b.solid) r.builds++; if (b.people) r.homes += b.people[o.l]; if (b.holds) r.holds += b.holds[o.l]; if (b.workers) r.work.push(o); }); RUNS.set(items, r); return r; };
+const freeFor = items => { const q = sums(items); return Math.max(FREE_PEOPLE, q.homes - q.holds); }; // set when food begins, so nobody ever leaves
+const runOf = ({ items, lv, free }) => { const q = sums(items), fed = lv >= FOOD_LEVEL, works = lv >= WORK_LEVEL, holds = (free || FREE_PEOPLE) + q.holds, people = fed ? Math.min(q.homes, holds) : q.homes, idle = new Set(); let spare = people, jobs = 0, sum = 0, busy = 0;
+  if (works) q.work.forEach(o => { const b = BUILDS.workshop, w = b.workers[o.l]; jobs += w; if (w > spare) return idle.add(o.id); spare -= w; busy++; sum += b.bonus[o.l]; });
+  return { fed, works, homes: q.homes, holds, people, jobs, spare, busy, idle, bonus: Math.min(BONUS_CAP, sum), full: sum >= BONUS_CAP, short: fed ? Math.max(0, q.homes - holds) : 0 }; };
+const tally = isle => { const q = sums(isle.items); return { ...q.n, people: runOf(isle).people, builds: q.builds }; };
 const stageRank = (t, l) => BUILDS[t].stageRank ? BUILDS[t].stageRank[l] : Math.max(BUILDS[t].rank, STAGE_RANK[l]);
 const MINI = new Map();
 const mini = (shape, k, items) => { const key = items || shape + k; if (MINI.has(key)) return MINI.get(key); const G = geo(shape, k), [x0, y0, x1, y1] = G.box, X0 = x0 / 16, Y0 = y0 / 16, w = Math.ceil((x1 - x0) / 16) + 2, h = Math.ceil((y1 - y0) / 16) + 2, c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d'), put = (i, j, f, s = 1) => { x.fillStyle = f; x.fillRect(Math.round(i - j - 1 - X0) + 1, Math.floor((i + j) / 2 - Y0) + 1, 2 * s, s); };
@@ -465,31 +484,34 @@ class Component extends DCLogic {
   constructor(p) {
     super(p); this.ic = {}; for (const k in ICONS) this.ic[k] = icPath(ICONS[k]);
     this.dpr = Math.max(2, Math.min(3.5, window.devicePixelRatio || 1)); this.to = null; this.ptr = new Map(); this.fx = [];
-    let s = null; try { s = JSON.parse(localStorage.getItem(KEY)); if (s) s.isles = s.isles.map(q => ({ ...q, items: unpack(q.items) })); if (s) Object.assign(s, s.isles[s.cur]); } catch (e) { s = null; }
+    let s = null; try { s = JSON.parse(localStorage.getItem(KEY)); if (s) s.isles = s.isles.map(q => { const items = unpack(q.items); return { free: freeFor(items), ...q, items }; }); if (s) Object.assign(s, s.isles[s.cur]); } catch (e) { s = null; }
     this.state = Object.assign(this.fresh(), s || {}, { panel: null, mode: null, ghost: null, sel: null, tab: 'city', sure: '', pick: 'crescent', toast: s ? '' : 'Welcome! Tap Build to place your first hut' }); this.cam = this.home();
     this.cv = el => { if (el && el !== this.el) { this.el = el; this.ctx = el.getContext('2d'); } };
   }
   snap(z) { return Math.max(1, Math.min(8, Math.round(z * this.dpr))) / this.dpr; }
   G() { return geo(this.state.shape, this.state.ex); }
   home() { const [x0, y0, x1, y1] = this.G().box, z = Math.min(1.55, 404 / (x1 - x0), 560 / (y1 - y0)), q = Math.floor(z * this.dpr + .02) / this.dpr; return { x: (x0 + x1) / 2, y: (y0 + y1) / 2 - 10 / z, z: q * this.dpr >= 1 ? q : z }; }
-  settle(shape, n) { return { name: NAMES[n] || 'Island ' + (n + 1), shape, ex: 0, lv: 0, items: wild(geo(shape, 0), null, []) }; }
+  settle(shape, n) { return { name: NAMES[n] || 'Island ' + (n + 1), shape, ex: 0, lv: 0, free: FREE_PEOPLE, items: wild(geo(shape, 0), null, []) }; }
   fresh() { const a = this.settle('round', 0); return { v: 1, coins: START_COINS, mins: 0, day: this.day(), isles: [a], cur: 0, ...a, fast: true, plan: 1, round: 1, phase: 'focus', left: TIMERS[1].focus * 60, at: null }; }
-  isles() { const { isles, cur, name, shape, ex, lv, items } = this.state; return isles.map((q, k) => k === cur ? { name, shape, ex, lv, items } : q); }
+  isles() { const { isles, cur, name, shape, ex, lv, free, items } = this.state; return isles.map((q, k) => k === cur ? { name, shape, ex, lv, free, items } : q); }
   visit(k) { const isles = this.isles(); Object.assign(this.state, { isles, cur: k, ...isles[k] }); this.setState({ panel: null, sel: null, mode: null, ghost: null }); this.cam = this.home(); this.cam.z *= .8; this.to = this.home(); this.say(isles[k].name); }
   newIsle(shape) { const isles = this.isles(); if (!this.canSettle()) return; isles.push(this.settle(shape, isles.length)); this.state.isles = isles; Object.assign(this.state, isles[this.state.cur]); this.visit(isles.length - 1); this.say('Welcome to your ' + isles[isles.length - 1].name.toLowerCase() + '!'); }
   canSettle() { const a = this.isles(); return a.length < 1 + a.filter(q => q.lv >= LEVELS.length - 1).length; }
   // ---- The two ways to grow ----
   goals() {
-    const s = this.state; if (this.gFor === s.items && this.gKey === s.lv + '/' + s.ex + '/' + s.coins) return this.gVal; this.gFor = s.items; this.gKey = s.lv + '/' + s.ex + '/' + s.coins; const n = this.tally = tally(s.items), row = (name, have, need) => ({ name, have, need, ok: have >= need }), wrap = rows => ({ rows, ok: rows.every(r => r.ok), pct: Math.round(rows.reduce((a, r) => a + Math.min(1, r.have / Math.max(1, r.need)), 0) / rows.length * 100) });
+    const s = this.state; if (this.gFor === s.items && this.gKey === s.lv + '/' + s.ex + '/' + s.coins) return this.gVal; this.gFor = s.items; this.gKey = s.lv + '/' + s.ex + '/' + s.coins; const n = this.tally = tally(s), row = (name, have, need) => ({ name, have, need, ok: have >= need }), wrap = rows => ({ rows, ok: rows.every(r => r.ok), pct: Math.round(rows.reduce((a, r) => a + Math.min(1, r.have / Math.max(1, r.need)), 0) / rows.length * 100) });
     const L = LEVELS[s.lv + 1], E = LANDS[s.ex + 1], words = { people: 'People', shop: 'Shops', farm: 'Farms', workshop: 'Workshops' };
     const level = L && { ...wrap(Object.keys(L.need).map(k => row(words[k], n[k] || 0, L.need[k]))), name: L.name, gives: L.gives };
     const land = E && { ...wrap([row('Buildings', n.builds, E.builds), row('Coins', s.coins, E.coins), ...(E.level ? [{ name: 'Level', have: LEVELS[s.lv].name, need: LEVELS[E.level].name, ok: s.lv >= E.level, level: true }] : [])]), squares: E.squares, coins: E.coins }; if (land) land.pct = Math.round(land.rows.reduce((a, r) => a + (r.level ? (r.ok ? 1 : 0) : Math.min(1, r.have / r.need)), 0) / land.rows.length * 100);
     return this.gVal = { level, land };
   }
-  levelUp() { const g = this.goals().level; if (!g || !g.ok) return; const lv = this.state.lv + 1; this.setState({ lv, panel: null }); this.party(); this.say(lv === LEVELS.length - 1 ? 'You reached Sky City! Open the map to settle a new island' : 'You are now a ' + g.name + '! Unlocked: ' + g.gives.toLowerCase()); }
+  levelUp() { const g = this.goals().level; if (!g || !g.ok) return; const lv = this.state.lv + 1; this.setState({ lv, panel: null, ...(lv === FOOD_LEVEL ? { free: freeFor(this.state.items) } : {}) }); this.party(); this.say(lv === LEVELS.length - 1 ? 'You reached Sky City! Open the map to settle a new island' : 'You are now a ' + g.name + '! Unlocked: ' + g.gives.toLowerCase()); }
   expand() { const s = this.state, g = this.goals().land; if (!g || !g.ok) return; const a = geo(s.shape, s.ex), b = geo(s.shape, s.ex + 1); const items = wild(b, a, s.items); Object.assign(s, { ex: s.ex + 1 }); this.setState({ items, coins: s.coins - g.coins, panel: null }); this.to = this.home(); let k = 0; for (let n = 0; n < 4000 && k < 26; n++) { const i = Math.floor(hash(n, 1) * N), j = Math.floor(hash(n, 2) * N); if (onLand(b, i, j) && !onLand(a, i, j)) { this.puff(i, j, 1); k++; } } this.say('Your island grew to ' + b.n + ' squares'); }
   party() { const g = this.G().gem; for (let k = 0; k < 10; k++) this.fx.push({ x: (g.i - g.j) * HW + (hash(k, 3) - .5) * 180, y: (g.i + g.j) * HH + (hash(k, 4) - .5) * 110, r: 1.4, t: -k * 70 }); }
-  hint(g) { const r = g.rows.find(q => !q.ok); return r.level ? 'Reach ' + r.need : (r.need - r.have) + ' more ' + (r.need - r.have === 1 ? { People: 'person', Shops: 'shop', Farms: 'farm', Workshops: 'workshop', Buildings: 'building', Coins: 'coin' }[r.name] : r.name.toLowerCase()); }
+  hint(g) { const r = g.rows.find(q => !q.ok), w = runOf(this.state); if (r.name === 'People' && w.short) return 'Add a farm or shop'; return r.level ? 'Reach ' + r.need : (r.need - r.have) + ' more ' + (r.need - r.have === 1 ? { People: 'person', Shops: 'shop', Farms: 'farm', Workshops: 'workshop', Buildings: 'building', Coins: 'coin' }[r.name] : r.name.toLowerCase()); }
+  idleSet() { const s = this.state; if (this.iFor !== s.items || this.iLv !== s.lv) { this.iFor = s.items; this.iLv = s.lv; this.iVal = runOf(s).idle; } return this.iVal; }
+  tip(w) { return w.short ? 'Add a farm or shop. ' + w.short + ' more ' + (w.short === 1 ? 'person' : 'people') + ' can move in.' : w.idle.size ? 'Add homes to wake up ' + (w.idle.size === 1 ? 'a paused workplace.' : w.idle.size + ' paused workplaces.') : ''; }
+  does(t, l) { const b = BUILDS[t]; return b.people ? 'Homes for ' + b.people[l] : b.holds ? (t === 'farm' ? 'Feeds ' : 'Serves ') + b.holds[l] : b.workers ? b.workers[l] + ' workers, +' + b.bonus[l] : ''; }
   day() { const d = new Date(); return d.getFullYear() + '-' + d.getMonth() + '-' + d.getDate(); }
   componentDidMount() {
     this.spr = {}; this.url = {};
@@ -513,8 +535,8 @@ class Component extends DCLogic {
   secsOf(ph) { return this.total(ph); }
   finish(early) {
     const s = this.state; if (s.phase !== 'focus') { this.setState({ phase: 'focus', round: s.phase === 'long' ? 1 : s.round + 1, left: this.secsOf('focus'), at: null, panel: s.mode ? s.panel : 'gen' }); return this.say(early ? 'Break skipped' : 'Break over, ready to focus?'); }
-    const m = early ? Math.floor((this.total() - this.left()) / 60) : TIMERS[s.plan].focus, next = early ? 'focus' : s.round >= ROUNDS ? 'long' : 'short'; this.got = m; this.full = !early;
-    this.setState({ coins: s.coins + m, mins: (s.day === this.day() ? s.mins : 0) + m, day: this.day(), phase: next, left: this.secsOf(next), at: null, panel: s.mode ? s.panel : 'done', toast: s.mode ? '+' + m + ' coins from your focus session' : '' });
+    const m = early ? Math.floor((this.total() - this.left()) / 60) : TIMERS[s.plan].focus, next = early ? 'focus' : s.round >= ROUNDS ? 'long' : 'short', x = Math.floor(runOf(s).bonus * m / 25); this.got = m; this.extra = x; this.full = !early;
+    this.setState({ coins: s.coins + m + x, mins: (s.day === this.day() ? s.mins : 0) + m, day: this.day(), phase: next, left: this.secsOf(next), at: null, panel: s.mode ? s.panel : 'done', toast: s.mode ? '+' + (m + x) + ' coins from your focus session' : '' });
   }
   // ---- Building rules ----
   occ() { if (this.occFor !== this.state.items) { this.occFor = this.state.items; const o = this.occMap = new Int32Array(N * N); this.byId = new Map(); this.state.items.forEach(q => { this.byId.set(q.id, q); const s = q.t === 'rock' ? 2 : BUILDS[q.t].size; for (let a = 0; a < s; a++) for (let b = 0; b < s; b++) o[(q.i + a) * N + q.j + b] = q.id; }); } return this.occMap; }
@@ -576,7 +598,7 @@ class Component extends DCLogic {
     const mask = (o, t) => [[-1, 0], [1, 0], [0, -1], [0, 1]].reduce((m, [a, b], n) => { const q = this.byId.get(this.at(o.i + a, o.j + b)); return q && q.t === t && q.id !== hide ? m | 1 << n : m; }, 0);
     L.forEach(o => { if (o.id === hide || (o.t !== 'lake' && o.t !== 'road')) return; const x = (o.i - o.j) * HW - 16, y = (o.i + o.j) * HH, m = mask(o, o.t); if (o.t === 'road') c.drawImage(this.road[m], x, y); else { c.globalCompositeOperation = 'destination-out'; c.drawImage(this.hole[m], x, y); c.globalCompositeOperation = 'source-over'; c.drawImage(this.shore[m], x, y); } });
     if (s.mode) { c.fillStyle = 'rgba(58,58,58,.42)'; for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) { if (!onLand(G, i, j)) continue; const o = this.at(i, j), bad = s.mode.size === 1 ? this.check(s.mode.t, i, j, hide || 0) : (o && o !== hide) || nearGem(G, i, j, 1); if (bad) this.dia(c, i, j, 1, true); } c.globalAlpha = .55; }
-    L.forEach(o => { if (o.id === hide || o.t === 'road') return; const [x, y] = this.pos(o); c.drawImage(this.spr[this.key(o)].c, x, y); }); c.globalAlpha = 1;
+    L.forEach(o => { if (o.id === hide || o.t === 'road') return; const [x, y] = this.pos(o); c.drawImage(this.spr[this.key(o)].c, x, y); }); c.globalAlpha = 1; this.idleSet().forEach(id => { const o = this.byId.get(id); if (!o || id === hide) return; const g = this.spr[this.key(o)].g; if (g.top === undefined) { let t = 0; while (t < g.h && ![...Array(g.w).keys()].some(q => g.get(q, t))) t++; g.top = t; } const [, y] = this.pos(o), X = (o.i - o.j) * HW, Y = y + g.top - 15; c.fillStyle = PAL[1]; c.fillRect(X - 8, Y, 16, 13); c.fillStyle = PAL[4]; c.fillRect(X - 6, Y + 2, 12, 9); c.fillStyle = PAL[1]; c.fillRect(X - 3, Y + 4, 2, 5); c.fillRect(X + 1, Y + 4, 2, 5); });
   }
   dia(c, i, j, s, fill) { const x = (i - j) * HW, y = (i + j) * HH; c.beginPath(); c.moveTo(x, y); c.lineTo(x + HW * s, y + HH * s); c.lineTo(x, y + 2 * HH * s); c.lineTo(x - HW * s, y + HH * s); c.closePath(); fill ? c.fill() : c.stroke(); }
   draw(t, dt) {
@@ -599,8 +621,8 @@ class Component extends DCLogic {
   }
   // ---- Values for the screens ----
   renderVals() {
-    const s = this.state, set = o => this.setState(o), url = this.url || {}, P = s.panel, m = s.mode, gh = s.ghost, many = (n, w) => n + ' ' + w + (n === 1 ? '' : 's'), pad = n => String(n).padStart(2, '0');
-    const g = this.goals(), rk = s.lv, R = LEVELS[rk], people = this.tally.people, pic = (k, z, mh) => { const u = url[k]; if (!u) return { src: '', w: '1px', h: '1px' }; const q = Math.min(z, mh / u.h); return { src: u.src, w: Math.round(u.w * q) + 'px', h: Math.round(u.h * q) + 'px' }; };
+    const s = this.state, set = o => this.setState(o), url = this.url || {}, P = s.panel, m = s.mode, gh = s.ghost, pad = n => String(n).padStart(2, '0');
+    const g = this.goals(), w = runOf(s), rk = s.lv, R = LEVELS[rk], people = this.tally.people, pic = (k, z, mh) => { const u = url[k]; if (!u) return { src: '', w: '1px', h: '1px' }; const q = Math.min(z, mh / u.h); return { src: u.src, w: Math.round(u.w * q) + 'px', h: Math.round(u.h * q) + 'px' }; };
     const left = this.left(), sec = Math.ceil(left), tot = this.total(), pct = Math.min(100, (1 - left / tot) * 100), clock = pad(Math.floor(sec / 60)) + ':' + pad(sec % 60), focus = s.phase === 'focus', run = !!s.at, plan = TIMERS[s.plan], started = run || left < tot, phaseName = focus ? 'Focus' : s.phase === 'short' ? 'Short break' : 'Long break', earned = Math.floor((tot - left) / 60);
     const it = P === 'item' && this.byId && this.byId.get(s.sel) || s.items.find(o => o.id === s.sel), def = it && BUILDS[it.t], nx = it && it.l + 1 < def.stages.length ? it.l + 1 : 0, cost = nx ? def.cost[nx] : 0, lock = nx ? stageRank(it.t, nx) > rk : false, short = nx && !lock && cost > s.coins;
     const why = m && gh && this.world ? this.check(m.t, gh.i, gh.j, m.id || 0) : '', poor = m && !m.id && m.cost > s.coins, bad = !!why || poor;
@@ -614,9 +636,11 @@ class Component extends DCLogic {
       rankName: R.name, peopleLine: people + (people === 1 ? ' person' : ' people'), toast: s.toast, showToast: !!s.toast && P !== 'done', isHome: !P && !m, hasPanel: !!P, isPlacing: !!m, showGoals: !m && P !== 'guide',
       gLevel: g.level ? g.level.name : 'Top level', gLevelSub: !g.level ? 'Sky City' : g.level.ok ? 'Ready!' : this.hint(g.level), gLevelPct: (g.level ? g.level.pct : 100) + '%', gLand: g.land ? 'More land' : 'Full size', gLandSub: !g.land ? LANDS[s.ex].squares + ' squares' : g.land.ok ? 'Ready!' : this.hint(g.land), gLandPct: (g.land ? g.land.pct : 100) + '%',
       hot1: g.level && g.level.ok ? '#3a3a3a' : 'transparent', hotT1: g.level && g.level.ok ? '#dcdcdc' : '#3a3a3a', hot2: g.land && g.land.ok ? '#3a3a3a' : 'transparent', hotT2: g.land && g.land.ok ? '#dcdcdc' : '#3a3a3a',
+      status: !it ? '' : def.workers && w.works ? (w.idle.has(it.id) ? 'Paused. Needs ' + many(def.workers[it.l] - w.spare, 'more worker') : nx && !lock && def.workers[nx] - def.workers[it.l] > w.spare ? 'Working. The upgrade needs ' + many(def.workers[nx] - def.workers[it.l] - w.spare, 'more worker') : 'Working well') : def.people && w.short ? 'Add a farm or shop to fill every home' : '', hasStatus: !!it && !!((def.workers && w.works) || (def.people && w.short)),
+      tip: this.tip(w), hasTip: !!this.tip(w), hasRun: w.fed, running: [['People', w.people], ['Room in homes', w.homes], ['Farms and shops support', w.holds], ...(w.works ? [['Working in factories', w.people - w.spare], ['Factory coins per 25 minutes', '+' + w.bonus + (w.full ? ', the most' : '')]] : [])].map(([name, val]) => ({ name, val })),
       isGoals: P === 'goals', openGoals: () => set({ panel: 'goals', toast: '', sel: null }), paths: [g.level && { title: 'Become a ' + g.level.name, sub: 'Unlocks: ' + g.level.gives, rows: g.level.rows, ok: g.level.ok, cta: g.level.ok ? 'Level up' : 'Not ready yet', act: () => this.levelUp() }, g.land && { title: 'Grow your island', sub: 'From ' + LANDS[s.ex].squares + ' to ' + g.land.squares + ' squares', rows: g.land.rows, ok: g.land.ok, cta: g.land.ok ? 'Expand for ' + g.land.coins : 'Not ready yet', act: () => this.expand() }].filter(Boolean).map(p => ({ ...p, cls: p.ok ? 'ink' : 'off', off: !p.ok, rows: p.rows.map(r => ({ name: r.name, val: r.level ? r.need : Math.min(r.have, r.need) + ' of ' + r.need, tick: r.ok ? '#3a3a3a' : 'transparent' })) })), allDone: !g.level && !g.land,
       isMap: P === 'map', openMap: () => set({ panel: 'map', toast: '', sel: null }), isShape: P === 'shape', seaBg: this.seaUrl ? 'url(' + this.seaUrl + ')' : 'none',
-      islands: P === 'map' ? this.isles().map((q, k) => { const u = mini(q.shape, q.ex, q.items); return { name: q.name, line: LEVELS[q.lv].name + ', ' + peopleOf(q.items) + ' people', src: u.src, w: u.w, h: u.h, tag: k === s.cur ? 'You are here' : 'Visit', go: () => k === s.cur ? set({ panel: null }) : this.visit(k) }; }) : [],
+      islands: P === 'map' ? this.isles().map((q, k) => { const u = mini(q.shape, q.ex, q.items); return { name: q.name, line: LEVELS[q.lv].name + ', ' + runOf(q).people + ' people', src: u.src, w: u.w, h: u.h, tag: k === s.cur ? 'You are here' : 'Visit', go: () => k === s.cur ? set({ panel: null }) : this.visit(k) }; }) : [],
       newLine: this.canSettle() ? 'Ready to settle' : 'Reach Sky City on your newest island', newCls: this.canSettle() ? 'px' : 'off', newOff: !this.canSettle(), openShape: () => this.canSettle() ? set({ panel: 'shape' }) : this.say('Reach Sky City first. Guide, then Options, can jump there'),
       shapes: P === 'shape' ? Object.keys(SHAPES).map(k => { const u = mini(k, LANDS.length - 1); return { name: SHAPES[k].name, line: SHAPES[k].line, src: u.src, w: u.w, h: u.h, on: s.pick === k, ring: s.pick === k ? '4px solid #dcdcdc' : '4px solid transparent', pick: () => set({ pick: k }) }; }) : [], settleLabel: 'Settle ' + (SHAPES[s.pick] || SHAPES.round).name.toLowerCase() + ' island', settle: () => this.newIsle(s.pick),
       zoomIn: () => this.step(1), zoomOut: () => this.step(-1), fit: () => { this.to = this.home(); },
@@ -627,11 +651,11 @@ class Component extends DCLogic {
       toggle: () => this.toggle(), playIcon: run ? this.ic.pause : this.ic.play, playLabel: run ? 'Pause' : 'Start', bigLabel: run ? 'Pause' : started ? 'Carry on' : focus ? 'Start focus' : 'Start break', earnLine: focus ? (run || started ? many(earned, 'coin') + ' charged so far' : many(plan.focus, 'coin') + ' when it ends') : 'Next: ' + plan.focus + ' minutes of focus',
       canEnd: started || !focus, endLabel: focus ? 'End early and keep ' + many(earned, 'coin') : 'Skip the break', endNow: () => this.finish(true), canPlan: !started && focus,
       plans: TIMERS.map((p, k) => ({ name: p.name, line: p.focus + ' + ' + p.rest + ' min', cls: seg(k === s.plan), on: k === s.plan, pick: () => set({ plan: k, left: p.focus * 60 }) })), fast: s.fast, fastBg: s.fast ? '#3a3a3a' : 'transparent', toggleFast: () => set({ fast: !s.fast, left: this.left(), at: s.at ? Date.now() : null }),
-      earned: '+' + (this.got || 0), startBreak: () => set({ at: Date.now(), panel: null }), breakLabel: focus ? 'Focus again' : 'Start ' + tot / 60 + ' min break',
+      earned: '+' + ((this.got || 0) + (this.extra || 0)), hasExtra: !!this.extra, extraLine: (this.got || 0) + ' from focus, ' + (this.extra || 0) + ' from factories', startBreak: () => set({ at: Date.now(), panel: null }), breakLabel: focus ? 'Focus again' : 'Start ' + tot / 60 + ' min break',
       // build menu
       seeds: Object.keys(BUILDS).map(t => { const b = BUILDS[t], lk = b.rank > rk, c = b.cost[0]; return { name: b.name, cost: lk ? LEVELS[b.rank].name : c, coin: !lk, ...pic(t + 0, b.size === 1 ? 2 : 1.1, 62), op: lk ? .4 : 1, aria: b.name + (lk ? ', needs ' + LEVELS[b.rank].name : ', ' + many(c, 'coin')), pick: () => { if (lk) return this.say(b.name + ' unlocks at ' + LEVELS[b.rank].name); if (c > s.coins) return this.say('You need ' + many(c - s.coins, 'more coin')); const gm = this.G().gem, at = this.tileAt(this.cam.x, this.cam.y), g = this.spot(t, Math.hypot(at.i - gm.i, at.j - gm.j) < 6 ? { i: gm.i + 3, j: gm.j + 3 } : at); if (!g) return this.say('No free space for this'); this.look(g.i, g.j, b.size); set({ panel: null, toast: '', mode: { t, l: 0, cost: c, size: b.size }, ghost: g }); } }; }),
       // building panel
-      now: it ? { ...pic(it.t + it.l, def.size === 1 ? 2 : 1.6, 190), name: def.stages[it.l], line: def.people ? def.people[it.l] + ' people' : 'Now' } : {}, next: it && nx ? { ...pic(it.t + nx, def.size === 1 ? 2 : 1.6, 190), name: def.stages[nx], line: def.people ? def.people[nx] + ' people' : 'Next', op: lock ? .45 : 1 } : {}, hasNext: !!nx, onlyNow: !nx && it && it.t !== 'road', canClear: !!it && !def.solid, clear: () => { this.puff(it.i, it.j, 1); this.grow(s.items.filter(o => o.id !== it.id), { panel: null, sel: null }); },
+      now: it ? { ...pic(it.t + it.l, def.size === 1 ? 2 : 1.6, 190), name: def.stages[it.l], line: this.does(it.t, it.l) || 'Now' } : {}, next: it && nx ? { ...pic(it.t + nx, def.size === 1 ? 2 : 1.6, 190), name: def.stages[nx], line: this.does(it.t, nx) || 'Next', op: lock ? .45 : 1 } : {}, hasNext: !!nx, onlyNow: !nx && it && it.t !== 'road', canClear: !!it && !def.solid, clear: () => { this.puff(it.i, it.j, 1); this.grow(s.items.filter(o => o.id !== it.id), { panel: null, sel: null }); },
       upLabel: !nx ? 'Fully grown' : lock ? 'Needs ' + LEVELS[stageRank(it.t, nx)].name : short ? 'Need ' + many(cost - s.coins, 'more coin') : 'Upgrade for ' + cost, upCls: !nx || lock || short ? 'off' : 'ink', upOff: !nx || lock || !!short,
       upgrade: () => { if (!nx || lock || short) return; this.puff(it.i, it.j, def.size); this.grow(s.items.map(o => o.id === it.id ? { ...o, l: nx } : o), { coins: s.coins - cost }); },
       startMove: () => set({ panel: null, sel: null, mode: { t: it.t, l: it.l, id: it.id, size: def.size }, ghost: { i: it.i, j: it.j } }),
@@ -640,9 +664,9 @@ class Component extends DCLogic {
       // guide
       tabs: [['city', 'Levels'], ['build', 'Build'], ['rules', 'Rules'], ['opts', 'Options']].map(([k, name]) => ({ name, cls: seg(T === k), on: T === k, pick: () => set({ tab: k, sure: '' }) })), tCity: T === 'city', tBuild: T === 'build', tRules: T === 'rules', tOpts: T === 'opts',
       ranks: LEVELS.map((r, k) => ({ name: r.name, gives: r.gives, need: k ? 'Needs ' + Object.keys(r.need).map(q => q === 'people' ? r.need[q] + ' people' : many(r.need[q], q)).join(', ') : '', tag: k < rk ? 'Reached' : k === rk ? 'You are here' : '', bg: k === rk ? '#3a3a3a' : 'transparent', fg: k === rk ? '#dcdcdc' : '#3a3a3a' })), lands: LANDS.map((q, k) => ({ sq: q.squares + ' squares', line: k ? q.builds + ' buildings, ' + q.coins + ' coins' + (q.level ? ', ' + LEVELS[q.level].name : '') : 'Where you start', tag: k < s.ex ? 'Done' : k === s.ex ? 'Now' : '' })),
-      book: P === 'guide' && T === 'build' ? Object.keys(BUILDS).map(t => { const b = BUILDS[t]; return { name: b.name, note: b.note, info: (b.size === 1 ? '1 square' : '2 by 2 squares') + (b.rank ? ', from ' + LEVELS[b.rank].name : ''), st: b.stages.map((n, l) => ({ name: n, ...pic(t + l, b.size === 1 ? 1.5 : 1.2, 160), cost: b.cost[l], from: stageRank(t, l) > rk ? LEVELS[stageRank(t, l)].name : b.people ? b.people[l] + ' people' : '' })) }; }) : [],
+      book: P === 'guide' && T === 'build' ? Object.keys(BUILDS).map(t => { const b = BUILDS[t]; return { name: b.name, note: b.note, info: (b.size === 1 ? '1 square' : '2 by 2 squares') + (b.rank ? ', from ' + LEVELS[b.rank].name : ''), st: b.stages.map((n, l) => ({ name: n, ...pic(t + l, b.size === 1 ? 1.5 : 1.2, 160), cost: b.cost[l], from: stageRank(t, l) > rk ? LEVELS[stageRank(t, l)].name : this.does(t, l) })) }; }) : [],
       rules: RULES.map(([name, line]) => ({ name, line })),
-      options: [{ name: 'Preview speed', val: s.fast ? '1 second = 1 minute' : 'Real time', act: () => set({ fast: !s.fast, left: this.left(), at: s.at ? Date.now() : null }) }, { name: 'Add 200 coins', val: 'Preview', act: () => { set({ coins: s.coins + 200 }); this.say('200 preview coins added'); } }, { name: s.sure === 'c' ? 'Replace this island with a finished one?' : 'Jump to Sky City', val: s.sure === 'c' ? 'Tap again' : 'Preview', act: again('c', () => { const items = makeCity(s.shape); Object.assign(this.state, { ex: LANDS.length - 1, lv: LEVELS.length - 1, items }); set({ panel: null, sure: '' }); this.say('Open the map to settle a new island'); }) }, { name: s.sure === 'e' ? 'Erase every island?' : 'Start over from nothing', val: s.sure === 'e' ? 'Tap again' : 'Reset', act: again('e', () => { Object.assign(this.state, this.fresh()); set({ panel: null, sure: '' }); }) }]
+      options: [{ name: 'Preview speed', val: s.fast ? '1 second = 1 minute' : 'Real time', act: () => set({ fast: !s.fast, left: this.left(), at: s.at ? Date.now() : null }) }, { name: 'Add 200 coins', val: 'Preview', act: () => { set({ coins: s.coins + 200 }); this.say('200 preview coins added'); } }, { name: s.sure === 'c' ? 'Replace this island with a finished one?' : 'Jump to Sky City', val: s.sure === 'c' ? 'Tap again' : 'Preview', act: again('c', () => { const items = makeCity(s.shape); Object.assign(this.state, { ex: LANDS.length - 1, lv: LEVELS.length - 1, free: freeFor(items), items }); set({ panel: null, sure: '' }); this.say('Open the map to settle a new island'); }) }, { name: s.sure === 'e' ? 'Erase every island?' : 'Start over from nothing', val: s.sure === 'e' ? 'Tap again' : 'Reset', act: again('e', () => { Object.assign(this.state, this.fresh()); set({ panel: null, sure: '' }); }) }]
     };
   }
 }
