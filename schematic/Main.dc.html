@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>First island, Galaxy S24 Ultra</title>
+<title>City island, Galaxy S24 Ultra</title>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -12,136 +12,165 @@
 <link href="https://fonts.googleapis.com/css2?family=Jersey+15&amp;display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;min-width:0}
-html,body{margin:0;overflow:hidden;background:#5a5a5a}
-a{color:#2a2a2a}a:hover{color:#5a5a5a}
+html,body{margin:0;overflow:hidden;background:#3a3a3a}
+a{color:#3a3a3a}a:hover{color:#5a5a5a}
 button{font-family:inherit;font-size:inherit;color:inherit;border:0;border-radius:0;padding:0;cursor:pointer;touch-action:manipulation}
-button:focus-visible{outline:3px dashed #2a2a2a;outline-offset:5px}
-.px{background:#dedede;box-shadow:0 -3px 0 #2a2a2a,0 3px 0 #2a2a2a,-3px 0 0 #2a2a2a,3px 0 0 #2a2a2a,inset 0 0 0 2px #dedede,inset 0 0 0 3px #9c9c9c}
-.ink{background:#2a2a2a;color:#dedede;box-shadow:0 -3px 0 #2a2a2a,0 3px 0 #2a2a2a,-3px 0 0 #2a2a2a,3px 0 0 #2a2a2a,inset 0 0 0 1px #2a2a2a,inset 0 0 0 2px #9c9c9c}
-.off{background:#c6c6c6;color:#4a4a4a;box-shadow:0 -3px 0 #5a5a5a,0 3px 0 #5a5a5a,-3px 0 0 #5a5a5a,3px 0 0 #5a5a5a;cursor:default}
-.px:active,.ink:active{transform:translateY(2px)}
-.sheet:active{transform:none}
-img{image-rendering:pixelated}
+button:focus-visible{outline:3px dashed #5a5a5a;outline-offset:4px}
+.px{background:#dcdcdc;color:#3a3a3a;box-shadow:0 -2px 0 #3a3a3a,0 2px 0 #3a3a3a,-2px 0 0 #3a3a3a,2px 0 0 #3a3a3a,inset 0 0 0 2px #dcdcdc,inset 0 0 0 4px #3a3a3a}
+.ink{background:#3a3a3a;color:#dcdcdc;box-shadow:0 -2px 0 #3a3a3a,0 2px 0 #3a3a3a,-2px 0 0 #3a3a3a,2px 0 0 #3a3a3a,inset 0 0 0 2px #3a3a3a,inset 0 0 0 3px #dcdcdc}
+.off{background:#c4c4c4;color:#4a4a4a;box-shadow:0 -2px 0 #5a5a5a,0 2px 0 #5a5a5a,-2px 0 0 #5a5a5a,2px 0 0 #5a5a5a;cursor:default}
+img{image-rendering:pixelated;flex-shrink:0}
+.scroll{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#5a5a5a #dcdcdc}
 </style>
 </helmet>
-<div style="position: relative; width: 412px; height: 915px; overflow: hidden; background: #5a5a5a; color: #2a2a2a; font-family: 'Jersey 15', 'Courier New', monospace; font-size: 20px; line-height: 1.3; user-select: none; -webkit-user-select: none">
-  <canvas ref="{{cv}}" onPointerDown="{{down}}" onPointerMove="{{move}}" onPointerUp="{{up}}" onPointerCancel="{{cancel}}" onWheel="{{wheel}}" role="img" aria-label="Floating island with a clock tower, houses, trees and workshops" style="position: absolute; left: 0; top: 0; width: 412px; height: 915px; touch-action: none; display: block"></canvas>
+<div style="position: relative; width: 412px; height: 915px; overflow: hidden; background: #3a3a3a; color: #3a3a3a; font-family: 'Jersey 15', 'Courier New', monospace; font-size: 20px; line-height: 1.15; user-select: none; -webkit-user-select: none">
+  <canvas ref="{{cv}}" onPointerDown="{{down}}" onPointerMove="{{move}}" onPointerUp="{{up}}" onClick="{{click}}" onPointerCancel="{{cancel}}" onWheel="{{wheel}}" role="img" aria-label="A grey pixel city on a large island, with a floating gemstone" style="position: absolute; left: 0; top: 0; width: 412px; height: 915px; touch-action: none; display: block"></canvas>
 
   <!-- Top bar -->
-  <div style="position: absolute; left: 17px; right: 17px; top: 46px; display: flex; justify-content: space-between; align-items: center; pointer-events: none">
-    <div class="px" style="height: 44px; padding: 0 14px 0 10px; display: flex; align-items: center; gap: 8px; font-size: 27px; font-weight: 400">
-      <svg aria-hidden="true" width="24" height="24" viewBox="0 0 12 12" shape-rendering="crispEdges"><path d="{{ic.coin}}" fill="#2a2a2a"></path></svg>
-      <span>{{coins}}</span><span style="font-size: 18px; font-weight: 400">coins</span>
+  <div style="position: absolute; left: 14px; right: 14px; top: 44px; display: flex; justify-content: space-between; gap: 14px; pointer-events: none">
+    <div class="px" aria-label="Coins" style="height: 50px; padding: 0 12px 0 10px; display: flex; align-items: center; gap: 7px">
+      <svg aria-hidden="true" width="24" height="24" viewBox="0 0 12 12" shape-rendering="crispEdges"><path d="{{ic.coin}}" fill="#3a3a3a"></path></svg>
+      <span style="display: flex; gap: 2px"><sc-for list="{{coinDigits}}" as="d" hint-placeholder-count="4"><span style="width: 18px; height: 28px; background: #3a3a3a; color: #dcdcdc; font-size: 28px; line-height: 27px; text-align: center">{{d.c}}</span></sc-for></span>
     </div>
-    <div class="px" style="height: 44px; padding: 0 14px; display: flex; align-items: center; gap: 7px; font-size: 20px"><span>Today</span><strong style="font-weight: 400">{{today}}</strong></div>
-    <button type="button" class="px" onClick="{{openSettings}}" aria-label="Settings" style="width: 44px; height: 44px; display: grid; place-items: center; pointer-events: auto">
-      <svg aria-hidden="true" width="24" height="24" viewBox="0 0 12 12" shape-rendering="crispEdges"><path d="{{ic.gear}}" fill="#2a2a2a"></path></svg>
+    <button type="button" class="px" onClick="{{openCity}}" aria-label="Civilisation level: {{rankName}}" style="height: 50px; width: 172px; padding: 0 13px; pointer-events: auto; text-align: left">
+      <span style="display: flex; justify-content: space-between; align-items: baseline"><strong style="font-size: 23px; font-weight: 400">{{rankName}}</strong><span style="font-size: 17px">{{rankNo}}</span></span>
+      <span style="display: block; height: 9px; border: 2px solid #3a3a3a; margin-top: 1px"><span style="display: block; height: 5px; width: {{rankBar}}; background: #3a3a3a"></span></span>
     </button>
   </div>
 
   <sc-if value="{{showToast}}" hint-placeholder-val="{{ false }}">
-  <div role="status" style="position: absolute; left: 30px; right: 30px; top: 112px; display: flex; justify-content: center; pointer-events: none"><div class="ink" style="padding: 9px 16px; text-align: center">{{toast}}</div></div>
+  <div role="status" style="position: absolute; left: 24px; right: 24px; top: 112px; z-index: 3; display: flex; justify-content: center; pointer-events: none"><div class="ink" style="padding: 10px 16px; text-align: center">{{toast}}</div></div>
   </sc-if>
 
   <sc-if value="{{isHome}}" hint-placeholder-val="{{ true }}">
-  <div style="position: absolute; right: 17px; bottom: 134px; display: flex; flex-direction: column; gap: 12px">
-    <button type="button" class="px" onClick="{{zoomIn}}" aria-label="Zoom in" style="width: 44px; height: 44px; display: grid; place-items: center"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 12 12" shape-rendering="crispEdges"><path d="{{ic.plus}}" fill="#2a2a2a"></path></svg></button>
-    <button type="button" class="px" onClick="{{zoomOut}}" aria-label="Zoom out" style="width: 44px; height: 44px; display: grid; place-items: center"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 12 12" shape-rendering="crispEdges"><path d="{{ic.minus}}" fill="#2a2a2a"></path></svg></button>
-    <button type="button" class="px" onClick="{{recentre}}" aria-label="Show whole island" style="width: 44px; height: 44px; display: grid; place-items: center"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 12 12" shape-rendering="crispEdges"><path d="{{ic.fit}}" fill="#2a2a2a"></path></svg></button>
+  <div style="position: absolute; left: 14px; bottom: 136px; display: flex; flex-direction: column; gap: 12px">
+    <button type="button" class="px" onClick="{{openGuide}}" style="width: 62px; height: 62px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; font-size: 18px"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 12 12" shape-rendering="crispEdges"><path d="{{ic.book}}" fill="#3a3a3a"></path></svg>Guide</button>
+    <button type="button" class="px" onClick="{{openBuild}}" style="width: 62px; height: 62px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; font-size: 18px"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 12 12" shape-rendering="crispEdges"><path d="{{ic.hammer}}" fill="#3a3a3a"></path></svg>Build</button>
   </div>
-  <div style="position: absolute; left: 17px; right: 17px; bottom: 37px; display: grid; grid-template-columns: 116px minmax(0, 1fr); gap: 15px">
-    <button type="button" class="px" onClick="{{openBuild}}" style="height: 68px; display: flex; align-items: center; justify-content: center; gap: 9px; font-size: 23px; font-weight: 400"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 12 12" shape-rendering="crispEdges"><path d="{{ic.hammer}}" fill="#2a2a2a"></path></svg>Build</button>
-    <button type="button" class="ink" onClick="{{openGen}}" style="height: 68px; display: flex; align-items: center; justify-content: center; gap: 12px; text-align: left">
-      <svg aria-hidden="true" width="36" height="36" viewBox="0 0 12 12" shape-rendering="crispEdges"><path d="{{ic.clock}}" fill="#dedede"></path></svg>
-      <span style="display: flex; flex-direction: column"><strong style="font-size: 24px; font-weight: 400; line-height: 1.15">{{mainLabel}}</strong><span style="font-size: 18px">{{mainSub}}</span></span>
+  <div style="position: absolute; right: 14px; bottom: 136px; display: flex; flex-direction: column; gap: 10px">
+    <button type="button" class="px" onClick="{{zoomIn}}" aria-label="Zoom in" style="width: 46px; height: 46px; display: grid; place-items: center"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 12 12" shape-rendering="crispEdges"><path d="{{ic.plus}}" fill="#3a3a3a"></path></svg></button>
+    <button type="button" class="px" onClick="{{zoomOut}}" aria-label="Zoom out" style="width: 46px; height: 46px; display: grid; place-items: center"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 12 12" shape-rendering="crispEdges"><path d="{{ic.minus}}" fill="#3a3a3a"></path></svg></button>
+    <button type="button" class="px" onClick="{{fit}}" aria-label="Show whole island" style="width: 46px; height: 46px; display: grid; place-items: center"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 12 12" shape-rendering="crispEdges"><path d="{{ic.fit}}" fill="#3a3a3a"></path></svg></button>
+  </div>
+  <div class="px" style="position: absolute; left: 14px; right: 14px; bottom: 34px; height: 82px; padding: 0 14px 0 12px; display: flex; align-items: center; gap: 12px">
+    <button type="button" onClick="{{openGen}}" aria-label="Open the focus timer" style="flex-grow: 1; height: 62px; background: transparent; display: flex; align-items: center; gap: 10px; text-align: left">
+      <img src="{{gemImg}}" alt="" style="width: 40px; height: 58px">
+      <span style="flex-grow: 1"><span style="display: flex; align-items: center; justify-content: space-between; gap: 8px"><span><strong style="display: block; font-size: 24px; font-weight: 400; line-height: 1">{{phaseName}}</strong><span style="font-size: 17px; white-space: nowrap">{{roundLine}}</span></span>
+        <span style="display: flex; gap: 2px"><sc-for list="{{clockDigits}}" as="d" hint-placeholder-count="5"><span style="width: {{d.w}}; height: 32px; background: {{d.bg}}; color: {{d.fg}}; font-size: 30px; line-height: 31px; text-align: center">{{d.c}}</span></sc-for></span></span>
+        <span style="display: block; height: 9px; border: 2px solid #3a3a3a; margin-top: 5px"><span style="display: block; height: 5px; width: {{timerPct}}; background: #3a3a3a"></span></span></span>
     </button>
+    <button type="button" class="ink" onClick="{{toggle}}" aria-label="{{playLabel}}" style="width: 54px; height: 54px; flex-shrink: 0; display: grid; place-items: center"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 12 12" shape-rendering="crispEdges"><path d="{{playIcon}}" fill="#dcdcdc"></path></svg></button>
   </div>
   </sc-if>
 
   <!-- Placing or moving -->
   <sc-if value="{{isPlacing}}" hint-placeholder-val="{{ false }}">
-  <div class="px sheet" style="position: absolute; left: 17px; right: 17px; bottom: 37px; padding: 16px">
-    <div style="font-size: 24px; font-weight: 400">{{placeTitle}}</div>
-    <div style="margin: 2px 0 14px">{{placeHint}}</div>
-    <div style="display: grid; grid-template-columns: 116px minmax(0, 1fr); gap: 15px">
-      <button type="button" class="px" onClick="{{cancelPlace}}" style="height: 52px; font-size: 22px">Cancel</button>
-      <button type="button" class="{{placeCls}}" onClick="{{confirmPlace}}" aria-disabled="{{placeBad}}" style="height: 52px; font-size: 22px; font-weight: 400">{{placeCta}}</button>
+  <div class="px" style="position: absolute; left: 14px; right: 14px; bottom: 34px; padding: 16px">
+    <div style="font-size: 26px">{{placeTitle}}</div>
+    <div role="status" style="margin: 2px 0 14px">{{placeHint}}</div>
+    <div style="display: grid; grid-template-columns: 116px minmax(0, 1fr); gap: 14px">
+      <button type="button" class="px" onClick="{{cancelPlace}}" style="height: 54px; font-size: 22px">{{leaveLabel}}</button>
+      <button type="button" class="{{placeCls}}" onClick="{{confirmPlace}}" aria-disabled="{{placeBad}}" style="height: 54px; font-size: 22px">{{placeCta}}</button>
     </div>
   </div>
   </sc-if>
 
   <sc-if value="{{hasPanel}}" hint-placeholder-val="{{ false }}">
   <button type="button" onClick="{{close}}" aria-label="Close panel" tabindex="-1" style="position: absolute; left: 0; right: 0; top: 100px; bottom: 0; background: transparent; outline: none"></button>
-  <div class="px sheet" role="dialog" aria-label="{{panelTitle}}" style="position: absolute; left: 13px; right: 13px; bottom: 30px; padding: 16px 16px 18px">
-    <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px">
-      <div><h1 style="margin: 0; font-size: 29px; font-weight: 400; line-height: 1.15">{{panelTitle}}</h1><div style="color: #4a4a4a">{{panelSub}}</div></div>
-      <button type="button" class="px" onClick="{{close}}" aria-label="Close" style="width: 44px; height: 44px; flex-shrink: 0; display: grid; place-items: center"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 12 12" shape-rendering="crispEdges"><path d="{{ic.x}}" fill="#2a2a2a"></path></svg></button>
+  <div class="px" role="dialog" aria-label="{{panelTitle}}" style="position: absolute; left: 12px; right: 12px; top: {{sheetTop}}; bottom: 30px; padding: 17px 16px 18px; display: flex; flex-direction: column">
+    <div style="flex-shrink: 0; display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px">
+      <div><h1 style="margin: 0; font-size: 30px; font-weight: 400; line-height: 1">{{panelTitle}}</h1><div style="color: #4a4a4a">{{panelSub}}</div></div>
+      <button type="button" class="px" onClick="{{close}}" aria-label="Close" style="width: 46px; height: 46px; flex-shrink: 0; display: grid; place-items: center"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 12 12" shape-rendering="crispEdges"><path d="{{ic.x}}" fill="#3a3a3a"></path></svg></button>
     </div>
 
-    <!-- Generator timer -->
+    <!-- Pomodoro -->
     <sc-if value="{{isGen}}" hint-placeholder-val="{{ false }}">
-    <div style="background: #2a2a2a; color: #dedede; padding: 16px 14px 18px; text-align: center">
-      <div style="font-size: 76px; font-weight: 400; line-height: 1; font-variant-numeric: tabular-nums">{{clock}}</div>
-      <div style="display: grid; grid-template-columns: repeat(20, minmax(0, 1fr)); gap: 3px; margin: 16px 6px 10px" aria-hidden="true">
-        <sc-for list="{{bar}}" as="b" hint-placeholder-count="20"><span style="height: 12px; background: {{b.c}}"></span></sc-for>
+    <div style="background: #3a3a3a; color: #dcdcdc; padding: 16px 16px 18px; display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 14px; align-items: center">
+      <span style="position: relative; width: 96px; height: 138px"><img src="{{gemImg}}" alt="" style="position: absolute; left: 0; top: 0; width: 96px; height: 138px; opacity: .28"><img src="{{gemImg}}" alt="" style="position: absolute; left: 0; top: 0; width: 96px; height: 138px; clip-path: {{gemClip}}"></span>
+      <div style="text-align: center">
+        <div style="font-size: 24px; line-height: 1">{{phaseName}}</div>
+        <div role="timer" style="font-size: 92px; line-height: .95">{{clock}}</div>
+        <div style="display: flex; justify-content: center; align-items: center; gap: 7px; margin-top: 4px"><sc-for list="{{pips}}" as="p" hint-placeholder-count="4"><span style="width: 14px; height: 14px; border: 2px solid #dcdcdc; background: {{p.bg}}"></span></sc-for><span style="margin-left: 4px">{{roundLine}}</span></div>
       </div>
-      <div style="font-size: 21px">{{genLine}}</div>
+      <div style="grid-column: 1 / -1"><div style="height: 12px; border: 2px solid #dcdcdc"><div style="height: 8px; width: {{timerPct}}; background: #dcdcdc"></div></div><div style="text-align: center; margin-top: 8px">{{earnLine}}</div></div>
     </div>
-    <button type="button" class="ink" onClick="{{startStop}}" style="width: 100%; height: 60px; margin-top: 18px; font-size: 26px; font-weight: 400">{{startLabel}}</button>
-    <sc-if value="{{running}}" hint-placeholder-val="{{ false }}"><button type="button" class="px" onClick="{{close}}" style="width: 100%; height: 48px; margin-top: 14px; font-size: 21px">Keep it running and see the island</button></sc-if>
-    <button type="button" onClick="{{toggleFast}}" aria-pressed="{{fast}}" style="width: 100%; min-height: 48px; margin-top: 12px; background: transparent; display: flex; align-items: center; gap: 12px; text-align: left; font-size: 18px"><span style="width: 24px; height: 24px; flex-shrink: 0; border: 3px solid #2a2a2a; padding: 3px"><span style="display: block; width: 12px; height: 12px; background: {{fastBg}}"></span></span><span>Preview speed: 1 second counts as 1 minute</span></button>
+    <sc-if value="{{canPlan}}" hint-placeholder-val="{{ true }}">
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 16px"><sc-for list="{{plans}}" as="p" hint-placeholder-count="3"><button type="button" class="{{p.cls}}" onClick="{{p.pick}}" aria-pressed="{{p.on}}" style="height: 60px"><span style="display: block; font-size: 22px; line-height: 1">{{p.name}}</span><span style="font-size: 18px">{{p.line}}</span></button></sc-for></div>
+    </sc-if>
+    <button type="button" class="ink" onClick="{{toggle}}" style="width: 100%; height: 60px; margin-top: 16px; font-size: 26px">{{bigLabel}}</button>
+    <sc-if value="{{canEnd}}" hint-placeholder-val="{{ false }}"><button type="button" class="px" onClick="{{endNow}}" style="width: 100%; height: 50px; margin-top: 14px; font-size: 21px">{{endLabel}}</button></sc-if>
+    <button type="button" onClick="{{toggleFast}}" aria-pressed="{{fast}}" style="width: 100%; min-height: 46px; margin-top: 10px; background: transparent; display: flex; align-items: center; gap: 12px; text-align: left"><span style="width: 24px; height: 24px; flex-shrink: 0; border: 3px solid #3a3a3a; padding: 3px"><span style="display: block; width: 12px; height: 12px; background: {{fastBg}}"></span></span><span>Preview speed: 1 second = 1 minute</span></button>
     </sc-if>
 
-    <!-- Session finished -->
     <sc-if value="{{isDone}}" hint-placeholder-val="{{ false }}">
-    <div style="background: #2a2a2a; color: #dedede; padding: 18px; display: flex; align-items: center; justify-content: center; gap: 14px">
-      <svg aria-hidden="true" width="60" height="60" viewBox="0 0 12 12" shape-rendering="crispEdges"><path d="{{ic.coin}}" fill="#dedede"></path></svg>
-      <span style="font-size: 63px; font-weight: 400; line-height: 1">{{earned}}</span>
+    <div style="background: #3a3a3a; color: #dcdcdc; padding: 18px; display: flex; align-items: center; justify-content: center; gap: 16px">
+      <img src="{{gemImg}}" alt="" style="width: 64px; height: 92px"><span style="font-size: 76px; line-height: 1">{{earned}}</span><span style="font-size: 26px">coins</span>
     </div>
-    <div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 15px; margin-top: 18px">
-      <button type="button" class="px" onClick="{{close}}" style="height: 56px; font-size: 22px">See island</button>
-      <button type="button" class="ink" onClick="{{openBuild}}" style="height: 56px; font-size: 22px; font-weight: 400">Build</button>
+    <div style="display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 14px; margin-top: 18px">
+      <button type="button" class="px" onClick="{{openBuild}}" style="height: 58px; font-size: 23px">Build</button>
+      <button type="button" class="ink" onClick="{{startBreak}}" style="height: 58px; font-size: 23px">{{breakLabel}}</button>
     </div>
     </sc-if>
 
     <!-- Build menu -->
     <sc-if value="{{isBuild}}" hint-placeholder-val="{{ false }}">
-    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 14px">
-      <sc-for list="{{seeds}}" as="s" hint-placeholder-count="3">
-        <button type="button" class="px" onClick="{{s.pick}}" aria-label="{{s.aria}}" style="padding: 12px 6px 10px; display: flex; flex-direction: column; align-items: center">
-          <span style="display: flex; align-items: flex-end; height: 88px; overflow: hidden"><img src="{{s.img}}" alt="" style="width: 96px; height: 198px; flex-shrink: 0"></span>
-          <strong style="font-size: 21px; font-weight: 400; margin-top: 6px">{{s.name}}</strong>
-          <span style="display: flex; align-items: center; gap: 5px; font-size: 21px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 12 12" shape-rendering="crispEdges"><path d="{{ic.coin}}" fill="#2a2a2a"></path></svg>{{s.cost}}</span>
-          <span style="font-size: 17px; color: #4a4a4a">{{s.note}}</span>
+    <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 11px">
+      <sc-for list="{{seeds}}" as="s" hint-placeholder-count="7">
+        <button type="button" class="px" onClick="{{s.pick}}" aria-label="{{s.aria}}" style="height: 134px; padding: 8px 4px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end">
+          <span style="display: flex; align-items: flex-end; justify-content: center; height: 66px; width: 100%; overflow: hidden; opacity: {{s.op}}"><img src="{{s.img}}" alt="" style="width: {{s.w}}; height: {{s.h}}"></span>
+          <strong style="font-size: 20px; font-weight: 400; margin-top: 4px">{{s.name}}</strong>
+          <span style="display: flex; align-items: center; gap: 4px"><sc-if value="{{s.coin}}" hint-placeholder-val="{{ true }}"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 12 12" shape-rendering="crispEdges"><path d="{{ic.coin}}" fill="#3a3a3a"></path></svg></sc-if>{{s.cost}}</span>
         </button>
       </sc-for>
+      <div style="height: 134px; border: 2px dashed #5a5a5a; display: grid; place-items: center; text-align: center; color: #4a4a4a">More to come</div>
     </div>
     </sc-if>
 
     <!-- Building panel -->
     <sc-if value="{{isItem}}" hint-placeholder-val="{{ false }}">
-    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px">
-      <sc-for list="{{stages}}" as="g" hint-placeholder-count="3">
-        <div style="padding: 8px 2px; display: flex; flex-direction: column; align-items: center; text-align: center; background: {{g.bg}}">
-          <span style="display: flex; align-items: flex-end; height: 172px; overflow: hidden"><img src="{{g.img}}" alt="" style="width: 88px; height: 182px; flex-shrink: 0; opacity: {{g.op}}"></span>
-          <strong style="font-size: 18px; font-weight: 400; margin-top: 6px">{{g.name}}</strong>
-          <span style="font-size: 17px; color: #3a3a3a">{{g.tag}}</span>
+    <sc-if value="{{hasStages}}" hint-placeholder-val="{{ true }}">
+    <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 3px">
+      <sc-for list="{{stages}}" as="g" hint-placeholder-count="4">
+        <div style="padding: 6px 0 8px; display: flex; flex-direction: column; align-items: center; text-align: center; background: {{g.bg}}">
+          <span style="display: flex; align-items: flex-end; justify-content: center; width: 100%; height: 150px; overflow: hidden; opacity: {{g.op}}"><img src="{{g.img}}" alt="" style="width: {{g.w}}; height: {{g.h}}"></span>
+          <span style="margin-top: 5px; line-height: 1">{{g.name}}</span><span style="font-size: 18px; color: #444444">{{g.tag}}</span>
         </div>
       </sc-for>
     </div>
-    <div style="display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 15px; margin-top: 18px">
-      <button type="button" class="px" onClick="{{startMove}}" style="height: 56px; font-size: 22px">Move</button>
-      <button type="button" class="{{upCls}}" onClick="{{upgrade}}" aria-disabled="{{upOff}}" style="height: 56px; font-size: 22px; font-weight: 400">{{upLabel}}</button>
+    </sc-if>
+    <div style="display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 14px; margin-top: 16px">
+      <button type="button" class="px" onClick="{{startMove}}" style="height: 58px; font-size: 23px">Move</button>
+      <button type="button" class="{{upCls}}" onClick="{{upgrade}}" aria-disabled="{{upOff}}" style="height: 58px; font-size: 23px">{{upLabel}}</button>
     </div>
-    <sc-if value="{{upShort}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{openGen}}" style="width: 100%; min-height: 48px; margin-top: 8px; background: transparent; text-decoration: underline; font-size: 20px">Earn more at the clock tower</button></sc-if>
     </sc-if>
 
-    <!-- Settings -->
-    <sc-if value="{{isSettings}}" hint-placeholder-val="{{ false }}">
-    <div style="display: flex; flex-direction: column; gap: 14px; margin-top: 14px">
-      <sc-for list="{{options}}" as="o" hint-placeholder-count="3">
-        <button type="button" class="px" onClick="{{o.act}}" style="min-height: 52px; padding: 0 16px; display: flex; justify-content: space-between; align-items: center; font-size: 21px"><span>{{o.name}}</span><strong style="font-weight: 400">{{o.val}}</strong></button>
-      </sc-for>
+    <!-- Game guide -->
+    <sc-if value="{{isGuide}}" hint-placeholder-val="{{ false }}">
+    <div style="flex-shrink: 0; display: grid; grid-template-columns: 50px 56px 56px minmax(0, 1fr) 72px; gap: 9px; margin-bottom: 14px"><sc-for list="{{tabs}}" as="t" hint-placeholder-count="5"><button type="button" class="{{t.cls}}" onClick="{{t.pick}}" aria-pressed="{{t.on}}" style="height: 46px; font-size: 20px">{{t.name}}</button></sc-for></div>
+    <div class="scroll" style="flex: 1 1 0; margin: 0 -6px; padding: 2px 6px 10px">
+      <sc-if value="{{tCity}}" hint-placeholder-val="{{ true }}">
+        <div style="font-size: 44px; line-height: 1">{{rankName}}</div>
+        <div style="height: 14px; border: 2px solid #3a3a3a; margin: 8px 0 6px"><div style="height: 10px; width: {{rankBar}}; background: #3a3a3a"></div></div>
+        <div>{{rankLine}}</div>
+        <p style="margin: 10px 0 14px; color: #444444">Every building gives points equal to its stage, so a hut is 1 and a tower is 4.</p>
+        <sc-for list="{{ranks}}" as="r" hint-placeholder-count="6"><div style="padding: 10px 12px; background: {{r.bg}}; color: {{r.fg}}; border-top: 2px solid #989898"><div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-size: 25px">{{r.name}}</span><span>{{r.tag}}</span></div><div>{{r.gives}}</div></div></sc-for>
+      </sc-if>
+      <sc-if value="{{tBuild}}" hint-placeholder-val="{{ false }}">
+        <sc-for list="{{book}}" as="b" hint-placeholder-count="7"><div style="border-top: 2px solid #989898; padding: 12px 0 14px">
+          <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px"><span style="font-size: 27px; line-height: 1">{{b.name}}</span><span style="font-size: 18px; color: #444444; text-align: right">{{b.info}}</span></div>
+          <div style="color: #444444">{{b.note}}</div>
+          <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: end; margin-top: 4px"><sc-for list="{{b.st}}" as="g" hint-placeholder-count="4"><div style="text-align: center"><span style="display: flex; align-items: flex-end; justify-content: center; max-height: 146px; overflow: hidden"><img src="{{g.img}}" alt="" style="width: {{g.w}}; height: {{g.h}}"></span><div style="line-height: 1; margin-top: 4px">{{g.name}}</div><div style="display: flex; justify-content: center; align-items: center; gap: 4px"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 12 12" shape-rendering="crispEdges"><path d="{{ic.coin}}" fill="#3a3a3a"></path></svg>{{g.cost}}</div></div></sc-for></div>
+        </div></sc-for>
+      </sc-if>
+      <sc-if value="{{tRules}}" hint-placeholder-val="{{ false }}">
+        <sc-for list="{{rules}}" as="r" hint-placeholder-count="5"><div style="border-top: 2px solid #989898; padding: 12px 0"><div style="font-size: 25px; line-height: 1.1">{{r.name}}</div><div style="color: #444444">{{r.line}}</div></div></sc-for>
+      </sc-if>
+      <sc-if value="{{tIsles}}" hint-placeholder-val="{{ false }}">
+        <sc-for list="{{isles}}" as="r" hint-placeholder-count="3"><div style="border-top: 2px solid #989898; padding: 12px 0"><div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-size: 25px">{{r.name}}</span><span>{{r.tag}}</span></div><div style="color: #444444">{{r.line}}</div></div></sc-for>
+      </sc-if>
+      <sc-if value="{{tOpts}}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; flex-direction: column; gap: 14px; padding: 2px"><sc-for list="{{options}}" as="o" hint-placeholder-count="3"><button type="button" class="px" onClick="{{o.act}}" style="min-height: 60px; padding: 0 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px; text-align: left"><span style="font-size: 21px">{{o.name}}</span><span style="text-align: right">{{o.val}}</span></button></sc-for></div>
+      </sc-if>
     </div>
     </sc-if>
   </div>
@@ -149,25 +178,51 @@ img{image-rendering:pixelated}
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":412,"height":915}}'>
-// ---- Balance and names: trial values, easy to change ----
-const N = 8, KEY = 'idle-island-schematic-v2', GEN = { i: 3, j: 3, s: 2 };
-const SEEDS = {
-  cottage: { name: 'Cottage', cost: [5, 8, 15], stages: ['Hut', 'Cottage', 'Town house'] },
-  tree: { name: 'Tree', cost: [2, 3, 6], stages: ['Sapling', 'Tree', 'Old oak'] },
-  workshop: { name: 'Workshop', cost: [8, 12, 20], stages: ['Shed', 'Workshop', 'Factory'] }
+// =====================================================================
+// GAME DATA. Add a building, level, rank, rule or island here and the
+// build menu, game guide and unlock rules pick it up. Trial values.
+// =====================================================================
+const BUILDS = {
+  house:    { name: 'House', size: 1, solid: true, rank: 0, cost: [4, 8, 16, 40], stages: ['Hut', 'Cottage', 'Town house', 'Tower'], note: 'Homes for your people' },
+  shop:     { name: 'Shop', size: 1, solid: true, rank: 1, cost: [6, 12, 24, 50], stages: ['Stall', 'Shop', 'Market hall', 'Trade tower'], note: 'Brings streets to life' },
+  workshop: { name: 'Workshop', size: 2, solid: true, rank: 2, cost: [10, 20, 40, 80], stages: ['Shed', 'Workshop', 'Factory', 'Tech tower'], note: 'Industry with chimneys' },
+  farm:     { name: 'Farm', size: 2, solid: true, rank: 1, cost: [6, 12, 24, 60], stages: ['Plot', 'Crop field', 'Greenhouse', 'Farm tower'], note: 'Fields at the city edge' },
+  tree:     { name: 'Tree', size: 1, solid: false, rank: 0, cost: [1, 2, 4, 10], stages: ['Sapling', 'Tree', 'Grove', 'Giant tree'], note: 'Keeps a side open and green' },
+  lake:     { name: 'Lake', size: 1, solid: false, rank: 0, water: true, cost: [3, 4, 8, 15], stages: ['Pond', 'Lily pond', 'Boat lake', 'Fountain'], note: 'Squares join into one lake' },
+  road:     { name: 'Road', size: 1, solid: false, rank: 0, cost: [1], stages: ['Road'], note: 'Links up by itself' }
 };
-const START = [['tree',0,0,2],['tree',1,0,1],['tree',0,1,1],['cottage',2,1,1],['tree',7,0,1],['tree',6,0,0],['workshop',6,2,0],['cottage',1,4,0],['tree',0,6,1],['tree',0,7,2],['tree',1,7,0],['tree',7,6,0],['cottage',5,6,2],['workshop',2,6,1],['tree',7,4,1],['cottage',3,1,0],['cottage',1,3,1],['tree',0,3,1],['tree',5,0,1],['tree',2,0,0],['cottage',6,5,1],['tree',7,7,1],['tree',4,7,1],['tree',6,7,0],['workshop',6,3,1],['cottage',3,6,0],['tree',0,5,0],['tree',7,1,2]];
-const PAL = ['', '#2a2a2a', '#5a5a5a', '#9c9c9c', '#dedede'];
-// ---- Pixel art engine: 4 greys, 64x32 tiles, light from the left ----
+const RANKS = [ // civilisation levels: points = the stages of everything you built, added up
+  { name: 'Camp', at: 0, gives: 'Houses, trees, lakes and roads' },
+  { name: 'Hamlet', at: 12, gives: 'Shops and farms' },
+  { name: 'Village', at: 40, gives: 'Workshops, and stage 3 of everything' },
+  { name: 'Town', at: 100, gives: 'Stage 4: towers' },
+  { name: 'City', at: 500, gives: 'Room for a future unlock' },
+  { name: 'Metropolis', at: 2000, gives: 'Room for a future unlock' }
+];
+const STAGE_RANK = [0, 0, 2, 3]; // rank needed for each upgrade stage
+const RULES = [
+  ['Keep one side open', 'A building needs at least one side that is not another building. Grass, trees, roads and water all count as open.'],
+  ['Do not box in neighbours', 'You cannot place a building that closes the last open side of the one next door.'],
+  ['Give the gemstone space', 'Nothing can be built right around the gemstone.'],
+  ['Stay on dry land', 'Everything goes on free squares of the island. The sea is off limits.'],
+  ['Grow in order', 'Stage 3 needs a Village and stage 4 needs a Town.']
+];
+const ISLANDS = [['Grey Island', 'You are here. Meadows, forest and mountains.', 'Open'], ['Second island', 'Still to be designed, with its own land and buildings.', 'Later'], ['Third island', 'Still to be designed.', 'Later']];
+const TIMERS = [{ name: 'Short', focus: 15, rest: 3, long: 10 }, { name: 'Classic', focus: 25, rest: 5, long: 15 }, { name: 'Deep', focus: 50, rest: 10, long: 20 }];
+const ROUNDS = 4, START_COINS = 80, KEY = 'idle-island-schematic-city-1';
+const PAL = ['', '#3a3a3a', '#5a5a5a', '#989898', '#dcdcdc'];
+
+// ---- Pixel art engine: 4 greys, light from the left, 32x16 squares ----
 const BAY = [0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];
 const dith = (v, x, y) => Math.max(1, Math.min(4, Math.floor(v + (BAY[(y & 3) * 4 + (x & 3)] + .5) / 16)));
 const hash = (x, y) => { let h = (x * 374761393 + y * 668265263) | 0; h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
 const smooth = (x, y) => { const a = Math.floor(x), b = Math.floor(y), f = x - a, g = y - b, u = f * f * (3 - 2 * f), w = g * g * (3 - 2 * g); return (hash(a, b) * (1 - u) + hash(a + 1, b) * u) * (1 - w) + (hash(a, b + 1) * (1 - u) + hash(a + 1, b + 1) * u) * w; };
+const RGB = PAL.map(p => p ? parseInt(p.slice(1), 16) : 0);
 class Px {
-  constructor(w, h, s) { this.w = w; this.h = h; this.s = s || 1; this.d = new Uint8Array(w * h); }
+  constructor(w, h, k = 16, s = 1) { this.w = w; this.h = h; this.k = k; this.s = s; this.d = new Uint8Array(w * h); }
   set(x, y, c) { x = Math.round(x); y = Math.round(y); if (x >= 0 && y >= 0 && x < this.w && y < this.h) this.d[y * this.w + x] = c; }
   get(x, y) { return x >= 0 && y >= 0 && x < this.w && y < this.h ? this.d[y * this.w + x] : 0; }
-  P(x, y, z) { return [this.w / 2 + (x - y) * 32, this.h - 1 - 32 * this.s + (x + y) * 16 - z]; }
+  P(x, y, z) { return [this.w / 2 + (x - y) * this.k, this.h - 1 - this.k * this.s + (x + y) * this.k / 2 - z]; }
   line(a, b, c) { const n = Math.max(1, Math.round(Math.max(Math.abs(b[0] - a[0]), Math.abs(b[1] - a[1])))); for (let k = 0; k <= n; k++) this.set(a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n, c); }
   poly(pts, pat, edge = 1) {
     const f = typeof pat === 'function' ? pat : () => pat, ys = pts.map(p => p[1]);
@@ -183,211 +238,300 @@ class Px {
     this.poly([P(x1, y1, z0), P(x1, y0, z0), P(x1, y0, z1), P(x1, y1, z1)], r);
     this.poly([P(x0, y0, z1), P(x1, y0, z1), P(x1, y1, z1), P(x0, y1, z1)], t);
   }
-  gable(x0, y0, x1, y1, z, h, roof, wall) {
-    const P = (a, b, c) => this.P(a, b, c), m = (y0 + y1) / 2, o = .06;
-    this.poly([P(x1, y0, z), P(x1, y1, z), P(x1, m, z + h)], wall);
-    this.poly([P(x0 - o, y1 + o, z - 2), P(x1 + o, y1 + o, z - 2), P(x1 + o, m, z + h + 1), P(x0 - o, m, z + h + 1)], roof);
-    this.line(P(x1 + o, m, z + h + 1), P(x1 + o, y0 - o, z - 2), 1); this.line(P(x1 + o, m, z + h + 2), P(x1 + o, y0 - o, z - 1), 1);
+  // pitched roof. side 0: slope faces left, 1: slope faces right
+  gable(x0, y0, x1, y1, z, h, roof, wall, side = 0, o = .06) {
+    const sw = side ? (a, b, c) => this.P(b, a, c) : (a, b, c) => this.P(a, b, c); if (side) [x0, y0, x1, y1] = [y0, x0, y1, x1];
+    const m = (y0 + y1) / 2, dz = o * this.k / 5;
+    this.poly([sw(x1, y0, z), sw(x1, y1, z), sw(x1, m, z + h)], wall);
+    this.poly([sw(x0 - o, y1 + o, z - dz), sw(x1 + o, y1 + o, z - dz), sw(x1 + o, m, z + h + 1), sw(x0 - o, m, z + h + 1)], roof);
+    this.line(sw(x1 + o, m, z + h + 1), sw(x1 + o, y0 - o, z - dz), 1);
   }
   pyr(x0, y0, x1, y1, z, h, l, r) { const P = (a, b, c) => this.P(a, b, c), t = P((x0 + x1) / 2, (y0 + y1) / 2, z + h); this.poly([P(x0, y1, z), P(x1, y1, z), t], l); this.poly([P(x1, y1, z), P(x1, y0, z), t], r); }
-  // rectangle on a wall. side 0 = left wall (runs down-right), 1 = right wall (runs up-right)
   rect(side, o, dx, dz, w, h, f) { for (let a = 0; a < w; a++) for (let b = 0; b < h; b++) { const c = typeof f === 'function' ? f(a, b) : f; if (c) this.set(Math.round(o[0]) + dx + a, Math.round(o[1]) + Math.floor((dx + a) / 2) * (side ? -1 : 1) - dz - b, c); } }
   win(side, o, dx, dz, w = 5, h = 6) { this.rect(side, o, dx, dz, w, h, (a, b) => a === 0 || b === 0 || a === w - 1 || b === h - 1 ? 1 : a === (w >> 1) ? 4 : b === h - 2 ? 3 : 2); }
-  door(side, o, dx, w = 6, h = 9) { this.rect(side, o, dx, 0, w, h, (a, b) => b === h - 1 && (a === 0 || a === w - 1) ? 0 : a === 0 || a === w - 1 || b === h - 1 ? 1 : a === w - 2 && b === 4 ? 4 : 2); }
-  blob(cx, cy, rx, ry, tip = 0) {
-    const inn = (x, y) => { const v = (y - cy) / ry; const k = rx * (1 - (v < 0 ? tip * -v : 0)); const u = (x - cx) / Math.max(1, k); return u * u + v * v <= 1; };
+  blob(cx, cy, rx, ry, tip = 0, base = 3.1) {
+    const inn = (x, y) => { const v = (y - cy) / ry; const k = rx * (1 - (v < 0 ? tip * -v : 0)); const u = (x - cx) / Math.max(.8, k); return u * u + v * v <= 1; };
     for (let y = Math.floor(cy - ry); y <= cy + ry; y++) for (let x = Math.floor(cx - rx); x <= cx + rx; x++) if (inn(x, y)) {
       const e = !(inn(x - 1, y) && inn(x + 1, y) && inn(x, y - 1) && inn(x, y + 1));
-      this.set(x, y, e ? 1 : dith(3.15 - (x - cx) / rx * 1.15 - (y - cy) / ry * .85 + (hash(x >> 1, y >> 1) - .5) * .9, x, y));
+      this.set(x, y, e ? 1 : dith(base - (x - cx) / rx * 1.35 - (y - cy) / ry * .7 + (hash(x, y) - .5) * .7, x, y));
     }
   }
-  shade(x0, y0, x1, y1) { const P = (a, b) => this.P(a, b, 0); this.poly([P(x0, y0), P(x1, y0), P(x1, y1), P(x0, y1)], (x, y) => (x + y) & 1 ? 2 : 0, 0); }
-  canvas() { const c = document.createElement('canvas'); c.width = this.w; c.height = this.h; const x = c.getContext('2d'), im = x.createImageData(this.w, this.h); for (let k = 0; k < this.d.length; k++) { const v = this.d[k]; if (v) { const n = parseInt(PAL[v].slice(1), 16); im.data.set([n >> 16, n >> 8 & 255, n & 255, 255], k * 4); } } x.putImageData(im, 0, 0); return c; }
+  pine(cx, by, w, h, t = 0) { // layered fir tree
+    for (let y = 0; y < h; y++) { const q = y / h, r = Math.max(.6, (((y % 5) / 5) * .45 + q * .75) * w); for (let x = -Math.floor(r); x <= r; x++) this.set(cx + x, by - 2 - h + y, Math.abs(x) > r - 1.1 ? 1 : x < -r * .15 ? dith(3.3, x & 7, y) : dith(1.7 + t, x & 7, y)); }
+    this.set(cx, by - 1, 1); this.set(cx, by - 2, 1); this.set(cx, by, 1);
+  }
+  shadow(cx, cy, rx) { for (let y = -Math.ceil(rx / 2); y <= rx / 2; y++) for (let x = -rx; x <= rx; x++) if ((x * x + y * y * 4) <= rx * rx && ((x + y) & 1)) { const X = Math.round(cx + x), Y = Math.round(cy + y); if (!this.get(X, Y)) this.set(X, Y, 3); } }
+  canvas() { const c = document.createElement('canvas'); c.width = this.w; c.height = this.h; const x = c.getContext('2d'), im = x.createImageData(this.w, this.h), D = im.data; for (let k = 0; k < this.d.length; k++) { const v = this.d[k]; if (v) { const n = RGB[v]; D[k * 4] = n >> 16; D[k * 4 + 1] = n >> 8 & 255; D[k * 4 + 2] = n & 255; D[k * 4 + 3] = 255; } } x.putImageData(im, 0, 0); return c; }
 }
-const lit = (x, y) => 4, shd = (x, y) => dith(2.75, x, y), plank = (x, y) => x % 4 === 0 ? 3 : 4, plankS = (x, y) => x % 4 === 0 ? 2 : 3;
-const brick = (v, k) => (x, y) => { const q = Math.floor(y + (k ? x / 2 : -x / 2)); return ((q % 5) + 5) % 5 === 0 || (x + (Math.floor(q / 5) & 1) * 4) % 8 === 0 ? Math.max(1, Math.floor(v) - 1) : dith(v, x, y); };
-const shingle = (x, y) => { const q = Math.floor(y - x / 2); return ((q % 4) + 4) % 4 === 0 ? 1 : (x + (Math.floor(q / 4) & 1) * 2) % 5 === 0 ? 2 : dith(2.75, x, y); };
-const thatch = (x, y) => hash(x, y >> 2) > .72 ? 2 : dith(3.35, x, y), tin = (x, y) => x % 3 === 0 ? 2 : 3;
+const shd = (x, y) => dith(3.25, x, y), shd2 = (x, y) => dith(2.7, x, y), plank = (x, y) => x % 3 === 0 ? 3 : 4, plankS = (x, y) => x % 3 === 0 ? 2 : 3;
+const roofA = (x, y) => (x + y) & 1 ? 3 : dith(3.35, x, y), roofB = (x, y) => (x + y) & 1 ? 2 : 3, roofC = (x, y) => (x + y) & 1 ? 2 : 1, tin = (x, y) => x % 3 === 0 ? 2 : 3, thatch = (x, y) => hash(x, y >> 1) > .7 ? 2 : dith(3.4, x, y);
+const brick = (v, k) => (x, y) => { const q = Math.floor(y + (k ? x / 2 : -x / 2)); return ((q % 4) + 4) % 4 === 0 || (x + (Math.floor(q / 4) & 1) * 3) % 6 === 0 ? Math.max(1, Math.floor(v) - 1) : dith(v, x, y); };
+const ROOF = [roofA, roofB, roofA, roofC];
+// small windows: one dark block each, like tiny pixel towns
+const pane = (g, s, o, dx, dz, w = 2, h = 3) => g.rect(s, o, dx, dz, w, h, 1);
+const gridWin = (g, s, o, n, step, x0, z0, zn, zs, w = 2, h = 3) => { for (let a = 0; a < n; a++) for (let b = 0; b < zn; b++) pane(g, s, o, x0 + a * step, z0 + b * zs, w, h); };
+const crop = (g, k, tall) => { for (let u = .07; u < .95; u += .075) for (let v = .07; v < .95; v += .055) { const p = g.P(u + (hash(u * 99, v * 99) - .5) * .02, v, 0); if (tall) { g.set(p[0], p[1], 1); g.set(p[0], p[1] - 1, 1); g.set(p[0] - 1, p[1] - 2, 2); g.set(p[0], p[1] - 3, 3); g.set(p[0] + 1, p[1] - 2, 1); } else { g.set(p[0], p[1], 1); g.set(p[0], p[1] - 1, 2); } } };
+const fence = (g, x0, y0, x1, y1) => { const n = Math.round(Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0)) * 12); for (let k = 0; k <= n; k++) { const p = g.P(x0 + (x1 - x0) * k / n, y0 + (y1 - y0) * k / n, 0); g.set(p[0], p[1], 1); g.set(p[0], p[1] - 1, 1); g.set(p[0], p[1] - 2, 1); } g.line(g.P(x0, y0, 2), g.P(x1, y1, 2), 1); };
+// Each entry draws one stage: (g, variant). Swap any of these for finished art later.
 const ART = {
-  cottage: [
-    g => { g.shade(.75, .3, 1, .85); g.box(.27, .27, .73, .73, 0, 10, plank, plankS, 3); g.gable(.27, .27, .73, .73, 10, 13, thatch, shd); g.door(0, g.P(.27, .73, 0), 4, 6, 9); g.win(1, g.P(.73, .73, 0), 5, 3, 5, 5); g.blob(12, g.h - 17, 4, 3); },
-    g => { g.shade(.84, .2, 1, .9); g.box(.16, .2, .84, .8, 0, 17, lit, shd, 3); g.box(.3, .28, .42, .4, 17, 42, brick(3.4), brick(2.2, 1), 1); g.gable(.16, .2, .84, .8, 17, 18, shingle, shd); const a = g.P(.16, .8, 0), b = g.P(.84, .8, 0); g.win(0, a, 2, 5, 5, 7); g.door(0, a, 9, 6, 11); g.win(0, a, 16, 5, 5, 7); g.win(1, b, 3, 5, 5, 7); g.win(1, b, 11, 5, 5, 7); g.rect(1, b, 7, 20, 5, 6, (x, y) => x % 4 && y % 5 ? 2 : 1); g.blob(9, g.h - 17, 5, 4); g.blob(24, g.h - 7, 4, 3); },
-    g => { g.shade(.88, .1, 1, 1); g.box(.12, .12, .88, .7, 0, 36, lit, shd, 3); g.box(.2, .2, .32, .32, 36, 66, brick(3.4), brick(2.2, 1), 1); g.gable(.12, .12, .88, .7, 36, 20, shingle, shd); const b = g.P(.88, .7, 0); [3, 11].forEach(d => { g.win(1, b, d, 5, 5, 8); g.win(1, b, d, 21, 5, 8); }); const a = g.P(.12, .7, 0); g.rect(0, a, 0, 17, 24, 1, 1);
-      g.box(.12, .48, .5, .9, 0, 50, lit, shd, 3); g.pyr(.07, .43, .55, .95, 49, 28, shingle, (x, y) => dith(1.7, x, y)); const t = g.P(.12, .9, 0); g.door(0, t, 3, 7, 12); g.win(0, t, 3, 18, 7, 9); g.win(0, t, 3, 34, 7, 9); const u = g.P(.5, .9, 0); g.win(1, u, 4, 18, 5, 9); g.win(1, u, 4, 34, 5, 9);
-      const p = g.P(.31, .69, 77); g.line(p, [p[0], p[1] - 12], 1); g.poly([[p[0], p[1] - 12], [p[0] + 9, p[1] - 9], [p[0], p[1] - 6]], 4); g.win(0, g.P(.12, .7, 0), 14, 5, 5, 8); g.win(0, g.P(.12, .7, 0), 14, 21, 5, 8); g.blob(43, g.h - 7, 4, 3); g.blob(49, g.h - 10, 4, 4); }
+  house: [
+    (g, v) => { const s = v & 1; g.box(.24, .24, .76, .76, 0, 5, plank, plankS, 3); g.gable(.24, .24, .76, .76, 5, 9, thatch, shd, s, .08); g.rect(s, g.P(...(s ? [.76, .76] : [.24, .76]), 0), 3, 0, 3, 4, 1); g.shadow(31, g.h - 10, 5); },
+    (g, v) => { const s = v & 1, r = ROOF[v]; g.box(.14, .16, .86, .84, 0, 9, 4, shd, 3); g.box(.3, .3, .42, .42, 14, 23, 4, 2, 1); g.gable(.14, .16, .86, .84, 9, 9, r, s ? 4 : shd, s); const a = g.P(.14, .84, 0), b = g.P(.86, .84, 0); pane(g, 0, a, 2, 3); g.rect(0, a, 5, 0, 3, 6, 1); pane(g, 0, a, 9, 3); pane(g, 1, b, 2, 3); pane(g, 1, b, 7, 3); pane(g, s ? 0 : 1, s ? a : b, 5, 11, 2, 2); g.blob(7, g.h - 7, 3, 2.4); },
+    (g, v) => { const s = v & 1, r = ROOF[v]; g.box(.12, .14, .88, .86, 0, 20, 4, shd, 3); g.box(.28, .28, .4, .4, 24, 35, 4, 2, 1); g.gable(.12, .14, .88, .86, 20, 10, r, s ? 4 : shd, s); const a = g.P(.12, .86, 0), b = g.P(.88, .86, 0); gridWin(g, 0, a, 3, 4, 1, 12, 1, 8); pane(g, 0, a, 1, 4); g.rect(0, a, 5, 0, 3, 7, 1); pane(g, 0, a, 9, 4); g.rect(0, a, 0, 9, 12, 1, 3); gridWin(g, 1, b, 3, 4, 1, 4, 2, 8); pane(g, s ? 0 : 1, s ? a : b, 5, 22, 2, 3); g.blob(36, g.h - 7, 3, 2.4); },
+    (g, v) => { g.box(.12, .12, .88, .88, 0, 8, 4, shd2, 3); g.box(.17, .17, .83, .83, 8, 50, 4, shd, 4); const a = g.P(.17, .83, 0), b = g.P(.83, .83, 0); gridWin(g, 0, a, 3, 3, 1, 11, 6, 6, 2, 3); gridWin(g, 1, b, 3, 3, 2, 11, 6, 6, 2, 3); g.rect(0, g.P(.12, .88, 0), 4, 0, 4, 6, 1); pane(g, 1, g.P(.88, .88, 0), 3, 2, 6, 4);
+      if (v & 1) { g.box(.3, .3, .7, .7, 50, 56, 4, 2, 3); const p = g.P(.5, .5, 56); g.line(p, [p[0], p[1] - 10], 1); g.set(p[0] - 1, p[1] - 7, 1); g.set(p[0] + 1, p[1] - 7, 1); } else g.pyr(.13, .13, .87, .87, 50, 15, roofB, roofC); }
   ],
-  tree: [
-    g => { const y = g.h - 16; g.poly([[23, y], [32, y - 4], [41, y], [32, y + 4]], (a, b) => dith(2.6, a, b)); g.line([32, y], [32, y - 13], 1); g.blob(28, y - 12, 4, 3); g.blob(36, y - 16, 4, 4); },
-    g => { const y = g.h - 15; g.poly([[24, y + 1], [42, y - 2], [52, y + 2], [36, y + 7]], (a, b) => (a + b) & 1 ? 2 : 0, 0); g.box(.46, .46, .54, .54, 0, 12, 2, 1, 1); g.blob(32, y - 24, 12, 18, .55); },
-    g => { const y = g.h - 14; g.poly([[14, y], [36, y - 8], [62, y], [40, y + 10]], (a, b) => (a + b) & 1 ? 2 : 0, 0); g.poly([[26, y + 3], [29, y - 22], [36, y - 22], [40, y + 3], [33, y]], (a, b) => dith(3.2 - (a - 26) / 7, a, b)); g.blob(43, y - 28, 14, 12); g.blob(20, y - 30, 14, 13); g.blob(33, y - 47, 17, 17); g.blob(27, y - 27, 12, 9); g.box(.62, .8, .86, .9, 3, 5, 4, 2, 4); g.line(g.P(.64, .9, 0), g.P(.64, .9, 3), 1); g.line(g.P(.84, .9, 0), g.P(.84, .9, 3), 1); }
+  shop: [
+    g => { g.box(.24, .3, .76, .74, 0, 5, 4, shd, 4); [.2, .8].forEach(x => g.line(g.P(x, .84, 0), g.P(x, .84, 9), 1)); const P = (a, b, c) => g.P(a, b, c); g.poly([P(.16, .88, 8), P(.84, .88, 8), P(.84, .2, 14), P(.16, .2, 14)], (x, y) => (x >> 1) % 3 === 0 ? 2 : 4); g.poly([P(.84, .88, 8), P(.84, .2, 14), P(.84, .2, 9)], 2); },
+    (g, v) => { g.box(.12, .12, .88, .84, 0, 12, 4, shd, 3); g.box(.2, .2, .55, .5, 12, 16, 4, 2, 3); const P = (a, b, c) => g.P(a, b, c), a = P(.12, .84, 0), b = P(.88, .84, 0); g.rect(0, a, 2, 1, 5, 4, 1); g.rect(0, a, 8, 0, 3, 5, 1); g.poly([P(.1, .98, 6), P(.9, .98, 6), P(.9, .84, 9), P(.1, .84, 9)], x => (x >> 1) & 1 ? 2 : 4); pane(g, 1, b, 2, 3, 3, 4); pane(g, 1, b, 7, 3, 3, 4); g.rect(1, b, 3, 13, 7, 4, (x, y) => x % 6 && y % 3 ? 4 : 1); },
+    (g, v) => { g.box(.08, .14, .92, .86, 0, 14, 4, shd, 3); const P = (a, b, c) => g.P(a, b, c), arc = x => { const o = []; for (let k = 0; k <= 8; k++) { const t = k / 8 * Math.PI; o.push(P(x, .5 + Math.cos(t) * .38, 14 + Math.sin(t) * 11)); } return o; }, A = arc(.08), B = arc(.94); g.poly([...B.slice(0, 6), ...A.slice(0, 6).reverse()], v & 1 ? roofB : roofA); g.poly(B, shd); [2, 4].forEach(k => g.line(A[k], B[k], 2)); const a = P(.08, .86, 0), b = P(.92, .86, 0); for (let k = 0; k < 3; k++) g.rect(0, a, 1 + k * 4, 0, 3, 8, (x, y) => y === 7 && x !== 1 ? 0 : 1); gridWin(g, 1, b, 3, 4, 1, 4, 1, 1, 2, 5); g.rect(1, b, 4, 15, 4, 4, 1); },
+    (g, v) => { g.box(.1, .1, .9, .9, 0, 22, 4, shd, 4); g.box(.18, .18, .78, .78, 22, 42, 4, shd, 4); g.box(.28, .28, .66, .66, 42, 56, 4, shd, 3); const a = g.P(.1, .9, 0), b = g.P(.9, .9, 0); for (let z = 9; z < 21; z += 4) { g.rect(0, a, 1, z, 11, 2, 1); g.rect(1, b, 1, z, 11, 2, 1); } g.rect(0, a, 2, 0, 9, 6, (x, y) => x % 4 === 3 ? 4 : 1); g.rect(1, b, 2, 1, 9, 5, 1); const c = g.P(.18, .78, 22), d = g.P(.78, .78, 22); for (let z = 2; z < 18; z += 4) { g.rect(0, c, 1, z, 8, 2, 1); g.rect(1, d, 1, z, 8, 2, 1); } const e = g.P(.66, .66, 44); g.rect(1, e, 1, 1, 4, 9, 1); g.rect(0, g.P(.28, .66, 44), 1, 2, 4, 6, 2); const p = g.P(.47, .47, 56); g.line(p, [p[0], p[1] - 12], 1); g.blob(p[0], p[1] - 13, 2, 2); }
   ],
   workshop: [
-    g => { g.shade(.8, .3, 1, .9); g.box(.22, .22, .78, .66, 0, 13, 1, plankS, 3); const P = (a, b, c) => g.P(a, b, c); g.poly([P(.16, .74, 12), P(.84, .74, 12), P(.84, .16, 22), P(.16, .16, 22)], tin); g.poly([P(.84, .74, 12), P(.84, .16, 22), P(.84, .16, 13)], plankS); [.2, .8].forEach(x => { g.line(P(x, .72, 0), P(x, .72, 12), 1); }); g.box(.3, .74, .46, .9, 0, 8, plank, 2, 4); g.box(.56, .78, .68, .9, 0, 5, 4, 2, 3); },
-    g => { g.shade(.88, .14, 1, .92); g.box(.12, .16, .88, .84, 0, 19, brick(3.8), brick(2.7, 1), 3); const P = (a, b, c) => g.P(a, b, c); for (let k = 0; k < 3; k++) { const x = .12 + k * .2533, e = x + .2533; g.poly([P(x, .84, 19), P(e, .84, 19), P(x, .84, 31)], 4); g.poly([P(x, .84, 31), P(e, .84, 19), P(e, .16, 19), P(x, .16, 31)], tin); } const a = g.P(.12, .84, 0), b = g.P(.88, .84, 0); g.win(0, a, 3, 6, 7, 7); g.rect(0, a, 13, 0, 9, 13, (x, y) => x % 8 === 0 || y === 12 ? 1 : y % 3 ? 3 : 2); g.win(1, b, 3, 7, 5, 7); g.win(1, b, 12, 7, 5, 7); g.box(.02, .86, .14, .98, 0, 7, plank, 2, 4); },
-    g => { g.shade(.92, .06, 1, .96); g.box(.14, .1, .34, .3, 0, 92, brick(3.5), brick(2.2, 1), 1); g.box(.11, .07, .37, .33, 84, 88, 4, 2, 3); g.box(.08, .34, .92, .9, 0, 30, brick(3.8), brick(2.7, 1), 3); const P = (a, b, c) => g.P(a, b, c); for (let k = 0; k < 3; k++) { const x = .08 + k * .28, e = x + .28; g.poly([P(x, .9, 30), P(e, .9, 30), P(x, .9, 44)], 4); g.poly([P(x, .9, 44), P(e, .9, 30), P(e, .34, 30), P(x, .34, 44)], tin); } g.box(.5, .06, .9, .34, 0, 50, brick(3.9), shd, 3); g.box(.6, .12, .8, .28, 50, 58, 3, 2, 3); const c = g.P(.9, .34, 0); g.win(1, c, 2, 36, 5, 9);
-      const a = g.P(.08, .9, 0), b = g.P(.92, .9, 0); g.rect(0, a, 3, 0, 10, 14, (x, y) => x % 9 === 0 || y === 13 ? 1 : y % 3 ? 3 : 2); g.win(0, a, 16, 4, 8, 9); [3, 11, 19].forEach(d => g.win(0, a, d, 18, 6, 8)); [3, 10].forEach(d => { g.win(1, b, d, 5, 5, 8); g.win(1, b, d, 18, 5, 8); }); }
-  ]
+    g => { g.box(.2, .16, .78, .6, 0, 13, 1, plankS, 3); const P = (a, b, c) => g.P(a, b, c); g.poly([P(.14, .68, 12), P(.84, .68, 12), P(.84, .1, 22), P(.14, .1, 22)], tin); g.poly([P(.84, .68, 12), P(.84, .1, 22), P(.84, .1, 13)], plankS); [.2, .8].forEach(x => g.line(P(x, .66, 0), P(x, .66, 12), 1)); g.box(.22, .74, .38, .9, 0, 8, plank, 2, 4); g.box(.48, .78, .6, .9, 0, 5, 4, 2, 3); g.box(.86, .4, .96, .7, 0, 4, 4, 2, 3); },
+    g => { g.box(.1, .14, .86, .82, 0, 19, brick(3.9), brick(3, 1), 3); const P = (a, b, c) => g.P(a, b, c); for (let k = 0; k < 3; k++) { const x = .1 + k * .2533, e = x + .2533; g.poly([P(x, .82, 19), P(e, .82, 19), P(x, .82, 31)], 4); g.poly([P(x, .82, 31), P(e, .82, 19), P(e, .14, 19), P(x, .14, 31)], tin); } const a = P(.1, .82, 0), b = P(.86, .82, 0); g.win(0, a, 3, 6, 7, 7); g.rect(0, a, 13, 0, 9, 13, (x, y) => x % 8 === 0 || y === 12 ? 1 : y % 3 ? 3 : 2); g.win(1, b, 3, 7, 5, 7); g.win(1, b, 12, 7, 5, 7); g.box(.14, .86, .26, .97, 0, 6, plank, 2, 4); g.box(.32, .88, .42, .97, 0, 4, plank, 2, 4); },
+    g => { const P = (a, b, c) => g.P(a, b, c); [[.1, 74], [.4, 64]].forEach(([x, h]) => { g.box(x, .06, x + .15, .21, 0, h, brick(3.7), brick(2.4, 1), 1); g.box(x - .02, .04, x + .17, .23, h - 6, h - 3, 4, 2, 3); }); g.box(.06, .3, .92, .88, 0, 26, brick(3.9), brick(3, 1), 3); for (let k = 0; k < 3; k++) { const x = .06 + k * .2866, e = x + .2866; g.poly([P(x, .88, 26), P(e, .88, 26), P(x, .88, 39)], 4); g.poly([P(x, .88, 39), P(e, .88, 26), P(e, .3, 26), P(x, .3, 39)], tin); } const a = P(.06, .88, 0), b = P(.92, .88, 0); g.rect(0, a, 3, 0, 10, 13, (x, y) => x % 9 === 0 || y === 12 ? 1 : y % 3 ? 3 : 2); g.win(0, a, 16, 3, 8, 8); [3, 11, 19].forEach(d => g.win(0, a, d, 16, 6, 7)); [3, 10].forEach(d => { g.win(1, b, d, 4, 5, 7); g.win(1, b, d, 15, 5, 7); }); },
+    g => { const P = (a, b, c) => g.P(a, b, c); g.box(.06, .06, .94, .94, 0, 12, 4, shd, 4); const tank = (x, y) => { const p = P(x, y, 12); for (let z = 0; z < 16; z++) for (let q = -7; q <= 7; q++) g.set(p[0] + q, p[1] - z + Math.sqrt(49 - q * q) * .4, Math.abs(q) === 7 || z === 0 || z === 9 ? 1 : dith(3.6 - q * .2, q & 7, z)); g.blob(p[0], p[1] - 16, 7, 4, 0, 3.4); }; g.box(.26, .16, .74, .62, 12, 66, 4, shd, 4); const a = P(.26, .62, 12), b = P(.74, .62, 12); for (let z = 3; z < 50; z += 5) { g.rect(0, a, 2, z, 12, 3, 1); g.rect(1, b, 2, z, 11, 3, 1); } g.box(.34, .24, .66, .54, 66, 76, 4, 2, 3); const p = P(.5, .39, 76); g.line(p, [p[0], p[1] - 16], 1); [4, 8, 12].forEach((q, n) => g.line([p[0] - 3 + n, p[1] - q], [p[0] + 3 - n, p[1] - q], 1)); tank(.2, .82); tank(.86, .82); const e = P(.06, .94, 0), f = P(.94, .94, 0); for (let k = 0; k < 4; k++) { pane(g, 0, e, 3 + k * 6, 3, 4, 5); pane(g, 1, f, 3 + k * 6, 3, 4, 5); } }
+  ],
+  farm: [
+    g => { crop(g, 1, false); fence(g, .03, .97, .97, .97); fence(g, .97, .97, .97, .03); g.box(.06, .06, .24, .24, 0, 6, plank, plankS, 3); g.gable(.06, .06, .24, .24, 6, 5, thatch, shd); },
+    g => { crop(g, 1, true); fence(g, .03, .97, .97, .97); fence(g, .97, .97, .97, .03); g.box(.08, .08, .36, .32, 0, 9, plank, plankS, 3); g.gable(.08, .08, .36, .32, 9, 8, roofB, shd); },
+    g => { crop(g, 1, true); const P = (a, b, c) => g.P(a, b, c); g.box(.08, .06, .44, .36, 0, 12, 4, shd, 3); g.gable(.08, .06, .44, .36, 12, 10, roofB, shd); g.rect(0, P(.08, .36, 0), 4, 0, 5, 7, 1); for (const y of [.42, .7]) { const glass = (x, q) => (x % 5 === 0) ? 1 : dith(3.7, x, q); g.box(.36, y, .92, y + .22, 0, 7, glass, glass, 4); g.gable(.36, y, .92, y + .22, 7, 6, glass, 4, 0, .01); } fence(g, .03, .97, .97, .97); fence(g, .97, .97, .97, .03); },
+    g => { crop(g, 1, true); fence(g, .03, .97, .97, .97); fence(g, .97, .97, .97, .03); let z = 0; for (let k = 0; k < 5; k++) { const q = .16 + k * .035; g.box(q, q, 1 - q, 1 - q, z, z + 9, x => x % 5 === 0 ? 1 : 4, x => x % 5 === 0 ? 1 : 3, 4); const n = 9 - k; for (let a = 0; a <= n; a++) { let p = g.P(q + (1 - 2 * q) * a / n, 1 - q, z + 10); g.blob(p[0], p[1], 2, 2.3); p = g.P(1 - q, q + (1 - 2 * q) * a / n, z + 10); g.blob(p[0], p[1], 2, 2.3, 0, 2.3); } z += 13; } g.box(.4, .4, .6, .6, z - 4, z + 8, 4, 2, 3); }
+  ],
+  tree: [
+    (g, v) => { const y = g.h - 8; [[-6, 1], [5, -2], [1, 4]].slice(0, 2 + (v & 1)).forEach(([x, d]) => { g.line([20 + x, y + d], [20 + x, y + d - 4], 1); g.blob(20 + x, y + d - 5, 2, 2); }); },
+    (g, v) => { const y = g.h - 7, x = 17 + v * 2; if (v & 1) g.pine(x, y, 5, 15); else { g.line([x, y], [x, y - 5], 1); g.blob(x, y - 11, 4.4, 7.4, .5); } g.shadow(x + 3, y, 4); },
+    (g, v) => { const y = g.h - 6; const T = (x, d, p) => { if (p) g.pine(x, y + d, 5, 15); else { g.line([x, y + d], [x, y + d - 5], 1); g.blob(x, y + d - 11, 4.4, 7.4, .5); } g.shadow(x + 3, y + d, 4); }; T(20, -7, v & 1); T(12, -2, v & 2); T(27, -2, !(v & 1)); if (v > 1) T(20, 3, 0); },
+    g => { const y = g.h - 6; g.shadow(22, y, 12); g.poly([[16, y], [18, y - 16], [22, y - 16], [25, y]], (a, b) => dith(3 - (a - 16) / 5, a, b)); g.blob(28, y - 21, 8, 7); g.blob(12, y - 22, 8, 8); g.blob(20, y - 33, 11, 11); g.blob(18, y - 19, 7, 5); }
+  ],
+  lake: [ () => {},
+    (g, v) => { [[14, -9], [24, -7], [19, -4], [21, -12]].forEach(([x, y], k) => { y += g.h; g.line([x - 2, y], [x + 2, y], 4); g.line([x - 1, y + 1], [x + 2, y + 1], 3); if (k < 2) { g.set(x, y - 1, 4); g.set(x, y - 2, 3); } }); },
+    g => { const y = g.h - 8; g.poly([[11, y - 1], [28, y - 1], [24, y + 3], [14, y + 3]], (a, b) => b > y ? 3 : 4); g.line([19, y - 1], [19, y - 17], 4); g.poly([[20, y - 16], [28, y - 4], [20, y - 4]], 4); g.poly([[18, y - 13], [13, y - 4], [18, y - 4]], 3); },
+    g => { const y = g.h - 8; for (let a = 0; a < 6.28; a += .08) { g.set(20 + Math.cos(a) * 9, y + Math.sin(a) * 4.5, 4); g.set(20 + Math.cos(a) * 9, y + 1 + Math.sin(a) * 4.5, 3); } g.line([19, y], [19, y - 8], 4); g.line([20, y], [20, y - 8], 3); for (let s = -1; s <= 1; s += 2) for (let k = 0; k < 16; k++) { const t = k / 15; g.set(19.5 + s * t * 8, y - 8 - Math.sin(t * 2.5) * 9 + t * 7, k % 3 ? 4 : 0); } for (let k = 0; k < 9; k++) g.set(19 + (k & 1), y - 9 - k, 4); }
+  ],
+  road: [() => {}]
 };
-const drawGen = g => {
-  g.shade(1.85, .3, 2, 1.95); g.box(.14, .14, 1.86, 1.86, 0, 6, brick(3.6), brick(2.3, 1), (x, y) => (x + 2 * y) % 16 === 0 || (x - 2 * y) % 16 === 0 ? 3 : 4); g.box(.36, .36, 1.64, 1.64, 6, 12, 4, shd, 4);
-  g.box(.62, .62, 1.38, 1.38, 12, 86, brick(3.85), brick(2.5, 1), 3);
-  const a = g.P(.62, 1.38, 12), b = g.P(1.38, 1.38, 12);
-  g.rect(0, a, 7, 0, 11, 20, (x, y) => { const r = Math.hypot(x - 5, Math.max(0, y - 14)); return r > 5.6 ? 0 : r > 4.4 || x === 5 ? 1 : 2; }); [30, 48].forEach(z => { g.win(0, a, 9, z, 7, 12); g.win(1, b, 9, z, 7, 12); }); g.win(1, b, 9, 8, 7, 12);
-  g.box(.54, .54, 1.46, 1.46, 78, 83, 4, 2, 3); g.box(.5, .5, 1.5, 1.5, 83, 116, lit, shd, 3); g.box(.44, .44, 1.56, 1.56, 116, 120, 4, 2, 3);
-  const face = (s, o) => g.rect(s, o, 3, 3, 27, 27, (x, y) => { const X = x - 13, Y = y - 13, r = Math.hypot(X, Y); return r > 13.4 ? 0 : r > 11.6 ? 1 : (r > 9 && (X === 0 || Y === 0)) ? 1 : (X === 0 && Y >= 0 && Y < 9) || (Y === 0 && X >= 0 && X < 6) || r < 1.6 ? 1 : s ? 3 : 4; });
-  face(0, g.P(.5, 1.5, 83)); face(1, g.P(1.5, 1.5, 83));
-  g.pyr(.46, .46, 1.54, 1.54, 120, 46, shingle, (x, y) => dith(1.7, x, y)); const p = g.P(1, 1, 166); g.line(p, [p[0], p[1] - 9], 1); g.blob(p[0], p[1] - 12, 4, 4);
-  [[.2, 1.7], [1.7, 1.7], [1.7, .2]].forEach(([x, y]) => { g.box(x, y, x + .1, y + .1, 6, 18, 2, 1, 1); g.box(x - .03, y - .03, x + .13, y + .13, 18, 25, 4, 3, 1); });
-};
-const drawIsland = grid => {
-  const W = 540, H = 470, ox = 270, oy = 8, g = new Px(W, H);
-  const lipAt = x => 6 + Math.abs(((x % 14) + 14) % 14 - 7) * .7 + hash(x >> 3, 5) * 3;
-  const pts = {}; const cell = (a, b) => pts[a + ',' + b] || (pts[a + ',' + b] = [(a + hash(a, b + 91)) * 21, (b + hash(a + 57, b)) * 27, hash(a + 7, b + 7)]);
-  for (let x = -256; x < 256; x++) {
-    const m = Math.abs(x + .5), t = 1 - m / 256, top = 256 - m / 2, d = 12 + Math.pow(t, .8) * 104 + (smooth(x / 26 + 40, 3) * 62 + smooth(x / 7, 9) * 20) * Math.min(1, t * 2.4), lip = lipAt(x);
-    for (let k = 0; k < d; k++) {
-      const y = Math.round(top + k); let c;
-      if (k < lip) c = k > lip - 1.3 ? 1 : x < 0 ? 4 : dith(3.4, x, y);
-      else { const px = x, py = y + (x < 0 ? -x : x) * .5, ca = Math.floor(px / 21), cb = Math.floor(py / 27); let f1 = 1e9, f2 = 1e9, id = 0; for (let a = ca - 1; a <= ca + 1; a++) for (let b = cb - 1; b <= cb + 1; b++) { const q = cell(a, b), D = Math.hypot(q[0] - px, q[1] - py); if (D < f1) { f2 = f1; f1 = D; id = q[2]; } else if (D < f2) f2 = D; }
-        c = f2 - f1 < 1.1 ? 1 : dith((x < 0 ? 3.45 : 2.5) + (id - .5) * 1.1 - k / d * 1.35 - (k < lip + 5 ? .8 : 0), x, y); }
-      g.set(ox + x, oy + y, c);
-    }
-    g.set(ox + x, oy + Math.round(top + d), 1);
-  }
-  for (let y = 0; y < 256; y++) for (let x = -256; x < 256; x++) {
-    const u = (x / 32 + y / 16) / 2, v = (y / 16 - x / 32) / 2; if (u < 0 || v < 0 || u >= 8 || v >= 8) continue;
-    const n = smooth(x / 46 + 9, y / 23 + 9); let c = n > .62 ? dith(Math.max(3.72, 4.1 - (n - .62) * 3), x, y) : 4;
-    const h = hash(x >> 2, y >> 2); if (h > .955 && (x & 3) === 1 && (y & 3) < 2) c = 2; else if (h > .955 && (x & 3) === 3 && (y & 3) === 1) c = 3;
-    if (grid) { const a = u - Math.round(u), b = v - Math.round(v); if ((Math.abs(a) < .032 || Math.abs(b) < .032) && (x & 3) < 2) c = 3; }
-    g.set(ox + x, oy + y, c);
-  }
-  g.line([ox, oy], [ox - 256, oy + 128], 1); g.line([ox, oy], [ox + 256, oy + 128], 1); g.line([ox - 256, oy + 128], [ox, oy + 256], 1); g.line([ox + 256, oy + 128], [ox, oy + 256], 1);
-  return g.canvas();
-};
-const drawCloud = (seed, w, light) => {
-  const g = new Px(w, 46), cs = []; const n = Math.round(w / 14); for (let k = 0; k <= n; k++) { const r = 9 + hash(seed, k) * 10 + Math.sin(k / n * 3.14) * 4; cs.push([r + k / n * (w - 2 * r), 38 - r * .5 - Math.sin(k / n * 3.14) * 6, r]); }
-  for (let y = 0; y < 40; y++) for (let x = 0; x < w; x++) { let e = -1; cs.forEach(c => { e = Math.max(e, 1 - Math.hypot(x - c[0], y - c[1]) / c[2]); }); if (e <= 0) continue; const f = 1 - y / 42; if (e < .09 && y < 34) g.set(x, y, light ? 2 : 4); else if (f * 1.05 + .1 > (BAY[(y & 3) * 4 + (x & 3)] + .5) / 16) g.set(x, y, 3); }
-  return g.canvas();
-};
-const drawFar = seed => { const g = new Px(64, 60); for (let x = -28; x < 28; x++) { const t = 1 - Math.abs(x) / 28, top = 24 + t * 7, d = 3 + t * 16 + hash(x >> 2, seed) * 8 * t; for (let k = 0; k < d; k++) g.set(32 + x, top + k, dith(x < 0 ? 2.6 : 1.8, x & 63, k)); for (let y = 24 - t * 7; y < top; y++) g.set(32 + x, y, 3); g.set(32 + x, top + d, 1); g.set(32 + x, 24 - t * 7, 1); } g.blob(24, 14, 5, 8, .5); g.blob(33, 12, 6, 9, .5); g.blob(41, 17, 4, 6, .5); return g.canvas(); };
+const drawRock = v => { const g = new Px(76, 72, 32), by = 66; const peak = (cx, b, w, h, sd) => { for (let y = 0; y < h; y++) { const q = y / h, L = q * w * (.92 + hash(y >> 2, sd) * .16), R = q * w * (.92 + hash(y >> 2, sd + 5) * .16), m = Math.sin(y * .45 + sd) * 1.6 + (hash(y >> 1, sd + 9) - .5) * 2; for (let x = -Math.floor(L); x <= R; x++) { const e = x <= -L + 1 || x >= R - 1; const crack = hash((x + (y >> 1)) >> 1, (y >> 2) + sd * 7); g.set(cx + x, b - h + y, e ? 1 : x < m ? (crack > .86 ? 1 : dith(4.1 - q * .7, x & 7, y)) : (crack > .7 ? 3 : dith(1.9 - q * .4, x & 7, y))); } } };
+  if (v & 1) { peak(50, by - 8, 20, 34, 3 + v); peak(26, by - 4, 24, 50, 7 + v); peak(48, by, 14, 18, 2 + v); } else { peak(24, by - 9, 19, 32, 5 + v); peak(42, by - 4, 27, 56, 1 + v); peak(20, by + 1, 13, 17, 8 + v); } return g; };
+// ---- The Generator: a floating, slowly turning gemstone ----
+const GF = 16;
+const drawGem = fr => { const g = new Px(96, 138), cx = 48, n = 8, th = fr / GF * Math.PI * 2 / n, ring = (r, y) => Array.from({ length: n }, (_, k) => { const a = th + k * Math.PI * 2 / n; return [cx + Math.cos(a) * r, y + Math.sin(a) * r * .32, Math.sin(a), a]; });
+  const crown = ring(20, 20), girdle = ring(35, 47), tip = [cx, 133], fc = (pts, a, up) => { if (Math.sin(a) < -.08) return; const li = Math.cos(a - 2.35), v = 2.75 + li * 1.45 + up; g.poly(pts, (x, y) => ((x * 2 + y) % 23 === 0 && v > 2.6) ? 4 : dith(v, x, y), 1); };
+  for (let k = 0; k < n; k++) { const j = (k + 1) % n, a = th + (k + .5) * Math.PI * 2 / n; fc([girdle[k], girdle[j], tip], a, -.25); fc([crown[k], crown[j], girdle[j], girdle[k]], a, .35); }
+  g.poly(crown, (x, y) => dith(4.2 - (x - cx + 20) / 46, x, y)); const c = ring(9, 20); g.poly(c, 4, 3); return g.canvas(); };
+const drawShard = () => { const g = new Px(9, 15); g.poly([[4, 0], [8, 5], [4, 14], [0, 5]], x => x < 4 ? 4 : 2); g.line([4, 0], [4, 14], 1); return g.canvas(); };
+// ---- Island shape ----
+const N = 88, HW = 16, HH = 8, MID = 88, GEM = { i: 55, j: 45, r: 3 };
+const coast = (u, v) => { const a = (u + v - MID) / 74, b = (u - v) / 47, e = (1 - Math.sqrt(a * a + b * b)) * 46; return e > 9 ? e : e + (smooth(u / 7 + 3, v / 7 + 8) - .5) * 11 + (smooth(u / 2.1, v / 2.1) - .5) * 2.4; };
+const LAND = new Uint8Array(N * N); for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) LAND[i * N + j] = coast(i + .5, j + .5) > 1.1 && coast(i, j) > .7 && coast(i + 1, j) > .7 && coast(i, j + 1) > .7 && coast(i + 1, j + 1) > .7 ? 1 : 0;
+const isLand = (i, j) => i >= 0 && j >= 0 && i < N && j < N && LAND[i * N + j] === 1;
+const nearGem = (i, j, s) => i + s > GEM.i - GEM.r && i <= GEM.i + GEM.r && j + s > GEM.j - GEM.r && j <= GEM.j + GEM.r;
+const OX = 850, OY = 60, GW = 1700, GH = 1420;
+const seaTile = fr => { const W = 288, H = 180, cw = 36, ch = 20, nx = W / cw, ny = H / ch, g = new Px(W, H); const M = (a, n) => ((a % n) + n) % n;
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const px = x + Math.sin(y * Math.PI * 2 / 45) * 3, py = y + Math.sin(x * Math.PI * 2 / 48) * 2.2, a0 = Math.floor(px / cw), b0 = Math.floor(py / ch); let f = [1e9, 1e9, 1e9]; for (let a = a0 - 1; a <= a0 + 1; a++) for (let b = b0 - 1; b <= b0 + 1; b++) { const A = M(a, nx), B = M(b, ny), dx = (a + .1 + hash(A, B + 40) * .8) * cw - px, dy = ((b + .1 + hash(A + 60, B) * .8) * ch - py) * 1.7, D = Math.hypot(dx, dy); if (D < f[0]) f = [D, f[0], f[1]]; else if (D < f[1]) f = [f[0], D, f[1]]; else if (D < f[2]) f[2] = D; }
+    const e = f[1] - f[0], knot = f[2] - f[0]; g.d[y * W + x] = knot < 4.6 && ((x + y + fr) & 1) ? 4 : e < 1.25 && (x + y * 2 + fr) % 3 !== 0 && hash(x >> 4, y >> 3) > .16 ? 3 + ((x + fr) & 1) : 1; }
+  return g; };
+const drawGround = () => { const g = new Px(GW, GH);
+  for (let Y = 0; Y < GH; Y++) for (let X = 0; X < GW; X++) { const x = X - OX, y = Y - OY, u = (x / HW + y / HH) / 2, v = (y / HH - x / HW) / 2; const a = (u + v - MID) / 74, b = (u - v) / 47; if (a * a + b * b > 1.75) continue; const d = coast(u, v) * 11; if (d < -20) continue; let c = 0; const B = (BAY[(Y & 3) * 4 + (X & 3)] + .5) / 16;
+    if (d < 0) { if (d > -1.6) c = 1; else if (B < .75 + d / 22) c = d > -8 ? 4 : 3; }
+    else if (d < 2) c = 1; else if (d < 11 && B > d / 11 + .25) c = 3;
+    else { c = 4; const h = hash(x >> 2, y >> 1); if (h > .972 && (x & 3) < 2) c = (x & 3) ? 3 : 2; const p = u - Math.round(u), q = v - Math.round(v); if ((Math.abs(p) < .032 || Math.abs(q) < .032) && (x & 3) === 0) c = 3; }
+    g.d[Y * GW + X] = c; }
+  // paved ring under the gemstone
+  const cx = (GEM.i - GEM.j) * HW, cy = (GEM.i + GEM.j + 1) * HH; for (let y = -58; y <= 58; y++) for (let x = -112; x <= 112; x++) { const r = Math.hypot(x / 2, y), an = Math.atan2(y, x / 2); if (r > 54) continue; let c = r > 52.6 ? 1 : r > 47 ? (Math.floor(an * 12 + 40) & 1 ? 4 : 2) : r > 45.6 ? 1 : r > 32 ? ((Math.floor(r) % 7 === 0) || Math.abs(Math.sin(an * 8)) < .06 ? 3 : 4) : r > 30.4 ? 1 : r > 25 ? 1 : r > 23.6 ? 4 : dith(1.2 + (24 - r) / 24 * 1.5, x, y); if (r > 25 && r <= 30.4 && Math.abs(Math.sin(an * 6)) > .93) c = 4; g.set(OX + cx + x, OY + cy + y, c); }
+  return g; };
+// ---- Sample city, built from the same rules a player follows ----
+const makeCity = sample => { const out = [], occ = new Uint8Array(N * N); let id = 1; const S = t => BUILDS[t] ? BUILDS[t].size : 2;
+  const free = (i, j, s) => { for (let a = 0; a < s; a++) for (let b = 0; b < s; b++) if (!isLand(i + a, j + b) || occ[(i + a) * N + j + b]) return false; return !nearGem(i, j, s); };
+  const add = (t, i, j, l) => { const s = S(t); if (!free(i, j, s)) return false; out.push({ id: id++, t, i, j, l }); for (let a = 0; a < s; a++) for (let b = 0; b < s; b++) occ[(i + a) * N + j + b] = 1; return true; };
+  for (let i = 2; i < N - 2; i += 1) for (let j = 2; j < N - 2; j += 1) { const a = i + j - MID, b = i - j; if (a < -34 && Math.abs(b + 5) < 34 + (a + 34) * .2 && smooth(i / 5, j / 5) > .42 && hash(i, j) > .55) add('rock', i, j, 0); }
+  if (sample) {
+    const RI = [22, 27, 31, 36, 40, 45, 50, 60, 65, 69], RJ = [20, 24, 29, 33, 38, 51, 55, 60, 64, 69], gem = (i, j) => nearGem(i, j, 1);
+    const town = (i, j) => { const a = (i + j - MID - 2) / 46, b = (i - j) / 33; return Math.sqrt(a * a + b * b) + (smooth(i / 6, j / 6 + 20) - .5) * .5 < .86; };
+    const lake = (i, j) => { const x = i - 38, y = j - 57; return Math.hypot(x, y * .8) + (smooth(i / 2, j / 2) - .5) * 3 < 4.2; };
+    for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) if (lake(i, j)) add('lake', i, j, hash(i, j) > .93 ? 2 : hash(i, j) > .72 ? 1 : 0);
+    for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) { const main = (i === 50 && j > 20 && j < 74) || (j === 38 && i > 16 && i < 74); if ((RI.includes(i) || RJ.includes(j)) && town(i, j) || main && coast(i, j) > 3) add('road', i, j, 0); }
+    const road = (i, j) => i >= 0 && j >= 0 && i < N && j < N && R[i * N + j]; const R = new Uint8Array(N * N); out.forEach(o => { if (o.t === 'road') R[o.i * N + o.j] = 1; });
+    const side = (i, j, s) => { for (let k = 0; k < s; k++) if (road(i + k, j - 1) || road(i + k, j + s) || road(i - 1, j + k) || road(i + s, j + k)) return true; return false; };
+    for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) { if (!town(i, j)) continue; const b = i - j, a = i + j - MID, h = hash(i + 7, j + 3); if (b < -13 && a > -14 && side(i, j, 2) && h > .35) add('workshop', i, j, h > .93 ? 3 : h > .66 ? 2 : h > .45 ? 1 : 0); else if (b > 14 && a < 8 && side(i, j, 2) && h > .3) add('farm', i, j, h > .95 ? 3 : h > .85 ? 2 : h > .45 ? 1 : 0); }
+    for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) { if (!town(i, j) || !side(i, j, 1)) continue; const h = hash(i, j), core = Math.hypot(i - 41, j - 40) + (hash(j, i) - .5) * 7; if (h < .2) add('tree', i, j, 1 + (h > .08)); else if (hash(i + 31, j) > .83) add('shop', i, j, core < 6 && h > .6 ? 3 : core < 13 ? 2 : h > .5 ? 1 : 0); else add('house', i, j, core < 5 && h > .55 ? 3 : core < 12 && h > .5 ? 2 : h > .3 ? 1 : 0); }
+    for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) if (town(i, j)) { const h = hash(i + 3, j + 11); if (h > .45) add('tree', i, j, h > .97 ? 3 : h > .75 ? 2 : 1); }
+  } else { for (let k = 0; k < 6; k++) add('road', GEM.i - 9 + k, GEM.j, 0); }
+  for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) { const n = smooth(i / 5 + 30, j / 5) + smooth(i / 2, j / 2 + 9) * .35, h = hash(i + 17, j + 5); if (n > .84 && h > .25) add('tree', i, j, h > .55 ? 2 : 1); else if (h > .955) add('tree', i, j, 1); }
+  return out; };
+const pack = a => a.map(o => [o.t, o.i, o.j, o.l].join()).join(';'), unpack = s => s.split(';').map((q, k) => { const [t, i, j, l] = q.split(','); return { id: k + 1, t, i: +i, j: +j, l: +l }; });
+const pointsOf = items => items.reduce((n, o) => n + (BUILDS[o.t] && BUILDS[o.t].solid ? o.l + 1 : 0), 0);
+const rankOf = p => { let r = 0; RANKS.forEach((q, k) => { if (p >= q.at) r = k; }); return r; };
 const ICONS = {
   coin: '...XXXXXX...|..X......X..|.X...XX...X.|X...XXXX...X|X..XX..XX..X|X..XX......X|X..XX......X|X..XX..XX..X|X...XXXX...X|.X...XX...X.|..X......X..|...XXXXXX...',
-  gear: '....XXXX....|.XX.XXXX.XX.|.XXXXXXXXXX.|..XXXXXXXX..|XXXXX..XXXXX|XXXX....XXXX|XXXX....XXXX|XXXXX..XXXXX|..XXXXXXXX..|.XXXXXXXXXX.|.XX.XXXX.XX.|....XXXX....',
   plus: '............|............|.....XX.....|.....XX.....|.....XX.....|..XXXXXXXX..|..XXXXXXXX..|.....XX.....|.....XX.....|.....XX.....|............|............',
   minus: '............|............|............|............|............|..XXXXXXXX..|..XXXXXXXX..|............|............|............|............|............',
   fit: '............|.XXXX..XXXX.|.XX......XX.|.X........X.|.X...XX...X.|....XXXX....|....XXXX....|.X...XX...X.|.X........X.|.XX......XX.|.XXXX..XXXX.|............',
   hammer: '...XXXXXX...|..XXXXXXXXX.|.XXXXXXXXXX.|..XXXXXX..X.|.....XX.....|.....XX.....|.....XX.....|.....XX.....|.....XX.....|.....XX.....|.....XX.....|.....XX.....',
-  clock: '...XXXXXX...|..X......X..|.X...X....X.|X....X.....X|X....X.....X|X....X.....X|X....XXXX..X|X..........X|X..........X|.X........X.|..X......X..|...XXXXXX...',
-  x: '............|.XX......XX.|.XXX....XXX.|..XXX..XXX..|...XXXXXX...|....XXXX....|....XXXX....|...XXXXXX...|..XXX..XXX..|.XXX....XXX.|.XX......XX.|............'
+  book: '............|.XXXX..XXXX.|X....XX....X|X.XX.XX.XX.X|X....XX....X|X.XX.XX.XX.X|X....XX....X|X.XX.XX.XX.X|X....XX....X|XXXX.XX.XXXX|....XXXX....|............',
+  x: '............|.XX......XX.|.XXX....XXX.|..XXX..XXX..|...XXXXXX...|....XXXX....|....XXXX....|...XXXXXX...|..XXX..XXX..|.XXX....XXX.|.XX......XX.|............',
+  gem: '............|...XXXXXX...|..X.X..X.X..|.X..X..X..X.|XXXXXXXXXXXX|.X..X..X..X.|..X.X..X.X..|..X..XX..X..|...X.XX.X...|....XXXX....|.....XX.....|............',
+  play: '............|..XX........|..XXXX......|..XXXXXX....|..XXXXXXXX..|..XXXXXXXXX.|..XXXXXXXXX.|..XXXXXXXX..|..XXXXXX....|..XXXX......|..XX........|............',
+  pause: '............|..XXX..XXX..|..XXX..XXX..|..XXX..XXX..|..XXX..XXX..|..XXX..XXX..|..XXX..XXX..|..XXX..XXX..|..XXX..XXX..|..XXX..XXX..|..XXX..XXX..|............'
 };
 const icPath = s => s.split('|').map((r, y) => [...r].map((c, x) => c === 'X' ? `M${x} ${y}h1v1h-1z` : '').join('')).join('');
-const HOME = { x: 0, y: 128, z: .762 };
-
 class Component extends DCLogic {
   constructor(p) {
-    super(p);
-    this.ic = {}; for (const k in ICONS) this.ic[k] = icPath(ICONS[k]);
-    this.cam = { ...HOME }; this.to = null; this.ptr = new Map(); this.fx = [];
-    let s = null; try { s = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
-    this.state = Object.assign(this.fresh(), s && s.v === 1 ? s : {}, { panel: null, mode: null, ghost: null, sel: null, toast: s ? '' : 'Tap the clock tower to start a session' });
+    super(p); this.ic = {}; for (const k in ICONS) this.ic[k] = icPath(ICONS[k]);
+    this.dpr = Math.max(2, Math.min(3.5, window.devicePixelRatio || 1)); this.cam = this.home(); this.to = null; this.ptr = new Map(); this.fx = [];
+    let s = null; try { s = JSON.parse(localStorage.getItem(KEY)); if (s) s.items = unpack(s.items); } catch (e) { s = null; }
+    this.state = Object.assign(this.fresh(true), s || {}, { panel: null, mode: null, ghost: null, sel: null, tab: 'city', sure: '', toast: s ? '' : 'Tap the gemstone to focus and earn coins' });
     this.cv = el => { if (el && el !== this.el) { this.el = el; this.ctx = el.getContext('2d'); } };
   }
-  fresh() { return { v: 1, coins: 24, mins: 0, day: this.day(), items: START.map((a, k) => ({ id: k + 1, t: a[0], i: a[1], j: a[2], l: a[3] })), run: null, fast: true, light: false, grid: true }; }
+  snap(z) { return Math.max(1, Math.min(8, Math.round(z * this.dpr))) / this.dpr; }
+  home() { return { x: 76, y: 716, z: this.snap(.8) }; }
+  fresh(sample) { return { v: 1, coins: START_COINS, mins: 0, day: this.day(), items: makeCity(sample), fast: true, plan: 1, round: 1, phase: 'focus', left: TIMERS[1].focus * 60, at: null }; }
   day() { const d = new Date(); return d.getFullYear() + '-' + d.getMonth() + '-' + d.getDate(); }
   componentDidMount() {
-    this.spr = {}; this.url = {}; this.mask = {};
-    for (const t in ART) ART[t].forEach((f, l) => { const g = new Px(64, 132); f(g); const c = g.canvas(); this.spr[t + l] = c; this.mask[t + l] = g; this.url[t + l] = c.toDataURL(); });
-    const g = new Px(128, 250, 2); drawGen(g); this.spr.gen = g.canvas(); this.mask.gen = g;
-    this.land = [drawIsland(false), drawIsland(true)]; this.far = [drawFar(3), drawFar(8)];
-    this.clouds = [0, 1].map(l => [0, 1, 2, 3].map(k => drawCloud(k + 11, 120 + k * 34, l)));
-    this.mq = matchMedia('(prefers-reduced-motion: reduce)');
-    this.last = 0; this.tick = 0; const loop = t => { this.raf = requestAnimationFrame(loop); if (t - this.last < 30) return; const dt = Math.min(100, t - this.last); this.last = t; this.draw(t, dt); if (this.state.run && t - this.tick > 200) { this.tick = t; this.forceUpdate(); } };
-    this.raf = requestAnimationFrame(loop); this.forceUpdate();
-    if (this.state.toast) this.toastT = setTimeout(() => this.setState({ toast: '' }), 7000);
+    this.spr = {}; this.url = {};
+    this.sea = [0, 1, 2].map(f => { const g = seaTile(f); return g.canvas(); });
+    this.tiles();
+    for (const t in ART) ART[t].forEach((f, l) => { const one = BUILDS[t].size === 1; for (let v = 0; v < 4; v++) { if (!one && v) { this.spr[t + l + v] = this.spr[t + l + 0]; continue; } const g = one ? new Px(40, 84) : new Px(72, 124, 32); f(g, v); this.spr[t + l + v] = { c: g.canvas(), g }; } this.url[t + l] = this.thumb(t, l); });
+    for (let v = 0; v < 4; v++) { const g = drawRock(v); this.spr['rock0' + v] = { c: g.canvas(), g }; }
+    this.gem = Array.from({ length: GF }, (_, k) => drawGem(k)); this.shard = drawShard(); this.url.gem = this.gem[2].toDataURL();
+    this.ground = drawGround().canvas(); this.world = document.createElement('canvas'); this.world.width = GW; this.world.height = GH;
+    this.mq = matchMedia('(prefers-reduced-motion: reduce)'); this.last = this.tick = 0;
+    const loop = t => { this.raf = requestAnimationFrame(loop); const busy = this.ptr.size || this.to || this.fx.length; if (t - this.last < (busy ? 15 : 60)) return; const dt = Math.min(100, t - this.last); this.last = t; this.draw(t, dt); if (this.state.at && t - this.tick > 200) { this.tick = t; if (this.left() <= 0) this.finish(); else this.forceUpdate(); } };
+    this.raf = requestAnimationFrame(loop); this.forceUpdate(); if (this.state.toast) this.toastT = setTimeout(() => this.setState({ toast: '' }), 7000);
   }
   componentWillUnmount() { cancelAnimationFrame(this.raf); clearTimeout(this.toastT); }
-  componentDidUpdate() { const { v, coins, mins, day, items, run, fast, light, grid } = this.state; try { localStorage.setItem(KEY, JSON.stringify({ v, coins, mins, day, items, run, fast, light, grid })); } catch (e) {} }
-  say(m) { clearTimeout(this.toastT); this.setState({ toast: m }); this.toastT = setTimeout(() => this.setState({ toast: '' }), 2600); }
-  secs() { const r = this.state.run; return r ? r.base + Math.max(0, Date.now() - r.at) / 1000 * (this.state.fast ? 60 : 1) : 0; }
-  // ---- Camera and touch ----
-  look(i, j, s = 1) { this.to = { x: (i - j) * 32, y: (i + j + s) * 16 + 90 / Math.max(1, this.cam.z), z: Math.max(1, this.cam.z) }; }
-  world(e) { const r = this.el.getBoundingClientRect(), k = 412 / r.width, x = (e.clientX - r.left) * k, y = (e.clientY - r.top) * k; return { x, y, wx: (x - 206) / this.cam.z + this.cam.x, wy: (y - 420) / this.cam.z + this.cam.y }; }
-  zoom(f, at) { const c = this.to || this.cam, z = Math.max(.55, Math.min(3, c.z * f)); if (at) { this.cam.x = at.wx - (at.x - 206) / z; this.cam.y = at.wy - (at.y - 420) / z; this.cam.z = z; this.to = null; this.clamp(); } else this.to = { x: c.x, y: c.y, z }; }
-  clamp() { this.cam.x = Math.max(-260, Math.min(260, this.cam.x)); this.cam.y = Math.max(-40, Math.min(360, this.cam.y)); }
-  free(i, j, id) { if (i < 0 || j < 0 || i >= N || j >= N) return false; if (i >= GEN.i && i < GEN.i + 2 && j >= GEN.j && j < GEN.j + 2) return false; return !this.state.items.some(o => o.id !== id && o.i === i && o.j === j); }
-  onDown(e) { try { e.currentTarget.setPointerCapture(e.pointerId); } catch (_) {} const p = this.world(e); this.ptr.set(e.pointerId, p); this.start = this.ptr.size === 1 ? p : null; this.to = null; }
-  onMove(e) {
-    if (!this.ptr.has(e.pointerId)) return; const a = this.ptr.get(e.pointerId), p = this.world(e);
-    if (this.ptr.size === 1) { if (this.start && Math.hypot(p.x - this.start.x, p.y - this.start.y) > 8) this.start = null; if (!this.start) { this.cam.x -= (p.x - a.x) / this.cam.z; this.cam.y -= (p.y - a.y) / this.cam.z; this.clamp(); this.ptr.set(e.pointerId, p); } }
-    else if (this.ptr.size === 2) { const o = [...this.ptr].find(q => q[0] !== e.pointerId)[1], d0 = Math.hypot(a.x - o.x, a.y - o.y), d1 = Math.hypot(p.x - o.x, p.y - o.y), mx = (p.x + o.x) / 2, my = (p.y + o.y) / 2; if (d0 > 5) this.zoom(d1 / d0, { x: mx, y: my, wx: (mx - 206) / this.cam.z + this.cam.x, wy: (my - 420) / this.cam.z + this.cam.y }); this.ptr.set(e.pointerId, p); }
+  componentDidUpdate() { const { v, coins, mins, day, items, fast, plan, round, phase, left, at } = this.state; if (this.packed !== items) { this.packed = items; this.packStr = pack(items); } const s = JSON.stringify({ v, coins, mins, day, items: this.packStr, fast, plan, round, phase, left, at }); if (s === this.saved) return; this.saved = s; try { localStorage.setItem(KEY, s); } catch (e) {} }
+  say(m) { clearTimeout(this.toastT); this.setState({ toast: m }); this.toastT = setTimeout(() => this.setState({ toast: '' }), 3200); }
+  // ---- Pomodoro timer: always worked out from the saved start time ----
+  total(ph = this.state.phase) { const p = TIMERS[this.state.plan]; return (ph === 'focus' ? p.focus : ph === 'short' ? p.rest : p.long) * 60; }
+  left() { const s = this.state; return Math.max(0, s.left - (s.at ? Math.max(0, Date.now() - s.at) / 1000 * (s.fast ? 60 : 1) : 0)); }
+  toggle() { const s = this.state; this.setState(s.at ? { at: null, left: this.left() } : { at: Date.now() }); }
+  secsOf(ph) { return this.total(ph); }
+  finish(early) {
+    const s = this.state; if (s.phase !== 'focus') { this.setState({ phase: 'focus', round: s.phase === 'long' ? 1 : s.round + 1, left: this.secsOf('focus'), at: null, panel: s.mode ? s.panel : 'gen' }); return this.say(early ? 'Break skipped' : 'Break over, ready to focus?'); }
+    const m = early ? Math.floor((this.total() - this.left()) / 60) : TIMERS[s.plan].focus, next = early ? 'focus' : s.round >= ROUNDS ? 'long' : 'short'; this.got = m; this.full = !early;
+    this.setState({ coins: s.coins + m, mins: (s.day === this.day() ? s.mins : 0) + m, day: this.day(), phase: next, left: this.secsOf(next), at: null, panel: s.mode ? s.panel : 'done', toast: s.mode ? '+' + m + ' coins from your focus session' : '' });
   }
-  onUp(e) { const s = this.start; this.ptr.delete(e.pointerId); this.start = null; if (s) this.tap(s); }
+  // ---- Building rules ----
+  occ() { if (this.occFor !== this.state.items) { this.occFor = this.state.items; const o = this.occMap = new Int32Array(N * N); this.byId = new Map(); this.state.items.forEach(q => { this.byId.set(q.id, q); const s = q.t === 'rock' ? 2 : BUILDS[q.t].size; for (let a = 0; a < s; a++) for (let b = 0; b < s; b++) o[(q.i + a) * N + q.j + b] = q.id; }); } return this.occMap; }
+  at(i, j) { return i >= 0 && j >= 0 && i < N && j < N ? this.occ()[i * N + j] : 0; }
+  ring(i, j, s) { const r = []; for (let k = 0; k < s; k++) r.push([i + k, j - 1], [i + k, j + s], [i - 1, j + k], [i + s, j + k]); return r; }
+  check(t, i, j, id = 0) {
+    const b = BUILDS[t], s = b.size; this.occ(); const inside = (x, y) => x >= i && x < i + s && y >= j && y < j + s;
+    for (let a = 0; a < s; a++) for (let c = 0; c < s; c++) { if (!isLand(i + a, j + c)) return 'That is off the island'; const o = this.at(i + a, j + c); if (o && o !== id) return 'Something is already there'; }
+    if (nearGem(i, j, s)) return 'Give the gemstone some space'; if (!b.solid) return '';
+    const solid = o => { const q = o && o !== id && this.byId.get(o); return q && q.t !== 'rock' && BUILDS[q.t].solid; }, R = this.ring(i, j, s); if (R.every(([x, y]) => solid(this.at(x, y)))) return 'A building needs one open side';
+    for (const [x, y] of R) { const o = this.at(x, y); if (!solid(o)) continue; const q = this.byId.get(o); if (this.ring(q.i, q.j, BUILDS[q.t].size).every(([c, d]) => inside(c, d) || solid(this.at(c, d)))) return 'That would box in the building next door'; }
+    return '';
+  }
+  spot(t, near) { // nearest open ground first, then any legal square
+    this.occ(); const s = BUILDS[t].size, roomy = (i, j) => { for (let a = -1; a <= s; a++) for (let b = -1; b <= s; b++) { const o = this.at(i + a, j + b); if (!isLand(i + a, j + b) || (o && this.byId.get(o).t !== t)) return false; } return true; };
+    for (const need of [true, false]) { let best = null, bd = 1e9; for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) { const d = Math.hypot(i - near.i, j - near.j); if (d < bd && !this.check(t, i, j) && (!need || roomy(i, j))) { bd = d; best = { i, j }; } } if (best) return best; } return null;
+  }
+  // ---- Camera and touch ----
+  tileAt(x, y) { return { i: Math.floor((x / HW + y / HH) / 2), j: Math.floor((y / HH - x / HW) / 2) }; }
+  look(i, j, s = 1) { const z = Math.max(this.snap(1.15), this.cam.z); this.to = { x: (i - j) * HW, y: (i + j + s) * HH + 130 / z, z }; }
+  world_(e) { const r = this.el.getBoundingClientRect(), k = 412 / r.width, x = (e.clientX - r.left) * k, y = (e.clientY - r.top) * k; return { x, y, wx: (x - 206) / this.cam.z + this.cam.x, wy: (y - 420) / this.cam.z + this.cam.y }; }
+  zoom(f, at) { const z = Math.max(.264, Math.min(8 / this.dpr, this.cam.z * f)); this.cam.x = at.wx - (at.x - 206) / z; this.cam.y = at.wy - (at.y - 420) / z; this.cam.z = z; this.to = null; this.clamp(); }
+  step(d) { const c = this.to || this.cam; this.to = { x: c.x, y: c.y, z: this.snap(c.z + d / this.dpr) }; }
+  clamp() { this.cam.x = Math.max(-780, Math.min(780, this.cam.x)); this.cam.y = Math.max(60, Math.min(1340, this.cam.y)); }
+  onDown(e) { try { e.currentTarget.setPointerCapture(e.pointerId); } catch (_) {} const p = this.world_(e); this.ptr.set(e.pointerId, p); this.start = this.ptr.size === 1 ? p : null; this.to = null; }
+  onMove(e) {
+    if (!this.ptr.has(e.pointerId)) return; const a = this.ptr.get(e.pointerId), p = this.world_(e);
+    if (this.ptr.size === 1) { if (this.start && Math.hypot(p.x - this.start.x, p.y - this.start.y) > 8) this.start = null; if (!this.start) { this.cam.x -= (p.x - a.x) / this.cam.z; this.cam.y -= (p.y - a.y) / this.cam.z; this.clamp(); this.ptr.set(e.pointerId, p); } }
+    else if (this.ptr.size === 2) { this.pinched = true; const o = [...this.ptr].find(q => q[0] !== e.pointerId)[1], d0 = Math.hypot(a.x - o.x, a.y - o.y), d1 = Math.hypot(p.x - o.x, p.y - o.y), mx = (p.x + o.x) / 2, my = (p.y + o.y) / 2; if (d0 > 5) this.zoom(d1 / d0, { x: mx, y: my, wx: (mx - 206) / this.cam.z + this.cam.x, wy: (my - 420) / this.cam.z + this.cam.y }); this.ptr.set(e.pointerId, p); }
+  }
+  onUp(e) { const s = this.start; this.ptr.delete(e.pointerId); this.start = null; if (!this.ptr.size && this.pinched) { this.pinched = false; this.to = { x: this.cam.x, y: this.cam.y, z: this.snap(this.cam.z) }; } this.tapped = s; }
+  key(o) { return o.t + o.l + (o.id & 3); }
+  pos(o) { const g = this.spr[this.key(o)].g, s = o.t === 'rock' ? 2 : BUILDS[o.t].size; return [(o.i - o.j) * HW - g.w / 2, (o.i + o.j + 2 * s) * HH + 1 - g.h]; }
   hit(p) {
-    const all = this.sorted(); for (let k = all.length - 1; k >= 0; k--) { const o = all[k], m = this.mask[o.key], x = Math.floor(p.wx - ((o.i - o.j) * 32 - m.w / 2)), y = Math.floor(p.wy - ((o.i + o.j) * 16 + 32 * m.s - m.h + 1)); for (let a = -3; a <= 3; a += 3) for (let b = -3; b <= 3; b += 3) if (m.get(x + a, y + b)) return o; } return null;
+    const gx = (GEM.i - GEM.j) * HW, gy = (GEM.i + GEM.j + 1) * HH; if (Math.abs(p.wx - gx) < 50 && p.wy > gy - 164 && p.wy < gy + 34) return 'gem';
+    const L = this.sorted; for (let k = L.length - 1; k >= 0; k--) { const o = L[k]; if (o.t === 'lake' || o.t === 'road') continue; const [x, y] = this.pos(o), g = this.spr[this.key(o)].g, X = Math.floor(p.wx - x), Y = Math.floor(p.wy - y); if (X < 0 || Y < 0 || X >= g.w || Y >= g.h) continue; if (g.get(X, Y) || g.get(X + 1, Y + 1) || g.get(X - 1, Y - 1)) return o; }
+    const q = this.tileAt(p.wx, p.wy); return this.byId.get(this.at(q.i, q.j)) || null;
   }
   tap(p) {
-    const i = Math.floor((p.wx / 32 + p.wy / 16) / 2), j = Math.floor((p.wy / 16 - p.wx / 32) / 2);
-    if (this.state.mode) { if (i >= 0 && j >= 0 && i < N && j < N) this.setState({ ghost: { i, j } }); return; }
-    const o = this.hit(p); if (!o) return; if (o.key === 'gen') this.openGen(); else { this.look(o.i, o.j); this.setState({ panel: 'item', sel: o.id }); }
+    const s = this.state; if (s.mode) { const q = this.tileAt(p.wx, p.wy); if (s.mode.size === 2) { q.i--; q.j--; q.i += 0; } if (q.i >= -1 && q.j >= -1 && q.i < N && q.j < N) this.setState({ ghost: q }); return; }
+    const o = this.hit(p); if (o === 'gem') return this.openGen(); if (!o) return; if (o.t === 'rock') return this.say('Mountains are part of the island'); this.look(o.i, o.j, BUILDS[o.t].size); this.setState({ panel: 'item', sel: o.id, toast: '' });
   }
-  openGen() { this.look(GEN.i, GEN.j, 0); this.setState({ panel: 'gen', toast: '' }); }
-  sorted() { const { items, mode } = this.state; const a = items.filter(o => !(mode && mode.id === o.id)).map(o => ({ ...o, key: o.t + o.l, d: o.i + o.j })); a.push({ key: 'gen', i: GEN.i, j: GEN.j, d: GEN.i + GEN.j + 1 }); return a.sort((a, b) => a.d - b.d); }
-  puff(i, j) { this.fx.push({ k: 'puff', x: (i - j) * 32, y: (i + j + 1) * 16, t: 0, id: i + ',' + j }); }
+  openGen() { this.look(GEM.i, GEM.j, -9); this.setState({ panel: 'gen', toast: '', sel: null }); }
+  grow(items, extra) { const a = rankOf(pointsOf(this.state.items)), b = rankOf(pointsOf(items)); this.setState({ items, ...extra }); if (b > a) this.say('Your city is now a ' + RANKS[b].name + '!'); }
+  puff(i, j, s) { this.fx.push({ x: (i - j) * HW, y: (i + j + s) * HH, r: s, t: 0 }); }
   // ---- Drawing ----
+  tiles() { // roads and lakes join up with their neighbours: 16 shapes each
+    this.road = []; this.shore = []; this.hole = []; for (let m = 0; m < 16; m++) { const r = new Px(32, 16), a = new Px(32, 16), h = new Px(32, 16);
+      for (let y = 0; y < 16; y++) for (let x = -16; x < 16; x++) { const u = ((x + .5) / 16 + (y + .5) / 8) / 2, v = ((y + .5) / 8 - (x + .5) / 16) / 2; if (u < 0 || v < 0 || u >= 1 || v >= 1) continue; const X = x + 16, D = [m & 1 ? 9 : u, m & 2 ? 9 : 1 - u, m & 4 ? 9 : v, m & 8 ? 9 : 1 - v];
+        let e = Math.min(...D); if (e > 1) e = 9; const cu = Math.min(u, 1 - u), cv = Math.min(v, 1 - v); if (e > .2 && cu < .2 && cv < .2) e = Math.max(cu, cv); let c = e < .09 ? 1 : e < .2 ? 4 : 1; if (e > .3 && ((m === 3 && Math.abs(v - .5) < .045 && ((u * 4) | 0) & 1) || (m === 12 && Math.abs(u - .5) < .045 && ((v * 4) | 0) & 1))) c = 3; r.d[y * 32 + X] = c;
+        let s = Math.min(D[0] - .1 - .05 * Math.sin(v * 12.566), D[1] - .1 - .05 * Math.sin(v * 12.566 + 2), D[2] - .1 - .05 * Math.sin(u * 12.566), D[3] - .1 - .05 * Math.sin(u * 12.566 + 2)); const co = (p, q) => { if (p < .45 && q < .45) s = Math.min(s, .38 - Math.hypot(.45 - p, .45 - q)); }; co(D[0], D[2]); co(D[0], D[3]); co(D[1], D[2]); co(D[1], D[3]); if (s > .05) h.d[y * 32 + X] = 1; else a.d[y * 32 + X] = s > -.01 ? 1 : s > -.13 && ((X + y) & 1) ? 3 : 0; }
+      this.road.push(r.canvas()); this.shore.push(a.canvas()); this.hole.push(h.canvas()); }
+  }
+  thumb(t, l) { const s = this.spr[t + l + 0]; if (t !== 'lake' && t !== 'road') return s.c.toDataURL(); const c = document.createElement('canvas'); c.width = 40; c.height = 84; const x = c.getContext('2d'); if (t === 'road') x.drawImage(this.road[3], 4, 67); else { x.drawImage(this.hole[0], 4, 67); x.globalCompositeOperation = 'source-in'; x.drawImage(this.sea[0], 0, -20); x.globalCompositeOperation = 'source-over'; x.drawImage(this.shore[0], 4, 67); x.drawImage(s.c, 0, 0); } return c.toDataURL(); }
+  bake() {
+    const s = this.state, k = s.mode ? 'm' + s.mode.t + (s.mode.id || 0) : ''; if (this.bakedItems === s.items && this.bakedMode === k) return; this.bakedItems = s.items; this.bakedMode = k; this.occ();
+    const c = this.world.getContext('2d'); c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.clearRect(0, 0, GW, GH); c.drawImage(this.ground, 0, 0); c.translate(OX, OY); const hide = s.mode && s.mode.id, L = this.sorted = s.items.map(o => ({ ...o, d: o.i + o.j + (o.t === 'rock' || BUILDS[o.t].size === 2 ? 1 : 0) })).sort((a, b) => a.d - b.d);
+    const mask = (o, t) => [[-1, 0], [1, 0], [0, -1], [0, 1]].reduce((m, [a, b], n) => { const q = this.byId.get(this.at(o.i + a, o.j + b)); return q && q.t === t && q.id !== hide ? m | 1 << n : m; }, 0);
+    L.forEach(o => { if (o.id === hide || (o.t !== 'lake' && o.t !== 'road')) return; const x = (o.i - o.j) * HW - 16, y = (o.i + o.j) * HH, m = mask(o, o.t); if (o.t === 'road') c.drawImage(this.road[m], x, y); else { c.globalCompositeOperation = 'destination-out'; c.drawImage(this.hole[m], x, y); c.globalCompositeOperation = 'source-over'; c.drawImage(this.shore[m], x, y); } });
+    if (s.mode) { c.fillStyle = 'rgba(58,58,58,.42)'; for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) { if (!isLand(i, j)) continue; const o = this.at(i, j), bad = s.mode.size === 1 ? this.check(s.mode.t, i, j, hide || 0) : (o && o !== hide) || nearGem(i, j, 1); if (bad) this.dia(c, i, j, 1, true); } c.globalAlpha = .55; }
+    L.forEach(o => { if (o.id === hide || o.t === 'road') return; const [x, y] = this.pos(o); c.drawImage(this.spr[this.key(o)].c, x, y); }); c.globalAlpha = 1;
+  }
+  dia(c, i, j, s, fill) { const x = (i - j) * HW, y = (i + j) * HH; c.beginPath(); c.moveTo(x, y); c.lineTo(x + HW * s, y + HH * s); c.lineTo(x, y + 2 * HH * s); c.lineTo(x - HW * s, y + HH * s); c.closePath(); fill ? c.fill() : c.stroke(); }
   draw(t, dt) {
-    const c = this.ctx, el = this.el; if (!c || !this.spr) return; const s = this.state, still = this.mq.matches, dpr = Math.max(2, Math.min(3, window.devicePixelRatio || 1)), W = Math.round(412 * dpr), H = Math.round(915 * dpr); if (el.width !== W) { el.width = W; el.height = H; }
-    if (this.to) { const k = still ? 1 : 1 - Math.pow(.004, dt / 420), a = this.cam, b = this.to; a.x += (b.x - a.x) * k; a.y += (b.y - a.y) * k; a.z += (b.z - a.z) * k; if (Math.abs(a.x - b.x) + Math.abs(a.y - b.y) < .5 && Math.abs(a.z - b.z) < .005) { Object.assign(a, b); this.to = null; } }
-    const cam = this.cam, now = still ? 0 : t; c.setTransform(dpr, 0, 0, dpr, 0, 0); c.imageSmoothingEnabled = false; c.fillStyle = s.light ? PAL[4] : PAL[2]; c.fillRect(0, 0, 412, 915);
-    c.fillStyle = PAL[3]; for (let k = 0; k < 70; k++) { const x = hash(k, 1) * 412 - cam.x * .05, y = hash(k, 2) * 915 - cam.y * .05; c.fillRect(Math.round(x), Math.round(y), k % 5 ? 2 : 4, 2); }
-    const cl = this.clouds[s.light ? 1 : 0]; [[0, 128, .010, 1.1], [1, 205, .006, 1], [2, 640, .008, 1.3], [3, 742, .012, 1.3], [1, 560, .007, .9], [0, 830, .005, 1.4]].forEach(([k, y, v, z], n) => { const im = cl[k], w = im.width * z, x = ((n * 173 + now * v - cam.x * .12) % (412 + w) + 412 + w) % (412 + w) - w; c.drawImage(im, Math.round(x), Math.round(y - cam.y * .12 + 20), w, im.height * z); });
-    c.drawImage(this.far[0], Math.round(34 - cam.x * .2), Math.round(196 - cam.y * .2), 77, 72); c.drawImage(this.far[1], Math.round(322 - cam.x * .25), Math.round(236 - cam.y * .25), 64, 60);
-    c.setTransform(dpr * cam.z, 0, 0, dpr * cam.z, Math.round(dpr * (206 - cam.x * cam.z)), Math.round(dpr * (420 - cam.y * cam.z)));
-    c.drawImage(this.land[s.grid || s.mode ? 1 : 0], -270, -8);
-    const dia = (i, j, fill, line, w = 1) => { const x = (i - j) * 32, y = (i + j) * 16; c.beginPath(); c.moveTo(x, y + 1); c.lineTo(x + 31, y + 16); c.lineTo(x, y + 31); c.lineTo(x - 31, y + 16); c.closePath(); if (fill) { c.fillStyle = fill; c.fill(); } if (line) { c.strokeStyle = line; c.lineWidth = w; c.stroke(); } };
-    if (s.mode) for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) if (!this.free(i, j, s.mode.id)) dia(i, j, 'rgba(42,42,42,.28)');
-    const sel = s.panel === 'item' && s.items.find(o => o.id === s.sel); if (sel) dia(sel.i, sel.j, null, PAL[1], 3);
-    const list = this.sorted(); if (s.mode && s.ghost) { const g = s.ghost; list.push({ ghost: 1, key: s.mode.t + s.mode.l, i: g.i, j: g.j, d: g.i + g.j + .1 }); list.sort((a, b) => a.d - b.d); }
-    list.forEach(o => {
-      const im = this.spr[o.key], m = this.mask[o.key], x = (o.i - o.j) * 32, y = (o.i + o.j) * 16 + 32 * m.s; let sy = 1, sx = 1;
-      if (o.ghost) { const ok = this.free(o.i, o.j, s.mode.id); dia(o.i, o.j, ok ? 'rgba(222,222,222,.9)' : 'rgba(42,42,42,.75)', PAL[1], 3); c.globalAlpha = ok ? .8 + (still ? 0 : Math.sin(t / 200) * .15) : .4; }
-      else if (s.mode && o.key !== 'gen') c.globalAlpha = s.ghost && o.d > s.ghost.i + s.ghost.j ? .35 : .75;
-      const f = this.fx.find(q => q.k === 'puff' && q.id === o.i + ',' + o.j); if (f && !still) { const q = Math.min(1, f.t / 420), e = 1 + Math.sin(q * 9) * (1 - q) * .28; sy = e; sx = 2 - e; }
-      const w = im.width * sx, h = im.height * sy; c.drawImage(im, x - w / 2, y + 1 - h, w, h); c.globalAlpha = 1;
-      if (!still && !o.ghost) { const smoke = (dx, dy, n, r) => { for (let k = 0; k < n; k++) { const q = ((t / 2600 + k / n + o.i * .3) % 1); c.fillStyle = q < .5 ? PAL[4] : PAL[3]; c.globalAlpha = 1 - q; const z = Math.round(2 + q * r); c.fillRect(Math.round(x + dx + Math.sin(q * 5 + o.i) * 3 + q * 7), Math.round(y - dy - q * 26), z, z); } c.globalAlpha = 1; }; if (o.key === 'cottage1') smoke(-1, 56, 3, 3); if (o.key === 'cottage2') smoke(-1, 76, 3, 3); if (o.key === 'workshop2') smoke(-1, 122, 5, 6);
-        if (o.key === 'gen' && s.run) for (let k = 0; k < 8; k++) { const q = (t / 1900 + k / 8) % 1, a = k * 2.4; c.fillStyle = k % 2 ? PAL[4] : PAL[3]; c.globalAlpha = 1 - q; c.fillRect(Math.round(Math.cos(a) * (8 + q * 26)), Math.round(y - 204 - q * 34 + Math.sin(a) * 6), 3, 3); } c.globalAlpha = 1; }
-    });
-    this.fx = this.fx.filter(f => { f.t += dt; const q = f.t / 600; if (q >= 1) return false; if (!still) for (let k = 0; k < 12; k++) { const a = k / 12 * 6.28, r = 12 + q * 30, z = Math.round(7 * (1 - q)) + 1; c.fillStyle = k % 2 ? PAL[4] : PAL[3]; c.strokeStyle = PAL[1]; c.lineWidth = 1; const X = Math.round(f.x + Math.cos(a) * r), Y = Math.round(f.y + Math.sin(a) * r * .5 - q * 10); c.fillRect(X, Y, z, z); c.strokeRect(X - .5, Y - .5, z + 1, z + 1); } return true; });
+    const c = this.ctx, el = this.el; if (!c || !this.world) return; const s = this.state, still = this.mq.matches, D = this.dpr, W = Math.round(412 * D), H = Math.round(915 * D); if (el.width !== W) { el.width = W; el.height = H; }
+    if (this.to) { const k = still ? 1 : 1 - Math.pow(.004, dt / 420), a = this.cam, b = this.to; a.x += (b.x - a.x) * k; a.y += (b.y - a.y) * k; a.z += (b.z - a.z) * k; if (Math.abs(a.x - b.x) + Math.abs(a.y - b.y) < .5 && Math.abs(a.z - b.z) < .004) { Object.assign(a, b); this.to = null; } }
+    this.bake(); const cam = this.cam, z = D * cam.z, T = still ? 0 : t; c.setTransform(z, 0, 0, z, Math.round(D * (206 - cam.x * cam.z)), Math.round(D * (420 - cam.y * cam.z))); c.imageSmoothingEnabled = z < .95;
+    c.fillStyle = c.createPattern(this.sea[Math.floor(T / 700) % 3], 'repeat'); c.fillRect(cam.x - 210 / cam.z, cam.y - 424 / cam.z, 420 / cam.z, 924 / cam.z); c.drawImage(this.world, -OX, -OY);
+    const sel = s.panel === 'item' && this.byId.get(s.sel); if (sel) { c.strokeStyle = PAL[1]; c.lineWidth = 2; this.dia(c, sel.i, sel.j, BUILDS[sel.t].size); if (sel.t !== 'road') { const [x, y] = this.pos(sel); c.drawImage(this.spr[this.key(sel)].c, x, y); } }
+    this.drawGenerator(c, T, !!s.at && s.phase === 'focus');
+    if (!still && !s.mode) this.sorted.forEach(o => { if (o.t !== 'workshop' || o.l !== 2) return; const x = (o.i - o.j) * HW, y = (o.i + o.j + 4) * HH; if (Math.abs(x - cam.x) > 260 / cam.z || Math.abs(y - cam.y) > 560 / cam.z) return; for (let k = 0; k < 8; k++) { const q = (t / 3200 + (k >> 1) / 4 + o.i * .3) % 1, b = k & 1, r = Math.round(2 + q * 4); c.globalAlpha = 1 - q; c.fillStyle = k & 2 ? PAL[3] : PAL[4]; c.strokeStyle = PAL[2]; c.lineWidth = .5; const X = Math.round(x + (b ? 11 : -1) + q * 9), Y = Math.round(y - (b ? 86 : 100) - q * 22); c.fillRect(X, Y, r, r); c.strokeRect(X, Y, r, r); } c.globalAlpha = 1; });
+    if (s.mode && s.ghost) { const g = s.ghost, m = s.mode, ok = !this.check(m.t, g.i, g.j, m.id || 0); c.fillStyle = ok ? PAL[4] : 'rgba(58,58,58,.8)'; this.dia(c, g.i, g.j, m.size, true); c.strokeStyle = PAL[1]; c.lineWidth = 2; this.dia(c, g.i, g.j, m.size); c.globalAlpha = ok ? 1 : .55; const o = { t: m.t, l: m.l, id: m.id || 0, i: g.i, j: g.j }, [x, y] = this.pos(o); if (m.t === 'road') c.drawImage(this.road[0], (g.i - g.j) * HW - 16, (g.i + g.j) * HH); else if (m.t === 'lake') { c.save(); this.dia(c, g.i, g.j, .9, true); c.clip(); c.drawImage(this.sea[0], (g.i - g.j) * HW - 60, (g.i + g.j) * HH - 40); c.restore(); } c.drawImage(this.spr[this.key(o)].c, x, y); c.globalAlpha = 1; const ax = (g.i - g.j) * HW, ay = Math.min(y + 40, (g.i + g.j) * HH - 26) + Math.round(Math.sin(T / 160) * 2); for (let k = 0; k < 7; k++) { c.fillStyle = PAL[1]; c.fillRect(ax - 8 + k, ay - 8 + k, 17 - 2 * k, 3); } for (let k = 0; k < 5; k++) { c.fillStyle = PAL[4]; c.fillRect(ax - 5 + k, ay - 6 + k, 11 - 2 * k, 1); } }
+    this.fx = this.fx.filter(f => { f.t += dt; const q = f.t / 600; if (q >= 1 || still) return false; for (let k = 0; k < 12; k++) { const a = k / 12 * 6.28, r = (8 + q * 18) * f.r, w = Math.round(5 * (1 - q)) + 1, X = Math.round(f.x + Math.cos(a) * r), Y = Math.round(f.y + Math.sin(a) * r * .5 - q * 8); c.fillStyle = PAL[1]; c.fillRect(X - 1, Y - 1, w + 2, w + 2); c.fillStyle = k % 2 ? PAL[4] : PAL[3]; c.fillRect(X, Y, w, w); } return true; });
+  }
+  drawGenerator(c, t, on) {
+    const x = (GEM.i - GEM.j) * HW, y = (GEM.i + GEM.j + 1) * HH, sp = on ? 2.2 : 1, bob = Math.round(Math.sin(t / 900) * 4), top = y - 158 + bob, mid = top + 62;
+    const orbit = front => { for (let k = 0; k < 72; k++) { const a = k / 72 * 6.283 + t / 5200 * sp, q = Math.sin(a); if ((q > 0) !== front || k % 4 === 3) continue; c.fillStyle = front ? PAL[1] : PAL[3]; c.fillRect(Math.round(x + Math.cos(a) * 56), Math.round(mid + q * 15), 2, 2); } for (let k = 0; k < 5; k++) { const a = k / 5 * 6.283 + t / 2600 * sp, q = Math.sin(a); if ((q > 0) === front) c.drawImage(this.shard, Math.round(x + Math.cos(a) * 64 - 4), Math.round(mid - 8 + q * 20 + Math.sin(t / 700 + k) * 2)); } };
+    c.fillStyle = PAL[4]; for (let k = 0; k < (on ? 22 : 9); k++) { const q = (t / (on ? 1300 : 3000) + hash(k, 4)) % 1, a = hash(k, 7) * 6.283, r = 20 * (1 - q * .7); c.fillStyle = k & 1 ? PAL[4] : PAL[2]; c.fillRect(Math.round(x + Math.cos(a) * r), Math.round(y + Math.sin(a) * r * .45 - q * 34), 2, 2); }
+    orbit(false); c.drawImage(this.gem[Math.floor(t / 150 * sp) % GF], x - 48, top); orbit(true);
+    for (let k = 0; k < 3; k++) { const q = (t / 1700 + k / 3) % 1, w = Math.sin(q * 3.14); if (w < .35) continue; const X = Math.round(x + [-40, 33, 13][k]), Y = Math.round(top + [10, 22, 80][k]), r = w > .75 ? 3 : 2; c.fillStyle = PAL[1]; c.fillRect(X - r - 1, Y - 1, 2 * r + 3, 3); c.fillRect(X - 1, Y - r - 1, 3, 2 * r + 3); c.fillStyle = PAL[4]; c.fillRect(X - r, Y, 2 * r + 1, 1); c.fillRect(X, Y - r, 1, 2 * r + 1); }
   }
   // ---- Values for the screens ----
   renderVals() {
-    const s = this.state, set = o => this.setState(o), url = this.url || {}, sec = this.secs(), run = !!s.run, got = Math.floor(sec / 60);
-    const pad = n => String(n).padStart(2, '0'), h = Math.floor(sec / 3600), clock = (h ? h + ':' : '') + pad(Math.floor(sec / 60) % 60) + ':' + pad(Math.floor(sec % 60));
-    const mins = (s.day === this.day() ? s.mins : 0) + got, hm = m => m >= 60 ? Math.floor(m / 60) + 'h ' + m % 60 + 'm' : m + 'm', plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
-    const it = s.items.find(o => o.id === s.sel), def = it && SEEDS[it.t], next = it && it.l < 2 ? def.cost[it.l + 1] : null, short = next != null && next > s.coins;
-    const m = s.mode, gh = s.ghost, ok = m && gh && this.free(gh.i, gh.j, m.id), P = s.panel;
-    const spot = () => { let best = null, bd = 99; for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) if (this.free(i, j)) { const d = Math.hypot(i - 4.5, j - 5); if (d < bd) { bd = d; best = { i, j }; } } return best; };
-    const titles = { gen: ['Clock tower', 'This island’s Generator'], done: [this.lastGot ? 'Session complete' : 'Session stopped', this.lastGot ? plural(this.lastGot, 'minute') + ' of focus' : 'Under a minute, so no coins this time'], build: ['Choose a seed', 'Each one grows through three stages'], item: [it ? def.stages[it.l] : '', it ? 'Stage ' + (it.l + 1) + ' of 3' : ''], settings: ['Settings', 'For trying out this schematic'] };
+    const s = this.state, set = o => this.setState(o), url = this.url || {}, P = s.panel, m = s.mode, gh = s.ghost, many = (n, w) => n + ' ' + w + (n === 1 ? '' : 's'), pad = n => String(n).padStart(2, '0');
+    if (this.ptsFor !== s.items) { this.ptsFor = s.items; this.pts = pointsOf(s.items); } const pts = this.pts, rk = rankOf(pts), R = RANKS[rk], Q = RANKS[rk + 1], rankPct = Q ? Math.round((pts - R.at) / (Q.at - R.at) * 100) : 100;
+    const left = this.left(), sec = Math.ceil(left), tot = this.total(), pct = Math.min(100, (1 - left / tot) * 100), clock = pad(Math.floor(sec / 60)) + ':' + pad(sec % 60), focus = s.phase === 'focus', run = !!s.at, plan = TIMERS[s.plan], started = run || left < tot, phaseName = focus ? 'Focus' : s.phase === 'short' ? 'Short break' : 'Long break', earned = Math.floor((tot - left) / 60);
+    const it = P === 'item' && this.byId && this.byId.get(s.sel) || s.items.find(o => o.id === s.sel), def = it && BUILDS[it.t], nx = it && it.l + 1 < def.stages.length ? it.l + 1 : 0, cost = nx ? def.cost[nx] : 0, lock = nx ? STAGE_RANK[nx] > rk : false, short = nx && !lock && cost > s.coins;
+    const why = m && gh && this.world ? this.check(m.t, gh.i, gh.j, m.id || 0) : '', poor = m && !m.id && m.cost > s.coins, bad = !!why || poor;
+    const mins = s.day === this.day() ? s.mins : 0, today = mins >= 60 ? Math.floor(mins / 60) + 'h ' + mins % 60 + 'm' : mins + 'm';
+    const titles = { gen: ['The gemstone', 'Focus to charge it and earn coins'], done: [this.full ? 'Focus complete' : 'Session ended early', many(this.got || 0, 'minute') + ' of focus, ' + today + ' today'], build: ['Build', 'You are a ' + R.name], item: [it ? def.stages[it.l] : '', it ? (def.stages.length > 1 ? def.name + ', stage ' + (it.l + 1) + ' of ' + def.stages.length : def.note) : ''], guide: ['Game guide', ''] };
+    const again = (k, f) => () => { if (s.sure !== k) return set({ sure: k }); this.to = this.home(); f(); };
+    const T = s.tab, seg = on => on ? 'ink' : 'px';
     return {
-      cv: this.cv, down: e => this.onDown(e), move: e => this.onMove(e), up: e => this.onUp(e), cancel: e => { this.ptr.delete(e.pointerId); this.start = null; }, wheel: e => this.zoom(e.deltaY < 0 ? 1.12 : .89, this.world(e)),
-      ic: this.ic, coins: s.coins, today: hm(mins), toast: s.toast, showToast: !!s.toast && P !== 'done', isHome: !P && !m, hasPanel: !!P, isPlacing: !!m,
-      zoomIn: () => this.zoom(1.4), zoomOut: () => this.zoom(1 / 1.4), recentre: () => { this.to = { ...HOME }; },
-      openSettings: () => set({ panel: 'settings', mode: null, ghost: null }), openBuild: () => set({ panel: 'build', toast: '' }), openGen: () => this.openGen(), close: () => set({ panel: null, sel: null }),
-      mainLabel: run ? clock : 'Start session', mainSub: run ? plural(got, 'coin') + ' so far' : '1 coin per minute',
-      panelTitle: P ? titles[P][0] : '', panelSub: P ? titles[P][1] : '',
-      isGen: P === 'gen', isDone: P === 'done', isBuild: P === 'build', isItem: P === 'item', isSettings: P === 'settings',
-      clock, running: run, startLabel: run ? 'Stop and collect' : 'Start session', genLine: run ? plural(got, 'coin') + ' earned so far' : 'You earn 1 coin for every full minute',
-      bar: Array.from({ length: 20 }, (_, k) => ({ c: run && (sec % 60) / 3 > k ? '#dedede' : '#5a5a5a' })), fast: s.fast, fastBg: s.fast ? '#2a2a2a' : 'transparent',
-      startStop: () => { if (!run) set({ run: { at: Date.now(), base: 0 } }); else { const g = Math.floor(this.secs() / 60); this.lastGot = g; set({ run: null, coins: s.coins + g, mins: (s.day === this.day() ? s.mins : 0) + g, day: this.day(), panel: 'done' }); } },
-      toggleFast: () => set({ fast: !s.fast, run: run ? { at: Date.now(), base: this.secs() } : null }), earned: '+' + (this.lastGot || 0),
-      seeds: Object.keys(SEEDS).map(t => { const d = SEEDS[t], can = s.coins >= d.cost[0]; return { name: d.name, cost: d.cost[0], img: url[t + '0'], note: can ? 'Tap to place' : 'Need ' + (d.cost[0] - s.coins) + ' more', aria: d.name + ', ' + d.cost[0] + ' coins', pick: () => { if (!can) return this.say('Run a session to earn more coins'); const g = spot(); if (!g) return this.say('The island is full'); this.look(g.i, g.j); set({ panel: null, mode: { t, l: 0, cost: d.cost[0] }, ghost: g }); } }; }),
-      stages: it ? def.stages.map((n, l) => ({ name: n, img: url[it.t + l], tag: l < it.l ? 'Built' : l === it.l ? 'Now' : def.cost[l] + ' coins', bg: l === it.l ? '#c0c0c0' : 'transparent', op: l <= it.l ? 1 : l === it.l + 1 ? .75 : .4 })) : [],
-      upLabel: next == null ? 'Fully grown' : short ? 'Need ' + plural(next - s.coins, 'more coin') : 'Upgrade for ' + next, upCls: next == null || short ? 'off' : 'ink', upOff: next == null || short, upShort: short,
-      upgrade: () => { if (next == null || short) return; this.puff(it.i, it.j); set({ coins: s.coins - next, items: s.items.map(o => o.id === it.id ? { ...o, l: o.l + 1 } : o) }); },
-      startMove: () => set({ panel: null, mode: { t: it.t, l: it.l, id: it.id }, ghost: { i: it.i, j: it.j } }),
-      placeTitle: m ? (m.id ? 'Move ' + SEEDS[m.t].stages[m.l].toLowerCase() : 'Place ' + SEEDS[m.t].stages[0].toLowerCase()) : '', placeHint: ok ? 'Tap any light square to choose a spot' : 'That square is taken, try a light one', placeCls: ok ? 'ink' : 'off', placeBad: !ok, placeCta: m ? (m.id ? 'Move here' : 'Place for ' + m.cost) : '',
-      cancelPlace: () => set({ mode: null, ghost: null }),
-      confirmPlace: () => { if (!ok) return; this.puff(gh.i, gh.j); if (m.id) set({ items: s.items.map(o => o.id === m.id ? { ...o, i: gh.i, j: gh.j } : o), mode: null, ghost: null }); else set({ coins: s.coins - m.cost, items: [...s.items, { id: Math.max(0, ...s.items.map(o => o.id)) + 1, t: m.t, i: gh.i, j: gh.j, l: 0 }], mode: null, ghost: null }); },
-      options: [{ name: 'Sky', val: s.light ? 'Light grey' : 'Dark grey', act: () => set({ light: !s.light }) }, { name: 'Grid lines', val: s.grid ? 'On' : 'Off', act: () => set({ grid: !s.grid }) }, { name: 'Start this demo again', val: 'Reset', act: () => { this.to = { ...HOME }; this.setState({ ...this.fresh(), panel: null, mode: null, ghost: null, sel: null }); } }]
+      cv: this.cv, down: e => this.onDown(e), move: e => this.onMove(e), up: e => this.onUp(e), click: () => { const p = this.tapped; this.tapped = null; if (p) this.tap(p); }, cancel: e => { this.ptr.delete(e.pointerId); this.start = null; }, wheel: e => this.zoom(e.deltaY < 0 ? 1.12 : .89, this.world_(e)),
+      ic: this.ic, gemImg: url.gem, coinDigits: String(s.coins).padStart(4, '0').split('').map(c => ({ c })), clockDigits: clock.split('').map(c => ({ c, bg: c === ':' ? 'transparent' : '#3a3a3a', fg: c === ':' ? '#3a3a3a' : '#dcdcdc', w: c === ':' ? '8px' : '19px' })),
+      rankName: R.name, rankNo: 'Level ' + (rk + 1), rankBar: rankPct + '%', rankLine: Q ? pts + ' of ' + Q.at + ' points to ' + Q.name : pts + ' points, the top level', toast: s.toast, showToast: !!s.toast && P !== 'done', isHome: !P && !m, hasPanel: !!P, isPlacing: !!m, showBottom: !P && !m,
+      zoomIn: () => this.step(1), zoomOut: () => this.step(-1), fit: () => { const f = { x: 0, y: 740, z: .264 }; this.to = Math.abs(this.cam.z - f.z) < .01 ? this.home() : f; },
+      openBuild: () => set({ panel: 'build', toast: '', sel: null }), openGuide: () => set({ panel: 'guide', toast: '', sel: null, sure: '' }), openCity: () => set({ panel: 'guide', tab: 'city', toast: '', sel: null }), openGen: () => this.openGen(), close: () => set({ panel: null, sel: null, sure: '' }),
+      panelTitle: P ? titles[P][0] : '', panelSub: P ? titles[P][1] : '', isGen: P === 'gen', isDone: P === 'done', isBuild: P === 'build', isItem: P === 'item' && !!it, isGuide: P === 'guide', sheetTop: P === 'guide' ? '112px' : 'auto',
+      // timer
+      phaseName, clock, timerPct: pct + '%', gemClip: 'inset(' + (focus ? 100 - pct : pct) + '% 0 0 0)', roundLine: focus ? 'Round ' + s.round + ' of ' + ROUNDS : 'Rest your eyes', pips: Array.from({ length: ROUNDS }, (_, k) => ({ bg: k + 1 < s.round || (!focus && k + 1 === s.round) ? '#dcdcdc' : 'transparent' })),
+      toggle: () => this.toggle(), playIcon: run ? this.ic.pause : this.ic.play, playLabel: run ? 'Pause' : 'Start', bigLabel: run ? 'Pause' : started ? 'Carry on' : focus ? 'Start focus' : 'Start break', earnLine: focus ? (run || started ? many(earned, 'coin') + ' charged so far' : many(plan.focus, 'coin') + ' when it ends') : 'Next: ' + plan.focus + ' minutes of focus',
+      canEnd: started || !focus, endLabel: focus ? 'End early and keep ' + many(earned, 'coin') : 'Skip the break', endNow: () => this.finish(true), canPlan: !started && focus,
+      plans: TIMERS.map((p, k) => ({ name: p.name, line: p.focus + ' + ' + p.rest + ' min', cls: seg(k === s.plan), on: k === s.plan, pick: () => set({ plan: k, left: p.focus * 60 }) })), fast: s.fast, fastBg: s.fast ? '#3a3a3a' : 'transparent', toggleFast: () => set({ fast: !s.fast, left: this.left(), at: s.at ? Date.now() : null }),
+      earned: '+' + (this.got || 0), startBreak: () => set({ at: Date.now(), panel: null }), breakLabel: focus ? 'Focus again' : 'Start ' + tot / 60 + ' min break',
+      // build menu
+      seeds: Object.keys(BUILDS).map(t => { const b = BUILDS[t], lk = b.rank > rk, c = b.cost[0]; return { name: b.name, cost: lk ? RANKS[b.rank].name : c, coin: !lk, img: url[t + 0], h: b.size === 1 ? '168px' : '124px', w: b.size === 1 ? '80px' : '72px', op: lk ? .4 : 1, aria: b.name + (lk ? ', needs ' + RANKS[b.rank].name : ', ' + many(c, 'coin')), pick: () => { if (lk) return this.say(b.name + ' unlocks at ' + RANKS[b.rank].name); if (c > s.coins) return this.say('You need ' + many(c - s.coins, 'more coin')); const g = this.spot(t, this.tileAt(this.cam.x, this.cam.y)); if (!g) return this.say('No free space for this'); this.look(g.i, g.j, b.size); set({ panel: null, toast: '', mode: { t, l: 0, cost: c, size: b.size }, ghost: g }); } }; }),
+      // building panel
+      stages: it ? def.stages.map((n, l) => ({ name: n, img: url[it.t + l], h: def.size === 1 ? '168px' : '124px', w: def.size === 1 ? '80px' : '72px', tag: l < it.l ? 'Built' : l === it.l ? 'Now' : STAGE_RANK[l] > rk ? RANKS[STAGE_RANK[l]].name : def.cost[l] + ' coins', bg: l === it.l ? '#bcbcbc' : 'transparent', op: l <= nx || l <= it.l ? 1 : .45 })) : [], hasStages: !!it && def.stages.length > 1,
+      upLabel: !nx ? 'Fully grown' : lock ? 'Needs ' + RANKS[STAGE_RANK[nx]].name : short ? 'Need ' + many(cost - s.coins, 'more coin') : 'Upgrade for ' + cost, upCls: !nx || lock || short ? 'off' : 'ink', upOff: !nx || lock || !!short,
+      upgrade: () => { if (!nx || lock || short) return; this.puff(it.i, it.j, def.size); this.grow(s.items.map(o => o.id === it.id ? { ...o, l: nx } : o), { coins: s.coins - cost }); },
+      startMove: () => set({ panel: null, sel: null, mode: { t: it.t, l: it.l, id: it.id, size: def.size }, ghost: { i: it.i, j: it.j } }),
+      placeTitle: m ? (m.id ? 'Move ' : 'Place ') + BUILDS[m.t].stages[m.l].toLowerCase() : '', placeHint: why || (poor ? 'You need more coins, so focus for a bit' : 'Tap a light square, then confirm'), placeCls: bad ? 'off' : 'ink', placeBad: bad, placeCta: m ? (m.id ? 'Move here' : 'Place for ' + m.cost) : '', leaveLabel: m && !m.id && m.n ? 'Done' : 'Cancel', cancelPlace: () => set({ mode: null, ghost: null }),
+      confirmPlace: () => { if (bad) return; this.puff(gh.i, gh.j, m.size); if (m.id) return this.grow(s.items.map(o => o.id === m.id ? { ...o, i: gh.i, j: gh.j } : o), { mode: null, ghost: null }); this.grow([...s.items, { id: s.items.reduce((a, o) => Math.max(a, o.id), 0) + 1, t: m.t, i: gh.i, j: gh.j, l: 0 }], { coins: s.coins - m.cost, mode: { ...m, n: (m.n || 0) + 1 } }); setTimeout(() => { if (!this.state.mode) return; const g = this.spot(m.t, gh); if (g) { this.setState({ ghost: g }); if (Math.hypot(g.i - gh.i, g.j - gh.j) > 7) this.look(g.i, g.j, m.size); } }, 60); },
+      // guide
+      tabs: [['city', 'City'], ['build', 'Build'], ['rules', 'Rules'], ['isles', 'Islands'], ['opts', 'Options']].map(([k, name]) => ({ name, cls: seg(T === k), on: T === k, pick: () => set({ tab: k, sure: '' }) })), tCity: T === 'city', tBuild: T === 'build', tRules: T === 'rules', tIsles: T === 'isles', tOpts: T === 'opts',
+      ranks: RANKS.map((r, k) => ({ name: r.name, gives: r.gives, tag: k < rk ? 'Reached' : k === rk ? 'You are here' : r.at + ' points', bg: k === rk ? '#3a3a3a' : 'transparent', fg: k === rk ? '#dcdcdc' : '#3a3a3a' })),
+      book: Object.keys(BUILDS).map(t => { const b = BUILDS[t]; return { name: b.name, note: b.note, info: (b.size === 1 ? '1 square' : '2 by 2 squares') + (b.rank ? ', from ' + RANKS[b.rank].name : ''), st: b.stages.map((n, l) => ({ name: n, img: url[t + l], cost: b.cost[l], h: b.size === 1 ? '168px' : '124px', w: b.size === 1 ? '80px' : '72px' })) }; }),
+      rules: RULES.map(([name, line]) => ({ name, line })), isles: ISLANDS.map(([name, line, tag]) => ({ name, line, tag })),
+      options: [{ name: 'Preview speed', val: s.fast ? '1 second = 1 minute' : 'Real time', act: () => set({ fast: !s.fast, left: this.left(), at: s.at ? Date.now() : null }) }, { name: s.sure === 'c' ? 'Replace this island?' : 'Load the sample city', val: s.sure === 'c' ? 'Tap again' : 'Load', act: again('c', () => set({ ...this.fresh(true), panel: null, sure: '' })) }, { name: s.sure === 'e' ? 'Replace this island?' : 'Start on an empty island', val: s.sure === 'e' ? 'Tap again' : 'Start', act: again('e', () => set({ ...this.fresh(false), panel: null, sure: '' })) }]
     };
   }
 }
