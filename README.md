@@ -24,6 +24,9 @@ Art, prices and numbers are placeholders. Biomes are planned for later.
 
 ## Schematic versions
 
-Each one is a tag: `v1` first schematic, `v2` city-scale island, `v3` growing islands and levels, `v4` buildings with jobs.
+- [Version 1](https://github.com/akhyarahmed2020-ui/SkyCity/tree/f486e0f4753372b00f2e16e5f9e0854cc9e42df1): first schematic
+- [Version 2](https://github.com/akhyarahmed2020-ui/SkyCity/tree/bd09a6e0376b2075c0a09d3824673c20ff2b27ed): city-scale island
+- [Version 3](https://github.com/akhyarahmed2020-ui/SkyCity/tree/8b8ae388880fdd6a441bbc8a4f558fa5a56aee73): growing islands and levels
+- [Version 4](https://github.com/akhyarahmed2020-ui/SkyCity/tree/ec5b773b4ac285cbc7cb99635ded0136198f2db6): buildings with jobs, which became the app
 
 The font is Jersey 15, used under the SIL Open Font License 1.1.
